@@ -1,0 +1,2468 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAA Atlas | AWS 아키텍처 학습실</title><style>
+:root{--bg:#f4f6f9;--paper:#fff;--ink:#17283a;--sub:#627386;--line:#dce3eb;--nav:#13283b;--teal:#087f79;--mint:#e1f2ee;--amber:#a96b19;--red:#a94036;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,'Malgun Gothic',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e2a44a;outline-offset:2px}a{color:var(--teal)}.shell{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;background:var(--nav);color:#e1eaf0;padding:26px 18px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;background:#82d6c7;color:#13283b;display:grid;place-items:center;border-radius:13px;font-size:23px;font-weight:900}.brand strong{font-size:20px;letter-spacing:-.8px}.brand small{display:block;font-size:11px;color:#a8c4d0;letter-spacing:1px}.nav{display:grid;gap:6px}.nav button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:#bfccd6;border-radius:9px;padding:11px 12px;font-weight:600}.nav button.active,.nav button:hover{background:#25475a;color:#fff}.nav span{width:24px;color:#88d6cb;font-size:17px}.sidefoot{margin-top:auto;font-size:12px;color:#a8c4d0}.sidefoot a{color:#a6e8d9}.main{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 32px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.top .crumb{font-weight:700}.top small{color:var(--sub)}.top input{width:min(360px,45vw);border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#f5f7fa}.content{padding:30px 32px 60px;max-width:1440px;margin:auto}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--teal);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.25;letter-spacing:-1.2px}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:17px;letter-spacing:-.3px}.muted{color:var(--sub)}.small{font-size:12px}.lead{color:var(--sub);margin-top:8px}.section{margin-top:27px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.hero{background:linear-gradient(115deg,#142b40,#1c4d57);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center}.hero .eyebrow{color:#9de8d6}.hero p{color:#d1e0e6;margin:14px 0 20px}.hero h1{font-size:35px}.heroart{display:grid;gap:8px}.heroart .layer{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff12;border:1px solid #ffffff29;border-radius:9px;padding:10px 13px;color:#e7f5f5;font-size:12px}.heroart .layer b{color:#9de8d6}.grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.card p{margin-top:7px}.stat{font-size:32px;letter-spacing:-1px;font-weight:800;line-height:1.3}.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;background:#edf1f5;color:#526476;border-radius:6px;padding:3px 8px;margin-right:5px}.tag.ok{background:var(--mint);color:#086e67}.tag.warn{background:#fff1d8;color:var(--amber)}.tag.bad{background:#fae8e5;color:var(--red)}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:9px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.hero .btn.primary{background:#9de8d6;color:#153a3c;border-color:#9de8d6}.btn:hover{filter:brightness(.96)}.btn.tiny{font-size:12px;padding:5px 9px}.btn.sel{background:var(--mint);border-color:#76bcb2;color:#08746d}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}.tools select,.tools input,.field{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;min-width:0;color:var(--ink)}.tools input{flex:1}.progress{height:8px;border-radius:10px;background:#e7edf2;overflow:hidden;margin-top:9px}.progress i{height:100%;display:block;background:var(--teal);border-radius:10px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.service{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .15s,border-color .15s}.service:hover{transform:translateY(-2px);border-color:#8ebeb9}.service .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px}.service h3{line-height:1.35}.service p{font-size:13px;margin:0}.iconbox{width:37px;height:37px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:800;background:var(--mint);color:var(--teal)}.groupbar{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--ink);font-weight:700}.chip.on{background:#16394b;color:white;border-color:#16394b}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:11px;letter-spacing:.5px;color:var(--sub);background:#f4f7f9}tr:last-child td{border:0}.linkbtn{padding:0;border:0;background:none;color:var(--teal);font-weight:750;text-align:left;text-decoration:underline;text-underline-offset:3px}.flow{padding:20px;background:#f5f8fa;border-radius:13px;border:1px solid var(--line);display:grid;gap:12px;margin:16px 0}.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.node{background:white;border:1px solid #94b8b8;border-top:3px solid var(--teal);border-radius:8px;min-width:75px;max-width:240px;padding:10px 12px;text-align:center;font-size:13px;font-weight:750;box-shadow:0 2px 6px #182a3a09}.arrow{color:var(--teal);font-weight:800;font-size:20px}.projectpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.projectpick button{text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}.projectpick button.sel{border:2px solid var(--teal);background:var(--mint);padding:13px}.callout{background:#eaf3f2;border-left:4px solid var(--teal);padding:13px 16px;border-radius:7px;margin:12px 0}.callout.warn{background:#fff4e3;border-color:#d19c42}.numgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.numgrid button{padding:9px 0;border:1px solid #c1dfd6;background:#edf8f4;color:#126d61;border-radius:7px;font-weight:700}.numgrid button.wrong{background:#faece8;border-color:#edd0c8;color:#9b463b}.numgrid button.disputed{box-shadow:inset 0 -3px #d69a36}.noteid{font-weight:850;color:var(--sub);white-space:nowrap}.quizcard{max-width:850px;margin:18px auto}.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:13px 15px;border-radius:10px;margin:9px 0;color:var(--ink)}.option.right{background:#e0f4eb;border-color:#75bca5}.option.wrong{background:#fae8e5;border-color:#d7988d}.option:disabled{cursor:default;opacity:1}.flash{min-height:250px;display:grid;place-items:center;text-align:center;padding:28px;gap:12px}.flash h2{font-size:28px}dialog{border:1px solid var(--line);border-radius:17px;width:min(780px,94vw);max-height:89vh;padding:0;color:var(--ink);box-shadow:0 20px 80px #102d4250}dialog::backdrop{background:#10243591}.dialogtop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:14px 22px;border-bottom:1px solid var(--line);z-index:1}.dialogbody{padding:22px}.dialogbody h2{font-size:25px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.detailgrid .card{background:#f8fafb;padding:15px}.detailgrid .wide{grid-column:1/-1}.close{background:#edf1f5;border:0;color:var(--ink);width:34px;height:34px;border-radius:8px;font-size:22px}.formgrid{display:grid;gap:10px}.formgrid label{font-size:13px;font-weight:700}.formgrid input,.formgrid textarea,.formgrid select{display:block;width:100%;margin-top:4px}.footer{font-size:12px;color:var(--sub);margin-top:26px}.mobilebrand{display:none}.empty{text-align:center;padding:30px;color:var(--sub)}@media(max-width:1100px){.grid.four{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.heroart{display:none}}@media(max-width:760px){.shell{display:block}.side{position:static;height:auto;padding:12px 14px;gap:10px}.brand .mark{width:32px;height:32px;font-size:18px}.brand strong{font-size:17px}.brand small,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;padding:8px;font-size:12px}.nav span{width:auto;font-size:14px}.top{padding:10px 14px}.top input{width:58vw;font-size:12px}.top small{display:none}.content{padding:20px 14px 40px}.hero{padding:21px}.hero h1{font-size:27px}h1{font-size:26px}.grid,.grid.two{grid-template-columns:1fr}.grid.four{grid-template-columns:repeat(2,1fr)}.projectpick{grid-template-columns:1fr 1fr}.card{padding:15px}.numgrid{grid-template-columns:repeat(5,1fr)}.detailgrid{grid-template-columns:1fr}.detailgrid .wide{grid-column:auto}.node{font-size:12px;min-width:56px;padding:8px}.path{gap:5px}.stat{font-size:27px}}
+</style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark">A</div><div><strong>SAA Atlas</strong><small>ARCHITECT STUDY LAB</small></div></div><nav class="nav" id="nav"></nav><div class="sidefoot">개인 학습 공간 · v1.0<br>기록은 이 브라우저에 저장<br><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" target="_blank" rel="noopener">AWS 공식 시험 안내서 ↗</a></div></aside><main class="main"><header class="top"><div><div class="crumb" id="crumb">학습 대시보드</div><small>AWS · SAA-C03</small></div><input id="search" type="search" placeholder="서비스, 약어, 기능 검색…" aria-label="전체 개념 검색"></header><div class="content" id="app"></div></main></div><dialog id="dialog"><div class="dialogtop"><strong>ATLAS · 개념 카드</strong><button class="close" id="close" aria-label="닫기">×</button></div><div class="dialogbody" id="dialogbody"></div></dialog><input type="file" id="import" accept="application/json,.json" hidden><script id="atlas-data" type="application/json">{
+  "concepts": [
+    {
+      "id": "Region",
+      "name": "Region / AZ / Edge",
+      "ko": "리전·가용 영역·엣지",
+      "why": "지역 단위 격리, 리전 내 독립 장애 영역, 사용자 가까운 접점",
+      "how": "리전은 데이터 위치, AZ는 장애 격리, 엣지는 콘텐츠 전달에 쓰인다.",
+      "trap": "AZ 이중화는 리전 전체 장애를 해결하지 못한다.",
+      "url": "https://aws.amazon.com/about-aws/global-infrastructure/",
+      "cat": "기초·설계",
+      "core": true
+    },
+    {
+      "id": "HA",
+      "name": "High Availability / Fault Tolerance",
+      "ko": "고가용성·내결함성",
+      "why": "장애 시 서비스를 유지하거나 빠르게 복구",
+      "how": "AZ 분리, 헬스체크, 자동 장애 전환, 상태 외부화로 SPOF를 제거한다.",
+      "trap": "고가용성은 반드시 무중단이라는 뜻이 아니다.",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+      "cat": "기초·설계",
+      "core": true
+    },
+    {
+      "id": "DR",
+      "name": "Disaster Recovery / RTO / RPO",
+      "ko": "재해 복구·복구 목표",
+      "why": "RTO는 허용 중단 시간, RPO는 허용 데이터 손실 시간",
+      "how": "Backup & Restore → Pilot Light → Warm Standby → Multi-site Active-Active 순으로 일반적으로 비용과 준비 수준이 상승한다.",
+      "trap": "RPO 1초는 1초 안에 복구한다는 뜻이 아니다. 복제만으로 논리적 삭제를 막지 못한다.",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "cat": "기초·설계",
+      "core": true
+    },
+    {
+      "id": "WA",
+      "name": "Well-Architected Tool",
+      "ko": "설계 검토 도구",
+      "why": "운영 우수성·보안·신뢰성·성능 효율·비용·지속 가능성",
+      "how": "요구사항을 먼저 만족시키고 비용과 운영 부담을 비교한다. 공동 책임: AWS는 클라우드의 보안, 고객은 클라우드 내 보안.",
+      "trap": "최소 비용과 최소 운영 부담은 다른 목표다.",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "cat": "기초·설계",
+      "core": true
+    },
+    {
+      "id": "Mono",
+      "name": "Monolith / Microservices",
+      "ko": "모놀리스·마이크로서비스",
+      "why": "한 배포 단위 vs 독립적인 서비스 단위",
+      "how": "모놀리스도 컨테이너에 넣을 수 있다. MSA는 독립 배포와 확장을 얻는 대신 네트워크·일관성 복잡도가 증가한다.",
+      "trap": "EKS를 쓴다고 MSA가 되는 것은 아니다.",
+      "url": "https://aws.amazon.com/microservices/",
+      "cat": "기초·설계",
+      "core": true
+    },
+    {
+      "id": "EC2",
+      "name": "Elastic Compute Cloud",
+      "ko": "가상 서버",
+      "why": "OS와 런타임을 직접 관리할 수 있는 컴퓨팅",
+      "how": "AMI로 시작, EBS 연결, IAM instance profile, SG, user data. m 범용 / c CPU / r 메모리 / i 스토리지 최적화.",
+      "trap": "인스턴스 스토어는 종료 등 수명주기에 따라 데이터가 사라진다. EBS와 구분.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "ASG",
+      "name": "EC2 Auto Scaling",
+      "ko": "자동 확장 그룹",
+      "why": "부하에 따라 서버 수 조절 및 장애 인스턴스 교체",
+      "how": "Target tracking은 목표 지표, Step scaling은 구간, Scheduled는 시간, Predictive는 반복 패턴. 큐는 인스턴스당 백로그 고려.",
+      "trap": "Spot은 구매 방식이지 확장 정책이 아니다. 지속 시간과 발생 시점을 구분.",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Purchase",
+      "name": "On-Demand / Spot / RI / Capacity Reservation",
+      "ko": "EC2 구매 전략",
+      "why": "사용량과 중단 허용 여부에 맞춰 비용·용량 확보",
+      "how": "On-Demand는 약정 없음. Spot은 회수 가능. RI는 할인 약정(일부 zonal RI 용량 예약). Capacity Reservation은 AZ 용량 확보.",
+      "trap": "RI나 Savings Plans가 자동 확장 또는 모든 용량 확보를 보장하지 않는다.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "SP",
+      "name": "Savings Plans",
+      "ko": "시간당 사용금액 약정 할인",
+      "why": "1년/3년 약정으로 컴퓨팅 할인",
+      "how": "Compute는 패밀리·리전·EC2/Fargate/Lambda 유연. EC2 Instance는 패밀리·리전 고정, 크기·OS 유연.",
+      "trap": "기존 약정 금액은 자유 변경 불가. 성장만으로 패밀리 변경이 확정되는 것은 아님.",
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Placement",
+      "name": "EC2 Placement Groups",
+      "ko": "배치 그룹",
+      "why": "클러스터·스프레드·파티션 배치",
+      "how": "Cluster는 낮은 지연, Spread는 서로 다른 하드웨어, Partition은 그룹 간 장애 격리.",
+      "trap": "Cluster는 장애 격리보다 네트워크 성능 중심.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Lambda",
+      "name": "AWS Lambda",
+      "ko": "이벤트 함수",
+      "why": "서버 관리 없이 이벤트 기반 코드 실행",
+      "how": "이벤트마다 환경을 사용/재사용하고 동시성에 따라 확장. 일반 Event Function 최대 30분(현행 문서), 예전 자료 15분. 메모리와 실행 시간 및 요청 과금.",
+      "trap": "서버리스는 무료가 아니다. 비동기 재시도·중복을 고려. 장시간 영상은 MediaConvert 등도 검토.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Concurrency",
+      "name": "Lambda Concurrency",
+      "ko": "람다 동시성",
+      "why": "콜드 스타트와 동시 실행 용량 관리",
+      "how": "Reserved는 용량 확보와 상한, Provisioned는 미리 초기화된 환경. Application Auto Scaling으로 provisioned 용량 조절.",
+      "trap": "Reserved는 워밍업 아님. Provisioned는 유휴 비용이 있고 급증 시 초과 호출의 콜드 스타트 가능.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Invoke",
+      "name": "Event / RequestResponse",
+      "ko": "비동기·동기 호출",
+      "why": "결과 대기 여부 선택",
+      "how": "Event는 접수 후 실행, RequestResponse는 완료 결과 대기. 비동기 실패 목적지/DLQ 및 멱등성 설계.",
+      "trap": "202 접수는 작업 성공이 아니다. API Gateway는 통합 시간 제한 존재.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "ECS",
+      "name": "Elastic Container Service",
+      "ko": "AWS 컨테이너 오케스트레이션",
+      "why": "태스크 정의와 서비스로 컨테이너 운영",
+      "how": "EC2 또는 Fargate에서 실행. 서비스는 원하는 태스크 수 유지. ECR에서 이미지 가져온다.",
+      "trap": "ECS 자체가 서버리스라는 뜻은 아님.",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "EKS",
+      "name": "Elastic Kubernetes Service",
+      "ko": "관리형 Kubernetes",
+      "why": "Kubernetes API와 생태계 유지",
+      "how": "AWS 관리형 컨트롤 플레인 + 노드 관리 방식 선택. Pod, Service, Deployment, Ingress로 운영.",
+      "trap": "자체 관리 노드라면 패치 책임이 남는다.",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Fargate",
+      "name": "AWS Fargate",
+      "ko": "서버리스 컨테이너 실행",
+      "why": "EC2 노드 관리 제거",
+      "how": "ECS/EKS에서 지원하는 서버리스 컴퓨팅. ECS에서 EFS 공유 파일과 EBS 연결 옵션이 있다.",
+      "trap": "Docker라고 무조건 Fargate 아님. ECS 서비스 태스크 EBS는 종료 시 삭제된다.",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "ECR",
+      "name": "Elastic Container Registry",
+      "ko": "이미지 레지스트리",
+      "why": "컨테이너 이미지 보관·스캔·복제",
+      "how": "빌드 → push → ECS/EKS pull.",
+      "trap": "컨테이너 실행 서비스가 아니다.",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Beanstalk",
+      "name": "Elastic Beanstalk",
+      "ko": "관리형 앱 배포",
+      "why": "코드 업로드로 EC2/로드밸런서 등 구성",
+      "how": "인프라를 자동 구성하되 기반 리소스는 존재한다.",
+      "trap": "Lambda처럼 서버 없는 함수 실행은 아니다.",
+      "url": "https://aws.amazon.com/elasticbeanstalk/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": true
+    },
+    {
+      "id": "Batch",
+      "name": "AWS Batch",
+      "ko": "배치 작업",
+      "why": "대규모 비동기 연산 작업을 큐잉·스케줄링",
+      "how": "컴퓨팅 환경과 작업 정의로 실행 자원을 관리.",
+      "trap": "사용자 요청에 즉시 응답하는 API가 아니다.",
+      "url": "https://aws.amazon.com/batch/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "Outposts",
+      "name": "AWS Outposts",
+      "ko": "온프레미스 AWS 장비",
+      "why": "로컬 데이터 처리·낮은 지연·데이터 위치",
+      "how": "AWS 장비를 고객 시설에 설치해 AWS API로 운영.",
+      "trap": "VPN만으로 AWS 장비가 현장에 생기지 않는다.",
+      "url": "https://aws.amazon.com/outposts/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "Wavelength",
+      "name": "AWS Wavelength",
+      "ko": "통신망 엣지 컴퓨팅",
+      "why": "통신망 가까이 애플리케이션 배치",
+      "how": "지원 통신사 네트워크에서 지연을 줄인다.",
+      "trap": "일반 CDN 캐시와 다르다.",
+      "url": "https://aws.amazon.com/wavelength/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "SAR",
+      "name": "Serverless Application Repository",
+      "ko": "서버리스 앱 공유",
+      "why": "재사용 가능한 서버리스 구성 배포",
+      "how": "패키지화된 앱을 검색해 배포한다.",
+      "trap": "소스 저장소 자체가 아님.",
+      "url": "https://aws.amazon.com/serverless/serverlessrepo/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "VMware",
+      "name": "VMware Cloud on AWS",
+      "ko": "VMware 환경 이전",
+      "why": "기존 vSphere 기반 워크로드 유지",
+      "how": "VMware 운영 방식 유지에 초점. 제공·구매 조건은 별도 확인.",
+      "trap": "EC2로 직접 변환하는 MGN과 구분.",
+      "url": "https://aws.amazon.com/vmware/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "ECSAnywhere",
+      "name": "ECS Anywhere",
+      "ko": "외부 서버 ECS",
+      "why": "온프레미스 서버를 ECS에서 관리",
+      "how": "외부 인스턴스 등록 후 태스크 실행.",
+      "trap": "Fargate가 현장 서버를 제공하지 않는다.",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "EKSAnywhere",
+      "name": "EKS Anywhere",
+      "ko": "외부 Kubernetes",
+      "why": "자체 인프라에 Kubernetes 운영",
+      "how": "클러스터 생성·관리 도구 사용.",
+      "trap": "AWS 관리형 EKS 컨트롤 플레인과 책임 범위가 다르다.",
+      "url": "https://anywhere.eks.amazonaws.com/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "EKSDistro",
+      "name": "EKS Distro",
+      "ko": "Kubernetes 배포판",
+      "why": "EKS 기반의 일관된 배포판",
+      "how": "자체 운영 Kubernetes에 구성요소 사용.",
+      "trap": "관리형 클러스터 자체는 아니다.",
+      "url": "https://distro.eks.amazonaws.com/",
+      "cat": "컴퓨팅·컨테이너",
+      "core": false
+    },
+    {
+      "id": "VPC",
+      "name": "Virtual Private Cloud",
+      "ko": "가상 사설 네트워크",
+      "why": "CIDR 기반 논리 격리",
+      "how": "서브넷은 AZ 단위, 라우팅 테이블이 목적지별 경로 선택. 공개 서브넷은 IGW 경로 존재.",
+      "trap": "공개 서브넷이라도 공인 IP와 보안 규칙 없으면 직접 인터넷 접근 불가.",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "SG",
+      "name": "Security Group / NACL",
+      "ko": "보안 그룹·네트워크 ACL",
+      "why": "리소스와 서브넷 네트워크 필터",
+      "how": "SG stateful, allow only. NACL stateless, 번호 순서 allow/deny, 양방향 규칙 필요.",
+      "trap": "SG는 명시적 deny 없음. HTTP 내용 검사는 WAF.",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "NAT",
+      "name": "Internet Gateway / NAT Gateway",
+      "ko": "인터넷·NAT 출구",
+      "why": "사설 IPv4 리소스가 외부로 연결",
+      "how": "IGW는 VPC 인터넷 연결. NAT는 사설에서 시작한 연결의 응답을 받는다. Zonal NAT는 AZ별 배치, Regional NAT 옵션은 지원 조건 확인.",
+      "trap": "NAT는 외부에서 새 연결을 직접 시작하게 하지 않는다. IPv6 egress-only IGW도 구분.",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "Endpoint",
+      "name": "VPC Endpoint / PrivateLink",
+      "ko": "사설 서비스 접근",
+      "why": "인터넷·NAT 없이 지원 서비스 접근",
+      "how": "Gateway endpoint는 S3/DynamoDB 라우트, Interface는 ENI·사설 IP·PrivateLink, DNS와 SG 사용.",
+      "trap": "PrivateLink는 두 VPC 전체를 상호 라우팅하는 연결이 아님.",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "Peering",
+      "name": "VPC Peering",
+      "ko": "VPC 직접 연결",
+      "why": "두 VPC 간 사설 라우팅",
+      "how": "양쪽 라우트와 SG/NACL 설정. CIDR 중복 불가, 비전이성.",
+      "trap": "A-B, B-C 피어링으로 A-C 연결되지 않는다.",
+      "url": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "TGW",
+      "name": "Transit Gateway",
+      "ko": "중앙 네트워크 라우터",
+      "why": "다수 VPC와 온프레미스 연결",
+      "how": "Attachment와 TGW 라우트 테이블, RAM으로 계정 간 공유. 경로 분리 가능.",
+      "trap": "VGW는 특정 VPC에 붙는 게이트웨이. TGW는 중앙 허브.",
+      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "VPN",
+      "name": "Site-to-Site VPN / Client VPN",
+      "ko": "IPsec 터널·개인 접속",
+      "why": "온프레미스 네트워크 또는 사용자 연결",
+      "how": "Site-to-Site는 CGW↔VGW/TGW, 두 터널과 BGP/static. Client VPN은 개별 클라이언트 접속.",
+      "trap": "인터넷 경로에 성능 영향. DX와 달리 IPsec 암호화 제공.",
+      "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "DX",
+      "name": "Direct Connect / DX Gateway / VIF",
+      "ko": "전용 연결·가상 인터페이스",
+      "why": "일관된 네트워크 성능과 사설 연결",
+      "how": "Private VIF→VGW/DXGW, Transit VIF→DXGW→TGW, Public VIF→AWS 공개 엔드포인트. 최대 복원력은 여러 위치·장비·회선.",
+      "trap": "DX 기본 암호화 없음. MACsec 지원 또는 VPN 검토. 연결 하나는 SPOF.",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "ELB",
+      "name": "Elastic Load Balancing / ALB / NLB / GWLB",
+      "ko": "로드 밸런서",
+      "why": "요청 분산 및 헬스체크",
+      "how": "ALB L7 HTTP 경로/호스트, NLB L4 TCP/UDP/TLS 고정 IP 옵션, GWLB 가상 네트워크 장비 트래픽 삽입.",
+      "trap": "ALB는 대상 HTTPS 인증서를 검증하지 않는다. ALB는 DNS 서비스 아님.",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "R53",
+      "name": "Amazon Route 53",
+      "ko": "DNS 및 라우팅",
+      "why": "도메인을 엔드포인트에 매핑",
+      "how": "Alias, weighted, latency, failover, geolocation, geoproximity, multivalue. DNS 응답은 TTL 캐시 영향을 받는다.",
+      "trap": "HTTP 패킷 자체를 프록시하지 않는다. Public DNS 로그는 Query Logging.",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "DNSLog",
+      "name": "Route 53 Query Logging",
+      "ko": "DNS 질의 로그",
+      "why": "DNS 요청과 응답 코드 기록",
+      "how": "Public Hosted Zone 로그는 CloudWatch Logs로 전달. Resolver query logging은 VPC DNS 별도 기능.",
+      "trap": "CloudTrail은 DNS 레코드 변경 등 API 행위. 캐시에서 해결된 질의는 권한 DNS 로그에 없을 수 있음.",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "CF",
+      "name": "CloudFront",
+      "ko": "CDN",
+      "why": "엣지 캐시·HTTPS·원본 보호",
+      "how": "정적은 S3, 동적은 ALB/custom origin. 캐시 정책과 behavior, OAC는 S3 원본 서명 요청.",
+      "trap": "OAC는 S3 웹사이트 엔드포인트 미지원. viewer ACM은 us-east-1. DNS와 CDN 구분.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "CFsec",
+      "name": "OAC / Signed URL / Field-Level Encryption",
+      "ko": "CloudFront 보호 기능",
+      "why": "원본 보호·접근 제어·필드 암호화",
+      "how": "OAC는 원본 접근, Signed URL/Cookie는 사용자 콘텐츠 접근, FLE는 민감 필드를 공개키로 암호화해 특정 앱만 복호화.",
+      "trap": "HTTPS 자체가 필드의 종단 보호를 의미하지 않는다. OAC PUT은 메서드·정책 필요.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/SecurityAndPrivateContent.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "GA",
+      "name": "Global Accelerator",
+      "ko": "글로벌 네트워크 가속",
+      "why": "고정 Anycast IP와 AWS 백본 라우팅",
+      "how": "TCP/UDP 애플리케이션을 건강한 리전 엔드포인트에 연결.",
+      "trap": "CloudFront처럼 콘텐츠 캐시하지 않는다.",
+      "url": "https://aws.amazon.com/global-accelerator/",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "API",
+      "name": "API Gateway REST / HTTP / WebSocket",
+      "ko": "API 관리",
+      "why": "API 라우팅·인증·요청 제한",
+      "how": "REST는 API 키·사용량 계획·요청 검증·WAF 직접 연동. HTTP API는 저비용 간결 API. WebSocket 양방향.",
+      "trap": "API 키는 인증 대체 아님. REST Lambda 비동기는 Event 통합 설정.",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+      "cat": "네트워크·엣지",
+      "core": true
+    },
+    {
+      "id": "S3",
+      "name": "Simple Storage Service",
+      "ko": "객체 스토리지",
+      "why": "버킷과 객체 키로 데이터 보관",
+      "how": "버전 관리, Lifecycle, 복제, 이벤트, 정책, 암호화, 사전 서명 URL. REST API 기반 객체 단위.",
+      "trap": "블록 디스크·공유 POSIX 파일 시스템 아님. 웹사이트 엔드포인트는 HTTPS 직접 지원 안 함.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "Glacier",
+      "name": "S3 Storage Classes / Glacier",
+      "ko": "접근 패턴별 저장 계층",
+      "why": "비용과 복원 시간을 절충",
+      "how": "Standard 자주, IA 드물게 즉시(30일), Glacier Instant 매우 드물게 즉시(90일), Flexible 분~시간(90일), Deep Archive 시간 단위(180일). Intelligent-Tiering 자동 계층.",
+      "trap": "IA/Instant 최소 과금 128KB. One Zone-IA는 단일 AZ. 소형 객체 Lifecycle 기본 제약 확인.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "S3Enc",
+      "name": "SSE-S3 / SSE-KMS / SSE-C / Bucket Key",
+      "ko": "S3 암호화",
+      "why": "키 관리와 호출 비용 선택",
+      "how": "SSE-S3 S3 관리, SSE-KMS KMS 권한·감사, SSE-C 고객 제공. Bucket Key는 버킷 수준 키를 활용해 KMS 요청 비용 감소(최대 99%).",
+      "trap": "KMS 호출 완전 제거 아님. 기존 객체는 자동 적용되지 않으며 암호화 컨텍스트 변경 주의.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "S3Tools",
+      "name": "S3 Events / Storage Lens / Transfer Acceleration",
+      "ko": "S3 이벤트·분석·가속",
+      "why": "객체 변화 처리 및 저장소 관리",
+      "how": "Event Notification→Lambda/SQS/SNS/EventBridge, Storage Lens→사용량·활동 분석, Transfer Acceleration→별도 가속 업로드 엔드포인트.",
+      "trap": "Storage Lens는 썸네일 생성 트리거가 아님. 가속 엔드포인트를 CloudFront origin으로 쓰지 않는다.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "EBS",
+      "name": "Elastic Block Store",
+      "ko": "블록 스토리지",
+      "why": "EC2 디스크 및 DB I/O",
+      "how": "AZ 단위 볼륨. gp3 일반 SSD, io2 고성능 IOPS, st1 순차 HDD, sc1 저빈도 HDD. 스냅샷으로 복구.",
+      "trap": "IOPS 횟수/초, throughput 양/초, latency 응답 시간. EBS 공개 스냅샷 차단은 별도 설정.",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "EFS",
+      "name": "Elastic File System",
+      "ko": "공유 파일 시스템",
+      "why": "여러 Linux 클라이언트가 NFS 마운트",
+      "how": "파일 시스템을 독립 유지하고 여러 AZ에서 공유(Regional). ECS Fargate 영구 파일 저장 후보.",
+      "trap": "서버마다 파일 복제하는 게 아님. EBS도 영구 저장소이지만 블록 단위.",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "FSx",
+      "name": "Amazon FSx",
+      "ko": "관리형 특수 파일 시스템",
+      "why": "Windows SMB, Lustre HPC, ONTAP, OpenZFS",
+      "how": "기존 프로토콜이나 파일 시스템 기능을 유지할 때 선택.",
+      "trap": "Windows SMB 요구에 EFS(NFS) 선택하지 않기.",
+      "url": "https://aws.amazon.com/fsx/",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "Gateway",
+      "name": "Storage Gateway",
+      "ko": "하이브리드 스토리지",
+      "why": "온프레미스에 파일·볼륨·테이프 인터페이스 제공",
+      "how": "File Gateway는 S3와 파일 접근, Volume Gateway는 iSCSI, Tape Gateway는 가상 테이프.",
+      "trap": "일회성 이전보다 지속적 하이브리드 접근에 적합.",
+      "url": "https://aws.amazon.com/storagegateway/",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "Backup",
+      "name": "AWS Backup",
+      "ko": "중앙 백업 관리",
+      "why": "백업 계획·보존·교차 계정/리전 복사",
+      "how": "지원 리소스 백업 정책과 Vault Lock 등 사용.",
+      "trap": "복제와 백업은 다르다. 복제로 삭제도 전달될 수 있음.",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+      "cat": "스토리지",
+      "core": true
+    },
+    {
+      "id": "RDS",
+      "name": "Relational Database Service",
+      "ko": "관리형 관계형 DB",
+      "why": "SQL 엔진 유지하며 운영 부담 절감",
+      "how": "AWS가 기반 관리, 백업·패치·복제 옵션 제공. 앱은 SQL 접속, 고객은 스키마·쿼리·권한 관리.",
+      "trap": "EC2 ASG처럼 DB를 복제 없이 새로 띄우면 데이터가 없다.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "MultiAZ",
+      "name": "RDS Multi-AZ",
+      "ko": "DB 고가용성",
+      "why": "AZ 장애 시 자동 전환",
+      "how": "DB instance형은 동기 대기 1대(읽기 불가). DB cluster형은 읽기 가능한 대기 2대, 지원 엔진 확인.",
+      "trap": "리전 전체 장애를 막지 못하고 무중단·RTO 보장 아님.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Replica",
+      "name": "RDS Read Replica",
+      "ko": "읽기 복제본",
+      "why": "보고서·조회 부하를 운영 DB에서 분리",
+      "how": "비동기 복제, 별도 읽기 엔드포인트. 필요시 승격하여 독립 DB.",
+      "trap": "복제 지연 가능, 일반 복제본이 자동 HA failover를 의미하지 않음.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Proxy",
+      "name": "RDS Proxy",
+      "ko": "관리형 DB 연결 풀",
+      "why": "Lambda·다수 앱의 연결 폭증 완화",
+      "how": "앱→Proxy→DB. 연결 재사용/다중화, 세션 상태에 따라 pinning. 장애 조치 지원.",
+      "trap": "쿼리 캐시·읽기 복제 아님. 진행 중 트랜잭션 실패 가능.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Aurora",
+      "name": "Amazon Aurora",
+      "ko": "MySQL/PostgreSQL 호환 DB",
+      "why": "공유 분산 스토리지와 관리형 관계형 DB",
+      "how": "스토리지 3 AZ에 분산, writer와 reader. Reader endpoint로 읽기 분산.",
+      "trap": "RDS MySQL과 동일한 엔진 내부 구현은 아님.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "AuroraSL",
+      "name": "Aurora Serverless",
+      "ko": "자동 용량 조절 Aurora",
+      "why": "예측 어려운 관계형 DB 용량",
+      "how": "ACU 용량 조절, 지원 버전·최소 용량 설정에 따라 일시 정지 가능.",
+      "trap": "항상 무료 또는 무조건 0으로 축소되는 것은 아니다.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "AuroraGlobal",
+      "name": "Aurora Global Database",
+      "ko": "다중 리전 관계형 DB",
+      "why": "리전 DR 및 지역 읽기",
+      "how": "기본 리전 writer, 보조 리전 읽기 복제. write forwarding은 기본 리전으로 전달.",
+      "trap": "다중 리전 독립 쓰기 active-active와 다름.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "DDB",
+      "name": "DynamoDB",
+      "ko": "관리형 키-값·문서 DB",
+      "why": "대규모 낮은 지연 NoSQL",
+      "how": "Partition key 분산, sort key 정렬, GSI/LSI 조회, 온디맨드/프로비저닝, TTL, Streams, DAX.",
+      "trap": "관계형 JOIN 대체가 아님. 핫 파티션·접근 패턴 설계 필요.",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Global",
+      "name": "DynamoDB Global Tables",
+      "ko": "다중 리전 활성-활성 DB",
+      "why": "각 리전에서 읽기·쓰기",
+      "how": "MREC 비동기(통상 빠르나 엄격 RPO 보장 아님), MRSC 지원 리전·구성에서 강한 일관성/RPO 0.",
+      "trap": "Aurora Global DB와 다름. 충돌·일관성 모드 제약 확인.",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Streams",
+      "name": "DynamoDB Streams",
+      "ko": "DB 변경 이벤트 스트림",
+      "why": "데이터 변경에 후속 처리",
+      "how": "항목 변화 기록을 Lambda 등으로 처리. 보관 24시간.",
+      "trap": "전체 데이터베이스 전역 순서 아님. 자체 복제 대신 Global Tables 검토.",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Cache",
+      "name": "ElastiCache / DAX",
+      "ko": "인메모리 캐시",
+      "why": "반복 조회·세션·읽기 지연 개선",
+      "how": "Valkey/Redis OSS는 자료구조·복제 옵션, Memcached는 단순 캐싱, DAX는 DynamoDB 특화. cache-aside는 miss 시 DB 조회.",
+      "trap": "캐시가 원본 DB 내구성·다중 리전 쓰기를 대체하지 않음.",
+      "url": "https://aws.amazon.com/elasticache/",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "BlueGreen",
+      "name": "RDS / Aurora Blue-Green Deployments",
+      "ko": "DB 안전 변경",
+      "why": "운영 DB 영향 최소화하며 스키마/버전 테스트",
+      "how": "Blue 운영→Green 동기화된 스테이징→검증→switchover로 엔드포인트 교체.",
+      "trap": "전환 일시 중단 가능. 복제 호환 스키마 변경 필요, 자동 역복제 보장 아님.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "Babel",
+      "name": "Babelfish for Aurora PostgreSQL",
+      "ko": "SQL Server 호환 계층",
+      "why": "T-SQL 코드 변경과 라이선스 의존성 축소",
+      "how": "SQL Server 프로토콜 및 T-SQL 일부를 Aurora PostgreSQL에서 지원. 사전 호환성 검증 필수.",
+      "trap": "완전 호환 아님. RDS SQL Server는 동일 엔진 유지, Kerberos는 인증.",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html",
+      "cat": "데이터베이스",
+      "core": true
+    },
+    {
+      "id": "DocumentDB",
+      "name": "Amazon DocumentDB",
+      "ko": "문서 DB",
+      "why": "MongoDB 호환 워크로드",
+      "how": "JSON 유사 문서 모델과 지원 API 사용.",
+      "trap": "MongoDB 모든 기능 호환 아님.",
+      "url": "https://aws.amazon.com/documentdb/",
+      "cat": "데이터베이스",
+      "core": false
+    },
+    {
+      "id": "Keyspaces",
+      "name": "Amazon Keyspaces",
+      "ko": "Cassandra 호환 DB",
+      "why": "CQL 기반 확장형 wide-column 데이터",
+      "how": "관리형 Cassandra 호환 서비스.",
+      "trap": "관계형 DB와 다르다.",
+      "url": "https://aws.amazon.com/keyspaces/",
+      "cat": "데이터베이스",
+      "core": false
+    },
+    {
+      "id": "Neptune",
+      "name": "Amazon Neptune",
+      "ko": "그래프 DB",
+      "why": "관계 탐색·추천·부정 탐지",
+      "how": "노드와 엣지, 그래프 질의로 연결 탐색.",
+      "trap": "일반 SQL JOIN 대체가 주 목적 아님.",
+      "url": "https://aws.amazon.com/neptune/",
+      "cat": "데이터베이스",
+      "core": false
+    },
+    {
+      "id": "IAM",
+      "name": "Identity and Access Management / STS",
+      "ko": "권한·임시 자격 증명",
+      "why": "AWS API 접근 통제",
+      "how": "User/Group/Role, identity/resource policy. Trust policy는 assume 주체, permission policy는 행동. 명시적 Deny 우선. EC2는 instance profile.",
+      "trap": "DB 자체 권한과 AWS API 권한 다름. Root MFA·최소권한·임시 자격 증명 우선.",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Org",
+      "name": "Organizations / SCP",
+      "ko": "조직·서비스 제어 정책",
+      "why": "다중 계정 권한 상한 통제",
+      "how": "OU와 통합 결제, SCP는 멤버 계정 최대 권한. aws:RequestedRegion 조건으로 API 대상 리전 제한 가능.",
+      "trap": "SCP 자체 권한 부여 안 함, 관리 계정 등 예외. RequestedRegion은 모든 교차 리전 효과를 차단하지 않음.",
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Identity",
+      "name": "IAM Identity Center",
+      "ko": "직원 통합 로그인",
+      "why": "여러 AWS 계정에 SSO",
+      "how": "외부 IdP/AD 연동, permission set으로 계정 권한 배정.",
+      "trap": "Cognito는 앱 고객 로그인 중심.",
+      "url": "https://aws.amazon.com/iam/identity-center/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "AD",
+      "name": "AWS Directory Service",
+      "ko": "관리형 디렉터리",
+      "why": "Windows AD 연동",
+      "how": "Managed Microsoft AD는 AWS 디렉터리와 trust, AD Connector는 기존 AD로 전달.",
+      "trap": "Cognito로 직원 AD 콘솔 로그인 대신하지 않음.",
+      "url": "https://aws.amazon.com/directoryservice/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Cognito",
+      "name": "Amazon Cognito",
+      "ko": "앱 사용자 인증",
+      "why": "웹·모바일 회원 로그인",
+      "how": "User pool 인증 토큰, Identity pool 임시 AWS 자격 증명 제공.",
+      "trap": "AWS 직원 SSO와 구분.",
+      "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "KMS",
+      "name": "Key Management Service",
+      "ko": "암호화 키 관리",
+      "why": "암호화 키 권한·감사",
+      "how": "Envelope encryption: 데이터 키로 암호화, KMS 키로 데이터 키 보호. 키 정책과 IAM 권한.",
+      "trap": "비밀번호 자동 교체와 키 rotation은 다름.",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "ACM",
+      "name": "AWS Certificate Manager",
+      "ko": "TLS 인증서",
+      "why": "HTTPS 인증서 발급·갱신",
+      "how": "CloudFront viewer/edge REST API는 us-east-1, ALB/regional API는 해당 리전. exportable public cert 선택 가능, EC2 재배포 관리 필요.",
+      "trap": "ACM은 DB 암호 관리 아님. ALB 뒤 HTTPS 대상 인증서 검증 안 함.",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Secrets",
+      "name": "Secrets Manager",
+      "ko": "비밀·자동 교체",
+      "why": "DB 암호 하드코딩 제거",
+      "how": "앱 IAM role로 GetSecretValue, rotation 구성 시 실제 DB 암호와 secret 버전 갱신. 앱은 갱신/캐시 만료 처리.",
+      "trap": "Parameter Store 자체 저장값 자동 교체 기능과 구분. KMS 키 rotation은 DB 암호 변경 아님.",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "SSM",
+      "name": "Systems Manager / Parameter Store",
+      "ko": "서버 운영·설정값",
+      "why": "패치, 명령, 세션 및 설정 관리",
+      "how": "Session Manager SSH 없이 접속, Run Command, Patch Manager. Parameter Store SecureString은 KMS 암호화.",
+      "trap": "보안 결과 관제 서비스 아님. 비밀 자동 교체는 Secrets Manager.",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "WAF",
+      "name": "Web Application Firewall",
+      "ko": "웹 방화벽",
+      "why": "HTTP 요청 검사·악성 IP·SQLi·XSS 차단",
+      "how": "IP set, rule, Web ACL을 ALB/CloudFront/지원 REST API 등에 연결.",
+      "trap": "SG는 L3/L4 접근 제어, WAF는 L7. NACL과 Web ACL은 다름.",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Shield",
+      "name": "AWS Shield",
+      "ko": "DDoS 보호",
+      "why": "네트워크·서비스 공격 완화",
+      "how": "Standard 기본 보호, Advanced 추가 보호·지원 및 조건.",
+      "trap": "SQL 인젝션 규칙은 WAF.",
+      "url": "https://aws.amazon.com/shield/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Guard",
+      "name": "GuardDuty",
+      "ko": "위협 탐지",
+      "why": "의심스러운 행위 탐지",
+      "how": "로그·텔레메트리 분석으로 findings, EventBridge/Lambda 대응 구성.",
+      "trap": "취약점 스캔이나 자동 차단 서비스 자체가 아님.",
+      "url": "https://aws.amazon.com/guardduty/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Inspector",
+      "name": "Amazon Inspector",
+      "ko": "취약점 관리",
+      "why": "EC2·ECR·Lambda 등 지원 리소스 취약점 평가",
+      "how": "CVE와 노출 분석 결과를 보고 개선.",
+      "trap": "Conformance Pack은 Config 기능.",
+      "url": "https://aws.amazon.com/inspector/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Macie",
+      "name": "Amazon Macie",
+      "ko": "민감정보 탐지",
+      "why": "S3 개인정보·민감 데이터 발견",
+      "how": "객체 데이터 분류와 보안 결과.",
+      "trap": "전체 네트워크 위협 탐지 아님.",
+      "url": "https://aws.amazon.com/macie/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Detective",
+      "name": "Amazon Detective",
+      "ko": "보안 사고 조사",
+      "why": "위협의 원인·관계 분석",
+      "how": "보안 데이터 관계를 시각화해 조사.",
+      "trap": "ALB 요청 직접 차단 안 함.",
+      "url": "https://aws.amazon.com/detective/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Hub",
+      "name": "AWS Security Hub",
+      "ko": "중앙 보안 관리",
+      "why": "보안 결과·표준 준수 현황 통합",
+      "how": "여러 서비스 findings와 보안 표준 점검을 중앙 관리. Config 결과 통합은 구성 확인.",
+      "trap": "Config의 구성 기록과 별도. 모든 탐지·차단을 직접 수행하지 않음.",
+      "url": "https://aws.amazon.com/security-hub/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Config",
+      "name": "AWS Config / Conformance Pack",
+      "ko": "구성 기록·규정 준수",
+      "why": "리소스 설정 변화와 규칙 준수 평가",
+      "how": "Config rules와 remediation을 묶어 Conformance Pack 배포, aggregator로 중앙 조회.",
+      "trap": "탐지·교정과 사전 차단 SCP를 구분.",
+      "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Tower",
+      "name": "AWS Control Tower",
+      "ko": "다중 계정 랜딩 존",
+      "why": "표준 계정 환경·통제 구축",
+      "how": "Organizations와 관리형 controls, Account Factory로 계정 생성 표준화.",
+      "trap": "Organizations가 기반, Control Tower는 설정·거버넌스 계층.",
+      "url": "https://aws.amazon.com/controltower/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "RAM",
+      "name": "Resource Access Manager",
+      "ko": "계정 간 리소스 공유",
+      "why": "TGW·서브넷 등 지원 리소스 공유",
+      "how": "리소스 소유자와 소비 계정 분리.",
+      "trap": "웹 트래픽 규칙 관리 도구 아님.",
+      "url": "https://aws.amazon.com/ram/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "Artifact",
+      "name": "AWS Artifact",
+      "ko": "AWS 규정 준수 문서",
+      "why": "감사 보고서·계약 확인",
+      "how": "AWS 제공 인증 및 보고서 열람.",
+      "trap": "자체 리소스 감사 증빙 수집은 Audit Manager.",
+      "url": "https://aws.amazon.com/artifact/",
+      "cat": "보안·거버넌스",
+      "core": false
+    },
+    {
+      "id": "Audit",
+      "name": "AWS Audit Manager",
+      "ko": "감사 증빙 수집",
+      "why": "규정 평가를 위한 증거 수집 자동화",
+      "how": "프레임워크·평가·증빙으로 감사 준비.",
+      "trap": "감사 통과를 보장하거나 사전 차단하지 않음.",
+      "url": "https://aws.amazon.com/audit-manager/",
+      "cat": "보안·거버넌스",
+      "core": true
+    },
+    {
+      "id": "HSM",
+      "name": "AWS CloudHSM",
+      "ko": "전용 하드웨어 암호화",
+      "why": "전용 HSM과 키 통제",
+      "how": "고객이 HSM 키와 사용자를 관리.",
+      "trap": "KMS보다 직접 관리 부담이 크다.",
+      "url": "https://aws.amazon.com/cloudhsm/",
+      "cat": "보안·거버넌스",
+      "core": false
+    },
+    {
+      "id": "Firewall",
+      "name": "AWS Network Firewall",
+      "ko": "VPC 네트워크 방화벽",
+      "why": "네트워크 트래픽 검사",
+      "how": "라우팅으로 방화벽 엔드포인트 경유, 상태 기반 규칙.",
+      "trap": "웹 ACL과 목적·계층 구분.",
+      "url": "https://aws.amazon.com/network-firewall/",
+      "cat": "보안·거버넌스",
+      "core": false
+    },
+    {
+      "id": "FMS",
+      "name": "AWS Firewall Manager",
+      "ko": "조직 방화벽 관리",
+      "why": "다중 계정에 보안 정책 중앙 적용",
+      "how": "Organizations 연동으로 WAF·Shield·방화벽 정책 관리.",
+      "trap": "GuardDuty 위협 탐지와 다름.",
+      "url": "https://aws.amazon.com/firewall-manager/",
+      "cat": "보안·거버넌스",
+      "core": false
+    },
+    {
+      "id": "SQS",
+      "name": "Simple Queue Service",
+      "ko": "메시지 대기열",
+      "why": "부하 완충·작업 분리",
+      "how": "Producer→Queue→Consumer, 처리 성공 시 삭제. visibility timeout, DLQ, 보관 최대 14일. Standard는 중복·순서 비보장.",
+      "trap": "큐는 영구 로그 아님. Lambda 소비는 멱등성 필요.",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "FIFO",
+      "name": "SQS FIFO",
+      "ko": "순서 있는 큐",
+      "why": "그룹별 순서와 전송 중복 억제",
+      "how": "MessageGroupId 순서, dedup ID(5분 창), 소비자 실패 시 재처리 가능.",
+      "trap": "업무 효과 exactly-once를 보장하지 않는다. 장기 보관 불가.",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "SNS",
+      "name": "Simple Notification Service",
+      "ko": "발행·구독",
+      "why": "동일 메시지를 여러 구독자에게 전달",
+      "how": "Topic→SQS/Lambda/HTTP 등 지원 목적지. 필터 정책, FIFO topic 옵션. FIFO 아카이브 별도 구성 가능.",
+      "trap": "일반 토픽은 긴 보관·재처리 스트림 아님. FIFO 순서는 그룹 단위.",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "Event",
+      "name": "EventBridge / Scheduler",
+      "ko": "이벤트 버스·예약",
+      "why": "이벤트 조건 라우팅 및 일정 트리거",
+      "how": "Event bus rule은 패턴 매칭, Scheduler는 특정 시각/반복 실행, archive/replay 선택.",
+      "trap": "엄격한 순서 큐나 워크플로 상태 관리 아님.",
+      "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "Step",
+      "name": "Step Functions",
+      "ko": "상태 머신",
+      "why": "여러 작업 순서·분기·실패 처리",
+      "how": "Task, Choice, Parallel, Map, Wait, Retry/Catch. Standard와 Express 실행 특성 차이.",
+      "trap": "메시지 자체의 전역 순서를 보장하지 않는다.",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "Kinesis",
+      "name": "Kinesis Data Streams",
+      "ko": "실시간 데이터 스트림",
+      "why": "다중 소비·재처리·낮은 지연",
+      "how": "파티션 키로 샤드 분산, 순서 범위 설계, 보관 최대 365일. Enhanced Fan-out은 소비자별 전용 읽기 처리량.",
+      "trap": "전역 순서 자동 보장 아님. SQS처럼 읽고 삭제하는 모델 아님.",
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "Firehose",
+      "name": "Amazon Data Firehose",
+      "ko": "관리형 데이터 전달",
+      "why": "스트리밍 데이터를 S3/Redshift/OpenSearch 등 적재",
+      "how": "버퍼링·변환·압축·전달, 목적지에 맞는 구성. PrivateLink로 사설 접근 가능.",
+      "trap": "Kinesis Data Streams처럼 독립 소비자가 자유 재처리하는 로그 아님.",
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+      "cat": "메시징·이벤트",
+      "core": true
+    },
+    {
+      "id": "MQ",
+      "name": "Amazon MQ",
+      "ko": "관리형 메시지 브로커",
+      "why": "기존 ActiveMQ/RabbitMQ 앱 이전",
+      "how": "표준 프로토콜과 기존 브로커 호환 요구에 적합.",
+      "trap": "새 단순 큐는 SQS 우선 비교.",
+      "url": "https://aws.amazon.com/amazon-mq/",
+      "cat": "메시징·이벤트",
+      "core": false
+    },
+    {
+      "id": "MSK",
+      "name": "Managed Streaming for Apache Kafka",
+      "ko": "관리형 Kafka",
+      "why": "Kafka 생태계 유지하며 스트리밍",
+      "how": "토픽·파티션·consumer group. 관리형/서버리스 옵션.",
+      "trap": "SQS와 소비·보관 방식 다름.",
+      "url": "https://aws.amazon.com/msk/",
+      "cat": "메시징·이벤트",
+      "core": false
+    },
+    {
+      "id": "AppFlow",
+      "name": "Amazon AppFlow",
+      "ko": "SaaS 데이터 이동",
+      "why": "Salesforce 등 SaaS와 AWS 간 데이터 전송",
+      "how": "커넥터로 매핑 및 예약 흐름 구성.",
+      "trap": "이벤트 버스와 다르다.",
+      "url": "https://aws.amazon.com/appflow/",
+      "cat": "메시징·이벤트",
+      "core": false
+    },
+    {
+      "id": "AppSync",
+      "name": "AWS AppSync",
+      "ko": "관리형 GraphQL·실시간 API",
+      "why": "여러 데이터 원본을 API로 연결",
+      "how": "리졸버·구독 등 활용.",
+      "trap": "REST API Key/usage plan 요구와 별개.",
+      "url": "https://aws.amazon.com/appsync/",
+      "cat": "메시징·이벤트",
+      "core": false
+    },
+    {
+      "id": "Watch",
+      "name": "Amazon CloudWatch",
+      "ko": "지표·로그·경보",
+      "why": "운영 상태 모니터링",
+      "how": "Metrics, Logs, Alarms, dashboards. Logs Insights로 로그 분석.",
+      "trap": "누가 설정 변경했는지는 CloudTrail.",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+      "cat": "운영·비용",
+      "core": true
+    },
+    {
+      "id": "Trail",
+      "name": "AWS CloudTrail",
+      "ko": "API 감사",
+      "why": "누가 언제 어떤 AWS 작업을 했는지 추적",
+      "how": "관리 이벤트, 선택적 데이터 이벤트, trail 저장. API 활동 추적.",
+      "trap": "DNS 질의·앱 로그 전체를 기록하는 것은 아니다.",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "cat": "운영·비용",
+      "core": true
+    },
+    {
+      "id": "CFn",
+      "name": "AWS CloudFormation",
+      "ko": "코드형 인프라",
+      "why": "반복 가능한 인프라 생성·변경",
+      "how": "템플릿·스택·change set·rollback·StackSets.",
+      "trap": "Config는 이미 존재하는 설정을 평가.",
+      "url": "https://aws.amazon.com/cloudformation/",
+      "cat": "운영·비용",
+      "core": true
+    },
+    {
+      "id": "Catalog",
+      "name": "AWS Service Catalog",
+      "ko": "승인 제품 카탈로그",
+      "why": "표준 인프라 배포 통제",
+      "how": "관리자가 제품과 포트폴리오 정의, 사용자 셀프서비스.",
+      "trap": "SCP 자체와 다르다.",
+      "url": "https://aws.amazon.com/servicecatalog/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "XRay",
+      "name": "AWS X-Ray",
+      "ko": "분산 추적",
+      "why": "서비스 요청 경로·지연 분석",
+      "how": "Trace와 segment로 병목 추적.",
+      "trap": "CloudTrail은 API 감사.",
+      "url": "https://aws.amazon.com/xray/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "Budgets",
+      "name": "AWS Budgets / Cost Explorer / CUR",
+      "ko": "비용 관리",
+      "why": "예산 경보·비용 분석·상세 사용량",
+      "how": "Budgets 예산 기준 알림/액션, Explorer 추세·예측, CUR 상세 보고서.",
+      "trap": "Budgets 알림이 자동 지출 중단을 의미하지 않음.",
+      "url": "https://aws.amazon.com/aws-cost-management/",
+      "cat": "운영·비용",
+      "core": true
+    },
+    {
+      "id": "Advisor",
+      "name": "Trusted Advisor / Compute Optimizer",
+      "ko": "권고·사양 최적화",
+      "why": "환경 개선과 리소스 적정 크기",
+      "how": "Trusted Advisor 비용·보안 등 권고, Optimizer 사용 지표 기반 사양 추천.",
+      "trap": "실시간 사고 차단/근본 원인 로그 서비스 아님.",
+      "url": "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
+      "cat": "운영·비용",
+      "core": true
+    },
+    {
+      "id": "Health",
+      "name": "AWS Health Dashboard",
+      "ko": "AWS 서비스 상태",
+      "why": "계정 관련 장애·예정 변경 확인",
+      "how": "개인화된 AWS 이벤트와 서비스 상태 조회.",
+      "trap": "애플리케이션 자체 모니터링은 CloudWatch.",
+      "url": "https://aws.amazon.com/health/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "License",
+      "name": "AWS License Manager",
+      "ko": "라이선스 추적",
+      "why": "라이선스 사용량·규칙 관리",
+      "how": "서버 라이선스 규칙 및 사용 추적.",
+      "trap": "Dedicated Host는 실제 호스트 선택.",
+      "url": "https://aws.amazon.com/license-manager/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "Grafana",
+      "name": "Amazon Managed Grafana",
+      "ko": "관측 대시보드",
+      "why": "다양한 데이터 원본 시각화",
+      "how": "관리형 Grafana workspace.",
+      "trap": "메트릭 수집 저장 자체는 Prometheus 등.",
+      "url": "https://aws.amazon.com/grafana/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "Prom",
+      "name": "Amazon Managed Service for Prometheus",
+      "ko": "Prometheus 메트릭",
+      "why": "컨테이너 시계열 메트릭 저장·질의",
+      "how": "PromQL 기반 관측 데이터 처리.",
+      "trap": "CloudTrail 감사와 다름.",
+      "url": "https://aws.amazon.com/prometheus/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "CLI",
+      "name": "AWS CLI / Management Console",
+      "ko": "명령줄·웹 관리",
+      "why": "AWS 리소스 조작 인터페이스",
+      "how": "IAM 자격 증명으로 API 호출.",
+      "trap": "권한 부여 서비스 자체 아님.",
+      "url": "https://aws.amazon.com/cli/",
+      "cat": "운영·비용",
+      "core": false
+    },
+    {
+      "id": "AWSScaling",
+      "name": "AWS Auto Scaling / Application Auto Scaling",
+      "ko": "서비스 용량 조절",
+      "why": "EC2 외 지원 리소스 확장",
+      "how": "DynamoDB·ECS·Lambda provisioned concurrency 등 지원 대상별 정책.",
+      "trap": "EC2 ASG와 관리 대상 구분.",
+      "url": "https://docs.aws.amazon.com/autoscaling/application/userguide/what-is-application-auto-scaling.html",
+      "cat": "운영·비용",
+      "core": true
+    },
+    {
+      "id": "Athena",
+      "name": "Amazon Athena",
+      "ko": "서버리스 SQL 질의",
+      "why": "S3 데이터 가끔 조회",
+      "how": "Glue catalog로 스키마, SQL 스캔. Parquet·partition으로 스캔량 절감.",
+      "trap": "지속적인 전문 검색 엔진과 다름.",
+      "url": "https://aws.amazon.com/athena/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Glue",
+      "name": "AWS Glue",
+      "ko": "관리형 데이터 통합·ETL",
+      "why": "데이터 추출·변환·적재",
+      "how": "Crawler·Data Catalog·ETL 작업. Lake Formation과 권한 연동.",
+      "trap": "Lambda와 달리 대규모 ETL 목적.",
+      "url": "https://aws.amazon.com/glue/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "EMR",
+      "name": "Elastic MapReduce",
+      "ko": "빅데이터 분산 처리",
+      "why": "Spark/Hadoop 기반 대규모 분석",
+      "how": "클러스터·서버리스 옵션으로 분산 연산.",
+      "trap": "OLTP SQL Server 대체 아님.",
+      "url": "https://aws.amazon.com/emr/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Redshift",
+      "name": "Amazon Redshift / Spectrum",
+      "ko": "데이터 웨어하우스",
+      "why": "복잡한 OLAP 분석",
+      "how": "컬럼형 저장과 병렬 쿼리, Spectrum으로 S3 외부 데이터 조회.",
+      "trap": "온라인 트랜잭션 DB 대체 아님.",
+      "url": "https://aws.amazon.com/redshift/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Search",
+      "name": "OpenSearch Service",
+      "ko": "검색·로그 분석",
+      "why": "전문 검색과 인덱싱",
+      "how": "문서 인덱스와 검색/대시보드.",
+      "trap": "가끔 S3 SQL이면 Athena 비교.",
+      "url": "https://aws.amazon.com/opensearch-service/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Lake",
+      "name": "AWS Lake Formation",
+      "ko": "데이터 레이크 권한",
+      "why": "S3 데이터 레이크 거버넌스",
+      "how": "카탈로그 기반 세밀한 권한과 통합.",
+      "trap": "데이터 처리 엔진 자체 아님.",
+      "url": "https://aws.amazon.com/lake-formation/",
+      "cat": "분석·이전",
+      "core": false
+    },
+    {
+      "id": "Quick",
+      "name": "Amazon Quick / QuickSight",
+      "ko": "BI·분석 시각화",
+      "why": "데이터 대시보드와 분석 공유",
+      "how": "데이터셋과 시각화 생성. 최신 브랜드·기능은 공식 문서 확인.",
+      "trap": "ETL이나 스트림 자체가 아니다.",
+      "url": "https://aws.amazon.com/quick/",
+      "cat": "분석·이전",
+      "core": false
+    },
+    {
+      "id": "Exchange",
+      "name": "AWS Data Exchange",
+      "ko": "외부 데이터 구독",
+      "why": "제3자 데이터 접근",
+      "how": "데이터 제품 구독·권한 관리.",
+      "trap": "사내 ETL 도구 아님.",
+      "url": "https://aws.amazon.com/data-exchange/",
+      "cat": "분석·이전",
+      "core": false
+    },
+    {
+      "id": "DMS",
+      "name": "Database Migration Service / Schema Conversion",
+      "ko": "DB 이전",
+      "why": "다운타임 최소화하며 DB 데이터 이전",
+      "how": "Full load + CDC, 이기종 엔진은 스키마 변환·코드 호환성 검토.",
+      "trap": "파일 복사는 DataSync. DMS가 모든 저장 프로시저 변환 보장 안 함.",
+      "url": "https://aws.amazon.com/dms/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "DataSync",
+      "name": "AWS DataSync",
+      "ko": "파일 데이터 전송",
+      "why": "온프레미스 파일과 AWS 스토리지 이전",
+      "how": "Agent 또는 지원 위치 간 전송, 검증·예약. S3/EFS/FSx 등.",
+      "trap": "DB 변경 데이터 캡처 아님. 작은 파일 묶기는 별도 도구 필요.",
+      "url": "https://aws.amazon.com/datasync/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Snow",
+      "name": "AWS Snow Family",
+      "ko": "물리 장비 데이터 이전",
+      "why": "네트워크가 부족한 대규모 오프라인 이전",
+      "how": "장비로 데이터를 이동. 현재 제공·구매 조건 확인 필요.",
+      "trap": "매일 실시간 스트림 전송 목적 아님.",
+      "url": "https://aws.amazon.com/snow/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Transfer",
+      "name": "AWS Transfer Family",
+      "ko": "관리형 파일 전송",
+      "why": "SFTP/FTPS/FTP/AS2 등 기존 프로토콜",
+      "how": "S3/EFS 지원 조합으로 파일 교환.",
+      "trap": "DB 마이그레이션 아님.",
+      "url": "https://aws.amazon.com/aws-transfer-family/",
+      "cat": "분석·이전",
+      "core": false
+    },
+    {
+      "id": "MGN",
+      "name": "Application Migration Service",
+      "ko": "서버 리호스팅",
+      "why": "기존 서버를 AWS로 이전",
+      "how": "블록 수준 지속 복제, 테스트 및 cutover.",
+      "trap": "코드 현대화/DB 엔진 변경 아님.",
+      "url": "https://aws.amazon.com/application-migration-service/",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "A2C",
+      "name": "AWS App2Container",
+      "ko": "기존 앱 컨테이너화",
+      "why": "Java/.NET 레거시 앱 분석·패키징",
+      "how": "이미지와 ECS/EKS 배포 구성 생성 지원. 제공 상태 확인 후 사용.",
+      "trap": "모놀리스를 자동 MSA로 바꾸지 않음. DB 엔진 별도 결정.",
+      "url": "https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html",
+      "cat": "분석·이전",
+      "core": true
+    },
+    {
+      "id": "Amplify",
+      "name": "AWS Amplify",
+      "ko": "풀스택 앱 개발·호스팅",
+      "why": "웹 프런트와 백엔드 연결",
+      "how": "호스팅·인증·데이터 개발 도구.",
+      "trap": "범용 서버 마이그레이션 아님.",
+      "url": "https://aws.amazon.com/amplify/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Device",
+      "name": "AWS Device Farm",
+      "ko": "기기 테스트",
+      "why": "실제 모바일 기기·브라우저 테스트",
+      "how": "다양한 환경에서 앱 검증.",
+      "trap": "인프라 부하 테스트와 다름.",
+      "url": "https://aws.amazon.com/device-farm/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Comprehend",
+      "name": "Amazon Comprehend",
+      "ko": "자연어 분석",
+      "why": "감정·개체·핵심어 추출",
+      "how": "텍스트 분석 API.",
+      "trap": "번역·음성 합성은 별도.",
+      "url": "https://aws.amazon.com/comprehend/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Kendra",
+      "name": "Amazon Kendra",
+      "ko": "기업 검색",
+      "why": "문서 검색 및 관련 결과",
+      "how": "데이터 소스 인덱싱과 검색.",
+      "trap": "범용 관계형 DB 아님.",
+      "url": "https://aws.amazon.com/kendra/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Lex",
+      "name": "Amazon Lex",
+      "ko": "대화형 봇",
+      "why": "음성·텍스트 대화",
+      "how": "Intent와 slot 기반 상호작용.",
+      "trap": "Polly는 음성 합성.",
+      "url": "https://aws.amazon.com/lex/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Polly",
+      "name": "Amazon Polly",
+      "ko": "텍스트→음성",
+      "why": "음성 합성",
+      "how": "입력 문장을 음성으로 변환.",
+      "trap": "Transcribe 반대.",
+      "url": "https://aws.amazon.com/polly/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Transcribe",
+      "name": "Amazon Transcribe",
+      "ko": "음성→텍스트",
+      "why": "녹음·실시간 음성 인식",
+      "how": "음성에서 텍스트 추출.",
+      "trap": "Polly 반대.",
+      "url": "https://aws.amazon.com/transcribe/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Translate",
+      "name": "Amazon Translate",
+      "ko": "기계 번역",
+      "why": "언어 변환",
+      "how": "텍스트를 다른 언어로 변환.",
+      "trap": "Comprehend 감정 분석과 다름.",
+      "url": "https://aws.amazon.com/translate/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Rekog",
+      "name": "Amazon Rekognition",
+      "ko": "이미지·영상 분석",
+      "why": "객체·콘텐츠 분석",
+      "how": "학습된 시각 분석 API 사용.",
+      "trap": "문서 표/폼 추출은 Textract.",
+      "url": "https://aws.amazon.com/rekognition/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Textract",
+      "name": "Amazon Textract",
+      "ko": "문서 추출",
+      "why": "스캔 문서 글자·표·폼 추출",
+      "how": "문서 구조 분석.",
+      "trap": "단순 이미지 분류와 다름.",
+      "url": "https://aws.amazon.com/textract/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Sage",
+      "name": "Amazon SageMaker AI",
+      "ko": "ML 모델 개발",
+      "why": "자체 모델 학습·배포",
+      "how": "훈련·추론 환경과 ML 워크플로 구성.",
+      "trap": "사전 학습 API만 쓰는 서비스와 구분.",
+      "url": "https://aws.amazon.com/sagemaker-ai/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Video",
+      "name": "Kinesis Video Streams",
+      "ko": "영상 스트리밍",
+      "why": "카메라 영상 수집·전송",
+      "how": "영상 스트림 저장 및 분석 연동.",
+      "trap": "일반 데이터 레코드 스트림과 다르다.",
+      "url": "https://aws.amazon.com/kinesis/video-streams/",
+      "cat": "추가 범위·ML",
+      "core": false
+    },
+    {
+      "id": "Transcoder",
+      "name": "Elastic Transcoder / MediaConvert",
+      "ko": "미디어 변환",
+      "why": "동영상 인코딩",
+      "how": "기존 Elastic Transcoder는 구형 서비스, 신규 설계는 MediaConvert 등 확인.",
+      "trap": "시험 목록에 있더라도 실제 제공 상태 별도 검증.",
+      "url": "https://aws.amazon.com/mediaconvert/",
+      "cat": "추가 범위·ML",
+      "core": false
+    }
+  ],
+  "notes": [],
+  "projects": [
+    {
+      "title": "전자상거래 · 확장 설계",
+      "sub": "가용성 · DB 성능 · 보안",
+      "stages": [
+        [
+          "기본 서비스",
+          "사용자 → ALB → EC2/EKS → RDS",
+          "기본은 요청과 데이터 경로를 분리해 읽는다. DNS는 Route 53이 해석하고, HTTP는 ALB로 전송된다.",
+          "ELB EKS RDS R53"
+        ],
+        [
+          "트래픽 급증",
+          "사용자 → ALB → ASG/ECS → RDS; 앱 → SQS → Worker",
+          "ASG로 실행 용량 증가, SQS로 오래 걸리는 후처리 분리. 큐는 메시지 처리 후 삭제하고 중복 대비.",
+          "ASG ECS SQS"
+        ],
+        [
+          "DB 연결 폭증",
+          "앱/Pod → RDS Proxy → RDS; 앱 → Redis → DB (miss)",
+          "연결 경쟁은 Proxy, 반복 조회는 캐시. HikariCP는 앱 내부 풀이다.",
+          "Proxy Cache"
+        ],
+        [
+          "보고서 부하",
+          "고객 → Primary DB; Primary → Read Replica → 재무팀 조회",
+          "비동기 복제본으로 무거운 읽기 격리. 보고서는 복제 지연을 허용해야 한다.",
+          "Replica"
+        ],
+        [
+          "AZ 장애",
+          "ALB → 다른 AZ 앱 → Primary 전환; Primary → Standby (다른 AZ)",
+          "앱과 DB의 장애 도메인을 각각 제거. Multi-AZ는 백업이 아니므로 PITR 별도.",
+          "MultiAZ HA Backup"
+        ],
+        [
+          "악성 요청",
+          "사용자 → WAF/ALB → 앱 → RDS; GuardDuty → EventBridge → 대응",
+          "IP set 차단은 WAF, 위협 탐지는 GuardDuty. SG는 allow only.",
+          "WAF Guard SG Event"
+        ]
+      ]
+    },
+    {
+      "title": "서버리스 영상 플랫폼",
+      "sub": "동시성 · 비동기 · 워크플로",
+      "stages": [
+        [
+          "접수 API",
+          "사용자 → REST API → Lambda (Event) → 작업 접수",
+          "API 키/요청 검증은 REST, Event는 비동기 접수. 처리 완료와 202를 구분.",
+          "API Invoke Lambda"
+        ],
+        [
+          "영상 저장·처리",
+          "S3 업로드 → S3 이벤트 → SQS → Lambda/Worker → 결과 S3",
+          "영상 파일을 메시지에 넣지 않고 객체 키를 전달. 긴 인코딩은 MediaConvert/Batch 검토.",
+          "S3 S3Tools SQS Batch Transcoder"
+        ],
+        [
+          "콜드 스타트",
+          "API → Provisioned Concurrency → Lambda → 저장소",
+          "트래픽에 맞춰 사전 초기화 용량을 조정. 유휴 비용 및 급증 반응 시간 고려.",
+          "Concurrency AWSScaling"
+        ],
+        [
+          "실패 처리",
+          "Step Functions → 검증 → 인코딩 → 결과 저장; 실패 → Retry/Catch → 알림",
+          "단계별 상태·분기·재시도. 실패 이벤트와 DLQ로 재처리.",
+          "Step SNS FIFO"
+        ]
+      ]
+    },
+    {
+      "title": "글로벌 게임 서비스",
+      "sub": "다중 리전 · 스트림 · DR",
+      "stages": [
+        [
+          "다중 리전 쓰기",
+          "사용자 A → 리전 A DynamoDB ↔ 리전 B DynamoDB ← 사용자 B",
+          "Global Tables는 각 리전 쓰기. MRSC는 정확히 3개 리전 구성과 지원 조건 확인.",
+          "DDB Global DR"
+        ],
+        [
+          "관계형 DR",
+          "Primary Aurora → Secondary Aurora; 장애 → 승격/전환",
+          "Aurora Global DB는 독립 멀티 writer 아님. RPO/RTO와 앱 전환 별도.",
+          "AuroraGlobal R53 DR"
+        ],
+        [
+          "행동 로그",
+          "게임 이벤트 → Kinesis → 소비자 A; Kinesis → 소비자 B; Kinesis → Firehose → S3",
+          "Kinesis는 재처리·보관, enhanced fan-out 독립 읽기. Firehose는 적재.",
+          "Kinesis Firehose S3"
+        ],
+        [
+          "글로벌 접근",
+          "DNS → Global Accelerator → 건강한 리전 ALB",
+          "고정 IP/네트워크 가속과 콘텐츠 CDN을 구분.",
+          "GA CF ELB"
+        ]
+      ]
+    },
+    {
+      "title": "기업 온프레미스 이전",
+      "sub": "네트워크 · 현대화 · DB 이전",
+      "stages": [
+        [
+          "하이브리드 연결",
+          "DC → Direct Connect → DXGW → TGW → VPC; DC → VPN → TGW",
+          "Transit VIF로 TGW 연결. 회선·위치·장비 이중화, 암호화 별도.",
+          "DX TGW VPN"
+        ],
+        [
+          "사설 서비스 접근",
+          "온프레미스 → DX → VPC Interface Endpoint → Firehose",
+          "DX는 AWS까지 통로, PrivateLink는 서비스 사설 입구. DNS·라우팅·SG 필요.",
+          "Endpoint Firehose DX"
+        ],
+        [
+          "앱 현대화",
+          "Java/Tomcat → App2Container → ECR → EKS → RDS SQL Server",
+          "컨테이너화와 MSA 분리, 기존 DB 엔진 유지 시 재설계 감소.",
+          "Mono A2C ECR EKS RDS"
+        ],
+        [
+          "DB와 파일 이전",
+          "SQL Server → DMS → Aurora/Babelfish; NAS → DataSync → S3/EFS",
+          "DB 이전과 파일 이전 구분. Babelfish는 T-SQL 호환성 사전 테스트.",
+          "DMS Babel DataSync EFS"
+        ]
+      ]
+    },
+    {
+      "title": "기업 보안 관제",
+      "sub": "조직 · 규정 · 탐지 · 예방",
+      "stages": [
+        [
+          "계정 통제",
+          "Organizations → OU → SCP → 멤버 계정; 직원 → Identity Center → Role",
+          "SCP는 권한 상한, IAM이 실제 권한. RequestedRegion은 API 대상 리전 제한.",
+          "Org IAM Identity Tower"
+        ],
+        [
+          "규정 준수",
+          "Config rules → Conformance Pack → 규정 평가; GuardDuty/Inspector → Security Hub",
+          "Config는 구성 준수, Hub는 중앙 보안. 결과 통합 설정 확인.",
+          "Config Hub Guard Inspector"
+        ],
+        [
+          "위협 대응",
+          "GuardDuty → EventBridge → Lambda → 격리; CloudTrail → 감사",
+          "위협 탐지, 대응 자동화, 조사(Detective), 감사 기록 분리.",
+          "Guard Event Detective Trail"
+        ],
+        [
+          "비밀·암호화",
+          "앱 Role → Secrets Manager → DB; S3 → KMS Bucket Key",
+          "비밀번호 교체와 키 교체 다름. KMS 유지 비용 최적화는 Bucket Key.",
+          "Secrets KMS S3Enc"
+        ]
+      ]
+    },
+    {
+      "title": "문서 보관 및 분석",
+      "sub": "수명주기 · 비용 · 데이터 레이크",
+      "stages": [
+        [
+          "이전·묶기",
+          "작은 파일 → TAR 그룹화 → DataSync → S3 Glacier Instant",
+          "128KB 최소 과금과 요청 수를 줄임. 묶으면 개별 접근 비용·작업도 증가.",
+          "DataSync Glacier S3"
+        ],
+        [
+          "장기 보관",
+          "Glacier Instant → Lifecycle (1년) → Deep Archive",
+          "즉시 조회 요구 기간 종료 후 저비용 장기 보관. 복원 시간·최소 보관 고려.",
+          "Glacier Backup"
+        ],
+        [
+          "데이터 분석",
+          "S3 → Glue Catalog → Athena → Quick 대시보드; S3 → Redshift",
+          "가끔 SQL은 Athena, 반복적 복잡 분석은 Redshift. Parquet와 파티션으로 스캔 절감.",
+          "Glue Athena Redshift Quick"
+        ],
+        [
+          "로그 진단",
+          "Route 53 → Query Logs → CloudWatch Logs; AWS API → CloudTrail",
+          "DNS 응답 코드와 API 감사 로그는 다른 데이터.",
+          "DNSLog Watch Trail"
+        ]
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "title": "DB 장애·성능",
+      "ids": [
+        "MultiAZ",
+        "Replica",
+        "Proxy",
+        "Cache",
+        "EBS",
+        "BlueGreen"
+      ],
+      "desc": "무엇이 병목인가? 장애 / 읽기 / 연결 / 반복조회 / I/O / 배포"
+    },
+    {
+      "title": "파일·객체·블록",
+      "ids": [
+        "S3",
+        "EBS",
+        "EFS",
+        "FSx",
+        "Gateway"
+      ],
+      "desc": "API 객체 vs 디스크 vs NFS vs 특정 파일 시스템"
+    },
+    {
+      "title": "이벤트 전달·처리",
+      "ids": [
+        "SQS",
+        "FIFO",
+        "SNS",
+        "Event",
+        "Step",
+        "Kinesis",
+        "Firehose"
+      ],
+      "desc": "대기열·알림·라우팅·상태 머신·스트림·적재"
+    },
+    {
+      "title": "권한·인증",
+      "ids": [
+        "IAM",
+        "Org",
+        "Identity",
+        "AD",
+        "Cognito"
+      ],
+      "desc": "API 권한 vs 조직 상한 vs 직원 SSO vs 앱 로그인"
+    },
+    {
+      "title": "보안·감사",
+      "ids": [
+        "WAF",
+        "SG",
+        "Shield",
+        "Guard",
+        "Inspector",
+        "Macie",
+        "Detective",
+        "Config",
+        "Hub",
+        "Trail",
+        "Audit"
+      ],
+      "desc": "예방·탐지·조사·감사·중앙화"
+    },
+    {
+      "title": "비밀·암호화",
+      "ids": [
+        "Secrets",
+        "SSM",
+        "KMS",
+        "ACM",
+        "S3Enc"
+      ],
+      "desc": "암호·설정·키·인증서"
+    },
+    {
+      "title": "네트워크 연결",
+      "ids": [
+        "Peering",
+        "TGW",
+        "VPN",
+        "DX",
+        "Endpoint",
+        "GA",
+        "CF"
+      ],
+      "desc": "연결 범위, 전송 경로, 암호화, 캐시"
+    },
+    {
+      "title": "비용·확장",
+      "ids": [
+        "Purchase",
+        "SP",
+        "ASG",
+        "AWSScaling",
+        "Concurrency",
+        "Budgets"
+      ],
+      "desc": "구매 옵션과 확장 정책은 다른 축"
+    },
+    {
+      "title": "로그·분석",
+      "ids": [
+        "DNSLog",
+        "Trail",
+        "Watch",
+        "Athena",
+        "Search",
+        "Glue",
+        "Redshift",
+        "EMR"
+      ],
+      "desc": "무엇을 기록하고 어떤 방식으로 질의하는가"
+    },
+    {
+      "title": "DB 다중 리전",
+      "ids": [
+        "DR",
+        "MultiAZ",
+        "Replica",
+        "AuroraGlobal",
+        "Global"
+      ],
+      "desc": "RPO/RTO와 독립 쓰기"
+    },
+    {
+      "title": "API·서버리스",
+      "ids": [
+        "API",
+        "Invoke",
+        "Lambda",
+        "Concurrency"
+      ],
+      "desc": "REST 키 검증 vs HTTP / 동기 vs 비동기 / 콜드 스타트"
+    },
+    {
+      "title": "이전·현대화",
+      "ids": [
+        "DMS",
+        "DataSync",
+        "MGN",
+        "A2C",
+        "Babel",
+        "Transfer",
+        "Snow"
+      ],
+      "desc": "DB vs 파일 vs 서버 vs 컨테이너 vs 호환성"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "연결 수가 급증하는 Lambda 앱의 DB 접속 오류를 운영 부담 적게 해결한다.",
+      "ans": "Proxy",
+      "opts": [
+        "Proxy",
+        "Replica",
+        "Cache",
+        "EBS"
+      ],
+      "exp": "DB 연결 재사용이 목적."
+    },
+    {
+      "q": "보고서 쿼리가 고객 트랜잭션 성능에 영향을 준다.",
+      "ans": "Replica",
+      "opts": [
+        "Replica",
+        "MultiAZ",
+        "Proxy",
+        "Cache"
+      ],
+      "exp": "별도 읽기 엔드포인트로 부하 분리."
+    },
+    {
+      "q": "단일 AZ RDS의 자동 장애 전환이 필요하다.",
+      "ans": "MultiAZ",
+      "opts": [
+        "MultiAZ",
+        "Replica",
+        "ASG",
+        "R53"
+      ],
+      "exp": "동기 대기 인스턴스 기반 HA."
+    },
+    {
+      "q": "90일마다 앱 DB 비밀번호를 자동 변경한다.",
+      "ans": "Secrets",
+      "opts": [
+        "Secrets",
+        "SSM",
+        "KMS",
+        "ACM"
+      ],
+      "exp": "실제 DB 암호와 secret 동기 교체."
+    },
+    {
+      "q": "회사 직원이 여러 AWS 계정에 SSO로 들어간다.",
+      "ans": "Identity",
+      "opts": [
+        "Identity",
+        "Cognito",
+        "KMS",
+        "WAF"
+      ],
+      "exp": "직원 SSO와 고객 인증 구분."
+    },
+    {
+      "q": "앱 회원이 로그인하여 자기 S3 객체만 접근한다.",
+      "ans": "Cognito",
+      "opts": [
+        "Cognito",
+        "Identity",
+        "AD",
+        "Org"
+      ],
+      "exp": "앱 인증과 임시 AWS 권한 부여."
+    },
+    {
+      "q": "여러 계정의 허용 작업 상한을 제어한다.",
+      "ans": "Org",
+      "opts": [
+        "Org",
+        "Config",
+        "Trail",
+        "Hub"
+      ],
+      "exp": "SCP는 권한 부여가 아닌 상한."
+    },
+    {
+      "q": "악성 IP를 ALB에서 차단한다.",
+      "ans": "WAF",
+      "opts": [
+        "WAF",
+        "SG",
+        "Detective",
+        "RAM"
+      ],
+      "exp": "Web ACL에 IP set Block."
+    },
+    {
+      "q": "S3 민감정보를 자동 발견한다.",
+      "ans": "Macie",
+      "opts": [
+        "Macie",
+        "Guard",
+        "Inspector",
+        "WAF"
+      ],
+      "exp": "S3 데이터 분류."
+    },
+    {
+      "q": "EC2 소프트웨어 취약점을 검사한다.",
+      "ans": "Inspector",
+      "opts": [
+        "Inspector",
+        "Guard",
+        "Detective",
+        "Config"
+      ],
+      "exp": "CVE와 취약점 검사."
+    },
+    {
+      "q": "누가 DNS 레코드를 삭제했는지 조사한다.",
+      "ans": "Trail",
+      "opts": [
+        "Trail",
+        "DNSLog",
+        "Watch",
+        "Advisor"
+      ],
+      "exp": "AWS API 관리 이벤트."
+    },
+    {
+      "q": "DNS 응답 코드 NXDOMAIN을 기록한다.",
+      "ans": "DNSLog",
+      "opts": [
+        "DNSLog",
+        "Trail",
+        "Config",
+        "Advisor"
+      ],
+      "exp": "권한 DNS 질의 로그."
+    },
+    {
+      "q": "여러 준수 규칙을 묶어 적용한다.",
+      "ans": "Config",
+      "opts": [
+        "Config",
+        "Inspector",
+        "Hub",
+        "IAM"
+      ],
+      "exp": "Conformance Pack."
+    },
+    {
+      "q": "앱 보안 결과를 중앙에서 검토한다.",
+      "ans": "Hub",
+      "opts": [
+        "Hub",
+        "SSM",
+        "WAF",
+        "ECR"
+      ],
+      "exp": "보안 finding 통합."
+    },
+    {
+      "q": "알 수 없는 시간에 트래픽이 급증해 CPU 목표값을 유지한다.",
+      "ans": "ASG",
+      "opts": [
+        "ASG",
+        "SP",
+        "Purchase",
+        "Placement"
+      ],
+      "exp": "Target tracking 기반 확장."
+    },
+    {
+      "q": "람다 초기화 지연을 줄이되 유휴 비용도 줄인다.",
+      "ans": "Concurrency",
+      "opts": [
+        "Concurrency",
+        "Purchase",
+        "SQS",
+        "R53"
+      ],
+      "exp": "Provisioned concurrency 자동 조정."
+    },
+    {
+      "q": "API 키·요청 검증이 필요한 서버리스 API.",
+      "ans": "API",
+      "opts": [
+        "API",
+        "ELB",
+        "R53",
+        "GA"
+      ],
+      "exp": "REST API 기능 선택."
+    },
+    {
+      "q": "긴 작업은 접수만 응답하고 처리 결과를 기다리지 않는다.",
+      "ans": "Invoke",
+      "opts": [
+        "Invoke",
+        "Concurrency",
+        "Proxy",
+        "ASG"
+      ],
+      "exp": "Event 비동기 호출."
+    },
+    {
+      "q": "주문 접수와 배송 처리를 분리해 버퍼링한다.",
+      "ans": "SQS",
+      "opts": [
+        "SQS",
+        "SNS",
+        "Step",
+        "Kinesis"
+      ],
+      "exp": "작업 큐에서 비동기 소비."
+    },
+    {
+      "q": "동일 주문의 이벤트 순서와 중복 전송 억제가 필요하다.",
+      "ans": "FIFO",
+      "opts": [
+        "FIFO",
+        "Event",
+        "SNS",
+        "Firehose"
+      ],
+      "exp": "MessageGroupId 단위 순서."
+    },
+    {
+      "q": "하나의 이벤트를 결제·배송·분석 시스템에 전달한다.",
+      "ans": "SNS",
+      "opts": [
+        "SNS",
+        "SQS",
+        "Proxy",
+        "EBS"
+      ],
+      "exp": "팬아웃 후 소비자별 큐 구성."
+    },
+    {
+      "q": "여러 단계 실행, 조건 분기, 재시도 상태를 관리한다.",
+      "ans": "Step",
+      "opts": [
+        "Step",
+        "SQS",
+        "SNS",
+        "Event"
+      ],
+      "exp": "상태 머신."
+    },
+    {
+      "q": "여러 분석 소비자가 90일 이상 이벤트를 다시 읽어야 한다.",
+      "ans": "Kinesis",
+      "opts": [
+        "Kinesis",
+        "SQS",
+        "Firehose",
+        "SNS"
+      ],
+      "exp": "장기 스트림과 독립 소비. 순서 범위 설계."
+    },
+    {
+      "q": "로그를 S3로 버퍼링·변환하여 자동 적재한다.",
+      "ans": "Firehose",
+      "opts": [
+        "Firehose",
+        "Kinesis",
+        "SQS",
+        "RDS"
+      ],
+      "exp": "관리형 전달 파이프라인."
+    },
+    {
+      "q": "DB 항목 변경 시 후처리 이벤트를 생성한다.",
+      "ans": "Streams",
+      "opts": [
+        "Streams",
+        "DMS",
+        "SNS",
+        "Proxy"
+      ],
+      "exp": "DynamoDB 변경 스트림."
+    },
+    {
+      "q": "여러 리전에서 사용자 데이터 쓰기를 독립 처리한다.",
+      "ans": "Global",
+      "opts": [
+        "Global",
+        "AuroraGlobal",
+        "MultiAZ",
+        "Cache"
+      ],
+      "exp": "다중 활성 DB."
+    },
+    {
+      "q": "관계형 DB를 다른 리전에 복제해 DR을 준비한다.",
+      "ans": "AuroraGlobal",
+      "opts": [
+        "AuroraGlobal",
+        "Global",
+        "MultiAZ",
+        "EFS"
+      ],
+      "exp": "단일 기본 writer와 보조 리전."
+    },
+    {
+      "q": "운영 DB의 스키마 변경을 스테이징에서 검증한 뒤 전환한다.",
+      "ans": "BlueGreen",
+      "opts": [
+        "BlueGreen",
+        "Replica",
+        "Proxy",
+        "Cache"
+      ],
+      "exp": "복제된 Green과 switchover."
+    },
+    {
+      "q": "SQL Server 라이선스 의존을 줄이고 T-SQL 재작성을 최소화한다.",
+      "ans": "Babel",
+      "opts": [
+        "Babel",
+        "Redshift",
+        "RDS",
+        "DDB"
+      ],
+      "exp": "부분 호환을 먼저 검증."
+    },
+    {
+      "q": "온프레미스 Java/Tomcat을 컨테이너화한다.",
+      "ans": "A2C",
+      "opts": [
+        "A2C",
+        "DMS",
+        "DataSync",
+        "Glue"
+      ],
+      "exp": "기존 앱 패키징 자동화 지원."
+    },
+    {
+      "q": "여러 Linux 컨테이너가 파일을 공유하고 종료 후에도 보관한다.",
+      "ans": "EFS",
+      "opts": [
+        "EFS",
+        "EBS",
+        "S3",
+        "Cache"
+      ],
+      "exp": "NFS 공유 파일 시스템."
+    },
+    {
+      "q": "높은 지속적 DB 디스크 입출력과 낮은 지연이 필요하다.",
+      "ans": "EBS",
+      "opts": [
+        "EBS",
+        "Replica",
+        "MultiAZ",
+        "Proxy"
+      ],
+      "exp": "Provisioned IOPS 유형 검토."
+    },
+    {
+      "q": "아주 드물게 조회하지만 즉시 읽어야 하는 보관 데이터.",
+      "ans": "Glacier",
+      "opts": [
+        "Glacier",
+        "EFS",
+        "EBS",
+        "Gateway"
+      ],
+      "exp": "Glacier Instant Retrieval."
+    },
+    {
+      "q": "KMS 키를 유지하며 반복 호출 비용을 줄인다.",
+      "ans": "S3Enc",
+      "opts": [
+        "S3Enc",
+        "Secrets",
+        "ACM",
+        "IAM"
+      ],
+      "exp": "S3 Bucket Key. KMS 호출 완전 제거 아님."
+    },
+    {
+      "q": "S3 업로드 직후 썸네일을 생성한다.",
+      "ans": "S3Tools",
+      "opts": [
+        "S3Tools",
+        "Athena",
+        "Glacier",
+        "Backup"
+      ],
+      "exp": "S3 Event Notification→Lambda."
+    },
+    {
+      "q": "여러 VPC와 온프레미스를 중앙 라우터에 연결한다.",
+      "ans": "TGW",
+      "opts": [
+        "TGW",
+        "Peering",
+        "SG",
+        "R53"
+      ],
+      "exp": "Transit Gateway hub."
+    },
+    {
+      "q": "온프레미스에 안정적인 고대역폭 전용 회선이 필요하다.",
+      "ans": "DX",
+      "opts": [
+        "DX",
+        "VPN",
+        "Peering",
+        "NAT"
+      ],
+      "exp": "Direct Connect. 암호화 별도."
+    },
+    {
+      "q": "인터넷 없이 지원 AWS 서비스에 사설 IP로 연결한다.",
+      "ans": "Endpoint",
+      "opts": [
+        "Endpoint",
+        "NAT",
+        "GA",
+        "Peering"
+      ],
+      "exp": "Interface endpoint/PrivateLink."
+    },
+    {
+      "q": "전 세계 TCP 앱에 고정 IP와 지연 최적화가 필요하다.",
+      "ans": "GA",
+      "opts": [
+        "GA",
+        "CF",
+        "R53",
+        "WAF"
+      ],
+      "exp": "Global Accelerator는 콘텐츠 캐시 없음."
+    },
+    {
+      "q": "S3 로그에 가끔 SQL로 질의한다.",
+      "ans": "Athena",
+      "opts": [
+        "Athena",
+        "EMR",
+        "RDS",
+        "Search"
+      ],
+      "exp": "서버리스 스캔 기반 SQL."
+    },
+    {
+      "q": "복잡한 데이터 웨어하우스 OLAP 분석.",
+      "ans": "Redshift",
+      "opts": [
+        "Redshift",
+        "RDS",
+        "DDB",
+        "EFS"
+      ],
+      "exp": "컬럼형 분석."
+    },
+    {
+      "q": "온프레미스 수백만 개 파일을 S3로 복사·검증한다.",
+      "ans": "DataSync",
+      "opts": [
+        "DataSync",
+        "DMS",
+        "MGN",
+        "Step"
+      ],
+      "exp": "파일 이동 서비스."
+    },
+    {
+      "q": "DB 엔진을 변경하면서 CDC로 이전한다.",
+      "ans": "DMS",
+      "opts": [
+        "DMS",
+        "DataSync",
+        "Snow",
+        "ECR"
+      ],
+      "exp": "스키마 변환 별도 확인."
+    },
+    {
+      "q": "1~3년 약정 중 리전과 인스턴스 패밀리 변화 가능성이 있다.",
+      "ans": "SP",
+      "opts": [
+        "SP",
+        "Purchase",
+        "ASG",
+        "EC2"
+      ],
+      "exp": "Compute Savings Plans 유연성."
+    },
+    {
+      "q": "AWS 인프라를 템플릿으로 재현하고 변경한다.",
+      "ans": "CFn",
+      "opts": [
+        "CFn",
+        "Config",
+        "Trail",
+        "Watch"
+      ],
+      "exp": "IaC와 구성 감사 구분."
+    },
+    {
+      "q": "실수로 테이블을 삭제했는데 Multi-AZ도 있다. 복구한다.",
+      "ans": "Backup",
+      "opts": [
+        "Backup",
+        "Replica",
+        "MultiAZ",
+        "Proxy"
+      ],
+      "exp": "PITR 또는 백업 복원, 복제는 삭제도 전달."
+    },
+    {
+      "q": "리전 장애에 허용 데이터 손실 시간과 중단 시간을 정한다.",
+      "ans": "DR",
+      "opts": [
+        "DR",
+        "HA",
+        "R53",
+        "ELB"
+      ],
+      "exp": "RPO vs RTO."
+    },
+    {
+      "q": "카드번호 필드만 특정 서비스에서 복호화하게 한다.",
+      "ans": "CFsec",
+      "opts": [
+        "CFsec",
+        "WAF",
+        "SG",
+        "ACM"
+      ],
+      "exp": "CloudFront 필드 수준 암호화."
+    },
+    {
+      "q": "여러 VPC를 잇는 두 개 피어링을 통해 제3 VPC까지 연결하고 싶다.",
+      "ans": "TGW",
+      "opts": [
+        "TGW",
+        "Peering",
+        "SG",
+        "NAT"
+      ],
+      "exp": "Peering은 비전이성. 중앙 연결 고려."
+    },
+    {
+      "q": "중단 불가능한 EC2 배치 작업의 구매 방식과 용량 보장을 함께 비교해야 한다. 어느 개념을 먼저 검토하는가?",
+      "ans": "Purchase",
+      "opts": [
+        "Purchase",
+        "ASG",
+        "Placement",
+        "Kinesis"
+      ],
+      "exp": "Spot은 제외하고 On-Demand·RI·용량 예약의 역할을 비교."
+    }
+  ]
+}</script><script>
+'use strict';const D=JSON.parse(document.getElementById('atlas-data').textContent), C=Object.fromEntries(D.concepts.map(c=>[c.id,c]));const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const key='saa-atlas-1';let storageOK=true;let S={mastered:[],bookmarks:[],attempts:[],notes:[]};try{let r=JSON.parse(localStorage.getItem(key)||'null');if(r)S={...S,...r}}catch(e){storageOK=false}function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){storageOK=false}}const nav=[['home','⌂','학습 대시보드'],['services','▦','전체 개념 지도'],['compare','≋','서비스 비교'],['projects','◇','프로젝트 실습'],['notes','▤','개인 오답 노트'],['flash','◈','암기 카드'],['quiz','✓','이해도 퀴즈'],['sources','↗','출처·기록 관리']];let page='home',category='전체',filter='all',query='',noteFilter='all',project=0,stage=0,flashIndex=0,flashShow=false,flashMode='core',quizMode='all',quizOrder=[],qi=0,picked=null,quizScore=0,quizDone=false;const cats=[...new Set(D.concepts.map(c=>c.cat))];const weakIds=[];const total=D.concepts.length;const allNotes=()=>[...D.notes,...S.notes];const mastered=id=>S.mastered.includes(id);const b=(label,action,cls='')=>`<button class="btn ${cls}" data-act="${action}">${esc(label)}</button>`;const link=id=>C[id]?`<button class="linkbtn" data-concept="${id}">${esc(C[id].name)}</button>`:'';const tags=ids=>ids.map(id=>C[id]?`<button class="chip ${mastered(id)?'on':''}" data-concept="${id}">${esc(C[id].name)}</button>`:'').join('');const progress=(a,z)=>`<div class="progress"><i style="width:${z?Math.min(100,a/z*100):0}%"></i></div>`;const heading=(ey,t,d)=>`<div class="eyebrow">${ey}</div><h1>${t}</h1><p class="lead">${d}</p>`;function flow(s){return '<div class="flow">'+s.split(';').map(path=>'<div class="path">'+path.trim().split(/\s*(→|←|↔)\s*/).map((x,i)=>i%2?`<span class="arrow">${x}</span>`:`<div class="node">${esc(x)}</div>`).join('')+'</div>').join('')+'</div>'}function countStats(){return S.attempts.reduce((a,x)=>(a.total++,a.right+=Number(x.correct),a),{total:0,right:0})}function renderNav(){weakIds.splice(0,weakIds.length,...new Set(allNotes().filter(n=>!n.correct||['보충','논쟁'].includes(n.kind)).flatMap(n=>n.ids)));$('#nav').innerHTML=nav.map(([id,ic,n])=>`<button class="${page===id?'active':''}" data-page="${id}"><span>${ic}</span>${n}</button>`).join('');$('#crumb').textContent=nav.find(x=>x[0]===page)[2]}
+function home(){let stats=countStats();const core=D.concepts.filter(c=>c.core);return `<section class="hero"><div><div class="eyebrow">YOUR CLOUD ARCHITECTURE ATLAS</div><h1>외우는 AWS에서<br>설계하는 AWS로.</h1><p>전체 구조를 먼저 보고, 개념을 비교하고, 프로젝트에서 적용한 뒤 퀴즈로 검증하자. 문제를 더 풀기 전에 지식의 빈틈을 채우는 학습실.</p>${b('핵심 개념부터 시작 →','core','primary')} ${b('프로젝트로 이해하기','go:projects')}</div><div class="heroart">${[['접근·보안','DNS · CDN · WAF'],['요청·컴퓨팅','ALB · ECS · Lambda'],['비동기·데이터','SQS · RDS · DynamoDB'],['운영·복원력','Config · Backup · DR']].map(([a,z])=>`<div class="layer"><b>${a}</b>${z}</div>`).join('')}</div></section><div class="section grid four">${[['학습 기록',allNotes().length+'개','직접 추가 또는 JSON 복원'],['개념 지도',total+'개','공식 범위 목록 + 주요 기능'],['내가 이해한 개념',S.mastered.length+'개','직접 이해 완료 표시'],['새 퀴즈',stats.total?Math.round(stats.right/stats.total*100)+'%':'—',stats.total+'회 응답 · 자체 제작']].map(([a,v,d])=>`<div class="card"><div class="small muted">${a}</div><div class="stat">${v}</div><div class="small muted">${d}</div></div>`).join('')}</div><section class="section"><div class="sectionhead"><h2>오늘의 우선 학습</h2>${b('전체 오답 보기','go:notes','tiny')}</div><div class="grid">${[['DB 장애와 부하 분리','MultiAZ Replica Proxy DR','63 · 74 · 95 · 100'],['메시지와 비동기','SQS FIFO Step Kinesis Invoke','86 · 97 · 99'],['권한과 규정 준수','IAM Org Secrets Config','55 · 69 · 77 · 88'],['연결 구조','DX TGW Endpoint VPN','72 · 85 · 98'],['스토리지 최적화','S3Enc Glacier EBS EFS','54 · 79 · 92'],['컴퓨팅 비용·확장','ASG SP Concurrency A2C','57 · 83 · 91 · 96']].map(([t,ids,n])=>`<article class="card"><div class="eyebrow">CORE REVIEW</div><h3>${t}</h3><div class="groupbar" style="margin-top:12px">${tags(ids.split(' '))}</div></article>`).join('')}</div></section><section class="section"><div class="sectionhead"><h2>전체 학습 진도</h2>${b('개념 지도','go:services','tiny')}</div><div class="grid two">${cats.map(cat=>{let cs=D.concepts.filter(c=>c.cat===cat),n=cs.filter(c=>mastered(c.id)).length;return `<div class="card"><div class="listrow" style="padding:0;border:0"><button class="linkbtn" data-cat="${esc(cat)}">${esc(cat)}</button><span class="small muted">${n}/${cs.length}</span></div>${progress(n,cs.length)}</div>`}).join('')}</div></section><section class="section card"><h2>시험의 네 가지 설계 목표</h2><p class="muted small">공식 시험 비중 · 개인 정답률과 다름</p>${[['보안',30],['복원력',26],['고성능',24],['비용 최적화',20]].map(([x,y])=>`<div class="listrow"><b>${x}</b><span>${y}%</span></div>`).join('')}<div class="callout">목적 → 필수 요구사항 → 기술적 가능성 → 대안 비교 → 비용/운영 최적화. 키워드는 후보를 찾는 도구이지 정답 그 자체가 아니다.</div></section>`}
+function services(){let list=D.concepts.filter(c=>(category==='전체'||c.cat===category)&&(filter==='all'||filter==='core'&&c.core||filter==='weak'&&weakIds.includes(c.id)||filter==='saved'&&S.bookmarks.includes(c.id)||filter==='unlearned'&&!mastered(c.id))&&(!query||[c.name,c.ko,c.why,c.how,c.trap,c.id].join(' ').toLowerCase().includes(query.toLowerCase())));return heading('01 / KNOWLEDGE MAP','전체 개념 지도','서비스 이름, 존재 목적, 동작 원리, 시험 함정과 공식 문서를 함께 공부해.')+`<div class="tools"><input id="localSearch" placeholder="개념 검색" value="${esc(query)}"><select id="serviceFilter" aria-label="개념 필터">${[['all','전체'],['core','핵심'],['weak','내 취약 개념'],['saved','저장한 개념'],['unlearned','미학습']].map(([v,l])=>`<option value="${v}" ${filter===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="groupbar">${['전체',...cats].map(x=>`<button class="chip ${category===x?'on':''}" data-cat="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="small muted" style="margin:14px 0">${list.length}개 개념 · 카드를 열어 학습 완료 또는 저장 가능</p><div class="grid">${list.map(c=>`<article class="card service" tabindex="0" role="button" data-concept="${c.id}"><div style="display:flex;justify-content:space-between;gap:8px"><div class="iconbox">${esc(c.id.slice(0,2).toUpperCase())}</div><div>${c.core?'<span class="tag">핵심</span>':''}${mastered(c.id)?'<span class="tag ok">이해 완료</span>':''}</div></div><h3>${esc(c.name)}</h3><p class="muted">${esc(c.ko)}</p><p>${esc(c.why)}</p><div class="foot"><span class="small muted">${esc(c.cat)}</span><span style="color:var(--teal)">열기 ↗</span></div></article>`).join('')||'<div class="empty">검색 결과 없음</div>'}</div>`}
+function compare(){return heading('02 / COMPARE','헷갈리는 서비스 비교','정답 이름보다 결정적인 차이부터 기억하자.')+D.comparisons.map((g,i)=>`<section class="section card"><div class="eyebrow">COMPARE ${String(i+1).padStart(2,'0')}</div><h2>${esc(g.title)}</h2><p class="muted">${esc(g.desc)}</p><div class="tablewrap"><table><thead><tr><th style="width:24%">서비스</th><th style="width:29%">해결하는 문제</th><th>선택 조건·주의</th></tr></thead><tbody>${g.ids.map(id=>`<tr><td>${link(id)}<br><span class="muted small">${esc(C[id].ko)}</span></td><td>${esc(C[id].why)}</td><td>${esc(C[id].trap)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}
+function projects(){let p=D.projects[project],s=p.stages[stage];return heading('03 / ARCHITECTURE LAB','프로젝트 시뮬레이션','상황을 선택하면 설계가 어떻게 바뀌는지 확인해. 실제 AWS 자원은 생성하지 않는 개념 실습이야.')+`<div class="section projectpick">${D.projects.map((x,i)=>`<button data-project="${i}" class="${project===i?'sel':''}"><div class="eyebrow">PROJECT 0${i+1}</div><b>${esc(x.title)}</b><div class="small muted">${esc(x.sub)}</div></button>`).join('')}</div><section class="section card"><h2>${esc(p.title)}</h2><div class="tools">${p.stages.map((x,i)=>b(x[0],'stage:'+i,i===stage?'sel':'')).join('')}</div><div class="eyebrow">SCENARIO ${stage+1}</div><h3>${esc(s[0])}</h3>${flow(s[1])}<div class="callout">${esc(s[2])}</div><div class="groupbar">${tags(s[3].split(' '))}</div><p class="small muted">개념적 데이터/제어 흐름. 실제 네트워크 경계, IAM, 용량, 실패 처리는 상세 설계 필요.</p></section><section class="section grid two"><div class="card"><h3>DB 연결 풀 간단 계산</h3><p class="muted small">연결 풀 계산: Pod 수 × 최대 풀 크기. 전체 연결 한도에서 운영 여유와 다른 앱 연결을 빼야 한다.</p><label>Pod 개수 <input type="range" id="pods" min="1" max="20" value="6"></label><br><label>Pod당 최대 연결 <input type="range" id="pool" min="1" max="20" value="4"></label><div id="poolres" class="callout"></div><p class="small muted">예시 DB 한도 30. Proxy가 모든 세션을 다중화한다는 의미는 아님.</p></div><div class="card"><h3>S3 작은 파일 과금 용량</h3><p class="small muted">IA/Glacier Instant 최소 128KiB 기준. 실제 비용은 저장 기간·요청·검색 비용 포함 필요.</p><label>파일 개수 (만 개) <input type="range" id="files" min="1" max="500" value="100"></label><br><label>파일 크기 (KiB) <input type="range" id="size" min="1" max="256" value="10"></label><div id="s3res" class="callout"></div></div></section>`}
+function notes(){let list=allNotes().filter(n=>noteFilter==='all'||noteFilter==='wrong'&&!n.correct||noteFilter==='dispute'&&n.kind==='논쟁'||noteFilter==='review'&&['반복','보충','오답','미확인'].includes(n.kind)||noteFilter==='custom'&&n.custom);return heading('04 / MY LEARNING','개인 오답 노트','채점 결과와 기술적 이해를 분리해 기록한다. 정답 논쟁은 공식 시험 정답으로 확정하지 않는다.')+`<section class="section card"><div class="sectionhead"><div><h2>개인 기록 · ${allNotes().filter(n=>n.correct).length}/${allNotes().length} 정답</h2><span class="small muted">녹색: 정답 · 붉은색: 오답 · 주황 밑줄: 논쟁</span></div>${b('+ 학습 기록 추가','addnote','primary')}</div><div class="numgrid">${allNotes().map(n=>`<button class="${n.correct?'':'wrong'} ${n.kind==='논쟁'?'disputed':''}" data-note="${esc(n.q)}">${esc(n.q)}</button>`).join('')}</div><div class="callout warn">개인 기록은 브라우저에만 저장된다. 기존 기록은 출처·기록 관리에서 JSON으로 가져올 수 있다. 실제 시험 점수로 환산하지 않음.</div></section><div class="tools">${[['all','전체'],['wrong','사이트 오답'],['dispute','정답 논쟁'],['review','개념 보충·오답'],['custom','직접 추가']].map(([v,l])=>b(l,'nf:'+v,noteFilter===v?'sel':'')).join('')}</div><div class="card tablewrap"><table><thead><tr><th>문항</th><th>상태</th><th>판단 교정</th><th>개념</th></tr></thead><tbody>${list.map(n=>`<tr><td><button class="linkbtn" data-note="${esc(n.q)}">Q${esc(n.q)}</button></td><td><span class="tag ${n.correct?'ok':'bad'}">${n.correct?'정답':'오답'}</span><span class="tag ${n.kind==='논쟁'?'warn':''}">${esc(n.kind)}</span></td><td>${esc(n.desc)}</td><td>${n.ids.map(link).join(' · ')}</td></tr>`).join('')||'<tr><td colspan="4">기록 없음</td></tr>'}</tbody></table></div>`}
+function flashList(){return D.concepts.filter(c=>flashMode==='all'||flashMode==='core'&&c.core||flashMode==='weak'&&weakIds.includes(c.id)||flashMode==='saved'&&S.bookmarks.includes(c.id)||flashMode==='unlearned'&&!mastered(c.id))}function flash(){let list=flashList();flashIndex=Math.min(flashIndex,Math.max(0,list.length-1));let c=list[flashIndex];return heading('05 / ACTIVE RECALL','암기 카드','상황만 보고 서비스와 이유를 떠올린 뒤 정답을 열어 봐.')+`<div class="tools">${[['core','핵심'],['weak','내 취약점'],['all','전체'],['saved','저장'],['unlearned','미학습']].map(([v,l])=>b(l,'fm:'+v,flashMode===v?'sel':'')).join('')}</div>${c?`<section class="card quizcard"><div class="small muted">${flashIndex+1} / ${list.length} · ${esc(c.cat)}</div>${progress(flashIndex+1,list.length)}<div class="flash"><div><div class="eyebrow">${flashShow?'ANSWER':'QUESTION'}</div><h2>${esc(flashShow?c.name:c.why)}</h2>${flashShow?`<p>${esc(c.how)}</p><p class="muted">주의: ${esc(c.trap)}</p>`:'<p class="muted">무슨 서비스가 필요한지, 왜 필요한지 말해 봐.</p>'}</div>${b(flashShow?'질문 다시 보기':'정답 공개','flip','primary')}</div><div class="tools">${b('← 이전','fp')}${b('다음 →','fn')}${b('자세히','detail:'+c.id)}${b(mastered(c.id)?'이해 완료 취소':'이해 완료','master:'+c.id,mastered(c.id)?'sel':'')}</div></section>`:'<div class="card empty">해당 카드가 없음. 다른 필터를 선택해 줘.</div>'}`}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function startQuiz(mode){quizMode=mode;let list=D.quiz.filter(q=>mode==='all'||mode==='weak'&&weakIds.includes(q.ans)||mode==='mistakes'&&S.attempts.some(a=>a.id===q.ans&&!a.correct));quizOrder=shuffle(list).slice(0,mode==='all'?50:10).map(q=>({...q,opts:shuffle(q.opts)}));qi=0;picked=null;quizScore=0;quizDone=false}function quiz(){let q=quizOrder[qi];return heading('06 / KNOWLEDGE CHECK','이해도 퀴즈','기존 덤프와 별개로 만든 개념 확인 문제 50개. 합격률 예측용이 아니라 학습용이야.')+`<div class="tools">${b('전체 50문제','quiz:all',quizMode==='all'?'sel':'')}${b('취약 개념 10문제','quiz:weak',quizMode==='weak'?'sel':'')}${b('퀴즈 오답 재도전','quiz:mistakes',quizMode==='mistakes'?'sel':'')}</div>`+(quizDone?`<div class="card quizcard"><div class="eyebrow">SESSION RESULT</div><h2>이번 퀴즈 ${quizScore} / ${quizOrder.length}</h2><p>정답률 ${Math.round(quizScore/quizOrder.length*100)}% · 정답 근거를 설명할 수 있는지 다시 확인해.</p>${b('새 퀴즈','quiz:'+quizMode,'primary')}</div>`:q?`<div class="card quizcard"><div class="small muted">문제 ${qi+1} / ${quizOrder.length} · 현재 정답 ${quizScore}</div>${progress(qi,quizOrder.length)}<h2 style="margin:18px 0">${esc(q.q)}</h2>${q.opts.map(id=>`<button class="option ${picked?(id===q.ans?'right':picked===id?'wrong':''):''}" data-answer="${id}" ${picked?'disabled':''}>${esc(C[id].name)}</button>`).join('')}${picked?`<div class="callout ${picked===q.ans?'':'warn'}"><b>${picked===q.ans?'정답':'오답'}</b> · ${esc(q.exp)}<br>${link(q.ans)}</div>${b(qi===quizOrder.length-1?'결과 보기':'다음 문제 →','qnext','primary')}`:'<p class="small muted">선택 전 이유를 먼저 말해 보자.</p>'}</div>`:'<div class="card empty">해당 모드에 문제가 없어. 전체 또는 취약 퀴즈를 시작해 줘.</div>')}
+function sources(){let stats=countStats();return heading('07 / SOURCES & DATA','출처 및 학습 기록','개념의 근거와 학습 데이터 보관 방법.')+`<div class="section grid two"><section class="card"><h2>공식 기준</h2><p>공식 시험 범위 목록과 주요 변경 사항을 확인하여 만든 독립 학습 자료. 목록 자체는 비포괄적이며 바뀔 수 있어.</p><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html">SAA-C03 시험 안내서 ↗</a></div><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html">공식 범위 서비스 ↗</a></div><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-technologies-concepts.html">기술·개념 목록 ↗</a></div><p class="small muted">전체 개념은 공식 범위 대조 및 일반 기술 설명. 모든 세부 문장·링크를 전수 검증한 것은 아니며 각 카드의 공식 링크에서 최신 제약을 재확인해야 함. 2026-12-12 기준.</p></section><section class="card"><h2>기록 내보내기·가져오기</h2><p>이해 완료 ${S.mastered.length}개 · 저장 ${S.bookmarks.length}개 · 퀴즈 응답 ${stats.total}회 · 추가 노트 ${S.notes.length}개</p><div class="tools">${b('JSON 백업 다운로드','export','primary')}${b('JSON 복원','import')}</div><p class="small muted">브라우저 localStorage 기반. 다른 기기나 새 파일에서 자동 동기화되지 않음. 파일을 업데이트하기 전에 JSON 백업 권장. 사이트는 외부 요청 없이 동작하며 공식 링크 클릭 시에만 외부 페이지를 엶.</p>${!storageOK?'<div class="callout warn">이 브라우저의 로컬 저장이 제한되어 있어. JSON 백업을 사용해.</div>':''}</section></div><section class="section card"><h2>최신 기능과 구형 문제 구분</h2><div class="tablewrap"><table><thead><tr><th>항목</th><th>현행 기준</th><th>주의</th></tr></thead><tbody><tr><td>${link('Lambda')}</td><td>일반 Event Function 최대 30분</td><td>과거 15분. Managed Instances 등 예외 별도.</td></tr><tr><td>${link('Global')}</td><td>MRSC RPO 0, 3개 리전 구성</td><td>MREC 복제 지연은 1초 미만 보장 아님.</td></tr><tr><td>${link('Kinesis')}</td><td>최대 365일 보관</td><td>샤드·파티션 키 순서. 레코드 크기와 처리량 최신 제한 확인.</td></tr><tr><td>${link('ACM')}</td><td>내보내기 가능한 공개 인증서 옵션</td><td>EC2에 갱신 인증서 재배포는 별도.</td></tr><tr><td>${link('SNS')}</td><td>설정에 따라 최대 1MiB 메시지</td><td>예전 256KB 기준 문제와 차이. FIFO archive 별도.</td></tr><tr><td>${link('NAT')}</td><td>Regional 및 Zonal NAT 옵션</td><td>리전 지원·동작·비용 확인.</td></tr></tbody></table></div></section>`}
+const views={home,services,compare,projects,notes,flash,quiz,sources};function render(){renderNav();$('#app').innerHTML=views[page]()+`<div class="footer">SAA Atlas · 개인 학습용 · 공식 AWS 시험 문제 또는 합격 보장 자료가 아님.</div>`;if(page==='projects'){calc();$('#app').querySelectorAll('input[type=range]').forEach(x=>x.addEventListener('input',calc))}if(page==='services'){let l=$('#localSearch');l.addEventListener('input',()=>{let pos=l.selectionStart;query=l.value;render();let n=$('#localSearch');n.focus();n.setSelectionRange(pos,pos)});$('#serviceFilter').addEventListener('change',e=>{filter=e.target.value;render()})}}function go(p){page=p;if(page==='quiz'&&!quizOrder.length)startQuiz('all');render();window.scrollTo(0,0)}function calc(){let p=+$('#pods').value,k=+$('#pool').value,n=p*k;$('#poolres').innerHTML=`<b>${p} Pod × ${k} = ${n}개</b><br>${progress(n,30)}<span class="small">${n>30?'예시 한도 30 초과':n===30?'예시 한도 도달 · 여유 없음':'예시 한도 이내 · 여유 '+(30-n)+'개'}</span>`;let f=+$('#files').value*10000,z=+$('#size').value;$('#s3res').innerHTML=`<b>${f.toLocaleString()}개 × ${z}KiB</b><br>실제 ${(f*z/1048576).toFixed(2)} GiB / 개별 과금 ${(f*Math.max(z,128)/1048576).toFixed(2)} GiB<br><span class="small">${(Math.max(z,128)/z).toFixed(1)}배 · 그룹화 후 오버헤드 제외</span>`}
+function show(html){$('#dialogbody').innerHTML=html;if(!$('#dialog').open)$('#dialog').showModal();$('#dialogbody').scrollTop=0}function detail(id){let c=C[id];if(!c)return;let ns=allNotes().filter(n=>n.ids.includes(id));show(`<div class="eyebrow">${esc(c.cat)} · ${c.core?'핵심 개념':'확장 개념'}</div><h2>${esc(c.name)}</h2><p class="muted">${esc(c.ko)}</p><div class="detailgrid"><div class="card"><h3>왜 쓰나</h3><p>${esc(c.why)}</p></div><div class="card"><h3>어떻게 동작하나</h3><p>${esc(c.how)}</p></div><div class="card wide"><h3>시험 함정 · 언제 안 쓰나</h3><p>${esc(c.trap)}</p></div></div><h3 class="section">관련 개념 비교</h3><div class="groupbar" style="margin-top:8px">${tags([...new Set(D.comparisons.filter(g=>g.ids.includes(id)).flatMap(g=>g.ids))].filter(x=>x!==id).slice(0,9))||'<span class="small muted">같은 분야에서 다른 서비스를 비교해 봐.</span>'}</div><h3 class="section">개인 학습 기록</h3>${ns.length?ns.map(n=>`<div class="listrow"><b>Q${esc(n.q)}</b><span class="small">${esc(n.desc)}</span></div>`).join(''):'<p class="muted small">현재 연결된 개인 문항 없음.</p>'}<div class="tools">${b(mastered(id)?'✓ 이해 완료 취소':'이해 완료 표시','master:'+id,mastered(id)?'sel':'primary')}${b(S.bookmarks.includes(id)?'★ 저장 취소':'☆ 저장','bookmark:'+id)}<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">공식 문서 ↗</a></div>`);$('#dialog').dataset.id=id}function note(q){let n=allNotes().find(n=>String(n.q)===String(q));if(!n)return;$('#dialog').dataset.id='';show(`<div class="eyebrow">PERSONAL NOTE</div><h2>Q${esc(n.q)} · ${esc(n.kind)}</h2><p class="muted">${n.correct?'사이트 정답':'사이트 오답'}</p><div class="callout">${esc(n.desc)}</div><h3>연결 개념</h3><div class="groupbar">${tags(n.ids)}</div>`)}function addnote(){$('#dialog').dataset.id='';show(`<h2>새 풀이·개념 기록</h2><p class="muted small">다음 문제를 풀 때 직접 추가할 수 있어. 기존 개념 ID 또는 서비스 이름을 연결할 수 있음.</p><form id="noteform" class="formgrid section"><label>문항 번호 또는 이름<input class="field" name="q" required maxlength="50" placeholder="101"></label><label>사이트 채점<select class="field" name="correct"><option value="false">오답</option><option value="true">정답</option></select></label><label>학습 분류<select class="field" name="kind">${['오답','보충','반복','논쟁','교정','정리','미확인'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>관련 개념(여러 개 선택 가능)<select class="field" name="ids" multiple size="7">${D.concepts.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.ko)}</option>`).join('')}</select></label><label>판단 근거·모르는 기능·교정<textarea name="desc" class="field" rows="4" required maxlength="5000"></textarea></label><button class="btn primary" type="submit">저장</button></form>`);$('#noteform').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);let q=f.get('q').trim();if(!q||allNotes().some(n=>String(n.q)===q)){alert('이미 있는 문항 번호이거나 비어 있어. 다른 이름을 사용해 줘.');return}S.notes.push({q,correct:f.get('correct')==='true',kind:f.get('kind'),ids:f.getAll('ids'),desc:f.get('desc').trim(),custom:true});save();$('#dialog').close();go('notes')})}
+function toggle(arr,id){return arr.includes(id)?arr.filter(x=>x!==id):[...arr,id]}
+document.addEventListener('click',e=>{let el=e.target.closest('[data-page],[data-concept],[data-act],[data-cat],[data-note],[data-project],[data-answer]');if(!el)return;let d=el.dataset;if(d.page){go(d.page);return}if(d.concept){detail(d.concept);return}if(d.cat){category=d.cat;query='';$('#search').value='';filter='all';go('services');return}if(d.note){note(d.note);return}if(d.project!==undefined){project=+d.project;stage=0;render();return}if(d.answer&&!picked){let q=quizOrder[qi];picked=d.answer;let right=picked===q.ans;quizScore+=Number(right);S.attempts.push({id:q.ans,question:q.q,correct:right,at:new Date().toISOString()});save();render();return}let [a,v]=(d.act||'').split(':');switch(a){case'go':go(v);break;case'core':category='전체';filter='core';query='';go('services');break;case'stage':stage=+v;render();break;case'nf':noteFilter=v;render();break;case'fm':flashMode=v;flashIndex=0;flashShow=false;render();break;case'flip':flashShow=!flashShow;render();break;case'fp':flashIndex=Math.max(0,flashIndex-1);flashShow=false;render();break;case'fn':flashIndex=(flashIndex+1)%Math.max(1,flashList().length);flashShow=false;render();break;case'detail':detail(v);break;case'master':S.mastered=toggle(S.mastered,v);save();render();if($('#dialog').open&&$('#dialog').dataset.id===v)detail(v);break;case'bookmark':S.bookmarks=toggle(S.bookmarks,v);save();render();detail(v);break;case'quiz':startQuiz(v);render();break;case'qnext':if(qi===quizOrder.length-1)quizDone=true;else qi++;picked=null;render();break;case'addnote':addnote();break;case'export':{let url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...S},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='saa-atlas-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case'import':$('#import').click();break}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.service[data-concept]')){e.preventDefault();detail(e.target.dataset.concept)}});$('#close').onclick=()=>$('#dialog').close();$('#search').addEventListener('input',e=>{query=e.target.value;category='전체';filter='all';page='services';render()});$('#import').addEventListener('change',async e=>{try{let r=JSON.parse(await e.target.files[0].text());if(r.version!==1||!['mastered','bookmarks','attempts','notes'].every(k=>Array.isArray(r[k])))throw Error();let validNote=n=>n&&typeof n.q==='string'&&typeof n.desc==='string'&&typeof n.kind==='string'&&typeof n.correct==='boolean'&&Array.isArray(n.ids)&&n.ids.every(id=>C[id])&&!D.notes.some(x=>String(x.q)===n.q);let imported={mastered:[...new Set(r.mastered.filter(id=>C[id]))],bookmarks:[...new Set(r.bookmarks.filter(id=>C[id]))],attempts:r.attempts.filter(a=>a&&C[a.id]&&typeof a.correct==='boolean'&&typeof a.question==='string'),notes:r.notes.filter(validNote).map(n=>({...n,custom:true}))};if(confirm('현재 학습 기록을 가져온 백업으로 교체할까?')){S=imported;save();render()}}catch(err){alert('올바른 SAA Atlas 백업 JSON 파일이 아니야.')}e.target.value=''});render();
+</script></body></html>
