@@ -1,6 +1,70 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAA Atlas | AWS 아키텍처 학습실</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAA Atlas | SMOKE 프로젝트 오답노트</title><style>
 :root{--bg:#f4f6f9;--paper:#fff;--ink:#17283a;--sub:#627386;--line:#dce3eb;--nav:#13283b;--teal:#087f79;--mint:#e1f2ee;--amber:#a96b19;--red:#a94036;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,'Malgun Gothic',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e2a44a;outline-offset:2px}a{color:var(--teal)}.shell{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;background:var(--nav);color:#e1eaf0;padding:26px 18px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;background:#82d6c7;color:#13283b;display:grid;place-items:center;border-radius:13px;font-size:23px;font-weight:900}.brand strong{font-size:20px;letter-spacing:-.8px}.brand small{display:block;font-size:11px;color:#a8c4d0;letter-spacing:1px}.nav{display:grid;gap:6px}.nav button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:#bfccd6;border-radius:9px;padding:11px 12px;font-weight:600}.nav button.active,.nav button:hover{background:#25475a;color:#fff}.nav span{width:24px;color:#88d6cb;font-size:17px}.sidefoot{margin-top:auto;font-size:12px;color:#a8c4d0}.sidefoot a{color:#a6e8d9}.main{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 32px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.top .crumb{font-weight:700}.top small{color:var(--sub)}.top input{width:min(360px,45vw);border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#f5f7fa}.content{padding:30px 32px 60px;max-width:1440px;margin:auto}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--teal);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.25;letter-spacing:-1.2px}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:17px;letter-spacing:-.3px}.muted{color:var(--sub)}.small{font-size:12px}.lead{color:var(--sub);margin-top:8px}.section{margin-top:27px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.hero{background:linear-gradient(115deg,#142b40,#1c4d57);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center}.hero .eyebrow{color:#9de8d6}.hero p{color:#d1e0e6;margin:14px 0 20px}.hero h1{font-size:35px}.heroart{display:grid;gap:8px}.heroart .layer{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff12;border:1px solid #ffffff29;border-radius:9px;padding:10px 13px;color:#e7f5f5;font-size:12px}.heroart .layer b{color:#9de8d6}.grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.card p{margin-top:7px}.stat{font-size:32px;letter-spacing:-1px;font-weight:800;line-height:1.3}.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;background:#edf1f5;color:#526476;border-radius:6px;padding:3px 8px;margin-right:5px}.tag.ok{background:var(--mint);color:#086e67}.tag.warn{background:#fff1d8;color:var(--amber)}.tag.bad{background:#fae8e5;color:var(--red)}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:9px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.hero .btn.primary{background:#9de8d6;color:#153a3c;border-color:#9de8d6}.btn:hover{filter:brightness(.96)}.btn.tiny{font-size:12px;padding:5px 9px}.btn.sel{background:var(--mint);border-color:#76bcb2;color:#08746d}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}.tools select,.tools input,.field{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;min-width:0;color:var(--ink)}.tools input{flex:1}.progress{height:8px;border-radius:10px;background:#e7edf2;overflow:hidden;margin-top:9px}.progress i{height:100%;display:block;background:var(--teal);border-radius:10px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.service{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .15s,border-color .15s}.service:hover{transform:translateY(-2px);border-color:#8ebeb9}.service .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px}.service h3{line-height:1.35}.service p{font-size:13px;margin:0}.iconbox{width:37px;height:37px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:800;background:var(--mint);color:var(--teal)}.groupbar{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--ink);font-weight:700}.chip.on{background:#16394b;color:white;border-color:#16394b}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:11px;letter-spacing:.5px;color:var(--sub);background:#f4f7f9}tr:last-child td{border:0}.linkbtn{padding:0;border:0;background:none;color:var(--teal);font-weight:750;text-align:left;text-decoration:underline;text-underline-offset:3px}.flow{padding:20px;background:#f5f8fa;border-radius:13px;border:1px solid var(--line);display:grid;gap:12px;margin:16px 0}.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.node{background:white;border:1px solid #94b8b8;border-top:3px solid var(--teal);border-radius:8px;min-width:75px;max-width:240px;padding:10px 12px;text-align:center;font-size:13px;font-weight:750;box-shadow:0 2px 6px #182a3a09}.arrow{color:var(--teal);font-weight:800;font-size:20px}.projectpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.projectpick button{text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}.projectpick button.sel{border:2px solid var(--teal);background:var(--mint);padding:13px}.callout{background:#eaf3f2;border-left:4px solid var(--teal);padding:13px 16px;border-radius:7px;margin:12px 0}.callout.warn{background:#fff4e3;border-color:#d19c42}.numgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.numgrid button{padding:9px 0;border:1px solid #c1dfd6;background:#edf8f4;color:#126d61;border-radius:7px;font-weight:700}.numgrid button.wrong{background:#faece8;border-color:#edd0c8;color:#9b463b}.numgrid button.disputed{box-shadow:inset 0 -3px #d69a36}.noteid{font-weight:850;color:var(--sub);white-space:nowrap}.quizcard{max-width:850px;margin:18px auto}.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:13px 15px;border-radius:10px;margin:9px 0;color:var(--ink)}.option.right{background:#e0f4eb;border-color:#75bca5}.option.wrong{background:#fae8e5;border-color:#d7988d}.option:disabled{cursor:default;opacity:1}.flash{min-height:250px;display:grid;place-items:center;text-align:center;padding:28px;gap:12px}.flash h2{font-size:28px}dialog{border:1px solid var(--line);border-radius:17px;width:min(780px,94vw);max-height:89vh;padding:0;color:var(--ink);box-shadow:0 20px 80px #102d4250}dialog::backdrop{background:#10243591}.dialogtop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:14px 22px;border-bottom:1px solid var(--line);z-index:1}.dialogbody{padding:22px}.dialogbody h2{font-size:25px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.detailgrid .card{background:#f8fafb;padding:15px}.detailgrid .wide{grid-column:1/-1}.close{background:#edf1f5;border:0;color:var(--ink);width:34px;height:34px;border-radius:8px;font-size:22px}.formgrid{display:grid;gap:10px}.formgrid label{font-size:13px;font-weight:700}.formgrid input,.formgrid textarea,.formgrid select{display:block;width:100%;margin-top:4px}.footer{font-size:12px;color:var(--sub);margin-top:26px}.mobilebrand{display:none}.empty{text-align:center;padding:30px;color:var(--sub)}@media(max-width:1100px){.grid.four{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.heroart{display:none}}@media(max-width:760px){.shell{display:block}.side{position:static;height:auto;padding:12px 14px;gap:10px}.brand .mark{width:32px;height:32px;font-size:18px}.brand strong{font-size:17px}.brand small,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;padding:8px;font-size:12px}.nav span{width:auto;font-size:14px}.top{padding:10px 14px}.top input{width:58vw;font-size:12px}.top small{display:none}.content{padding:20px 14px 40px}.hero{padding:21px}.hero h1{font-size:27px}h1{font-size:26px}.grid,.grid.two{grid-template-columns:1fr}.grid.four{grid-template-columns:repeat(2,1fr)}.projectpick{grid-template-columns:1fr 1fr}.card{padding:15px}.numgrid{grid-template-columns:repeat(5,1fr)}.detailgrid{grid-template-columns:1fr}.detailgrid .wide{grid-column:auto}.node{font-size:12px;min-width:56px;padding:8px}.path{gap:5px}.stat{font-size:27px}}
-</style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark">A</div><div><strong>SAA Atlas</strong><small>ARCHITECT STUDY LAB</small></div></div><nav class="nav" id="nav"></nav><div class="sidefoot">학습 공간 · v1.1<br>추가 기록은 이 브라우저에 저장<br><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" target="_blank" rel="noopener">AWS 공식 시험 안내서 ↗</a></div></aside><main class="main"><header class="top"><div><div class="crumb" id="crumb">학습 대시보드</div><small>AWS · SAA-C03</small></div><input id="search" type="search" placeholder="서비스, 약어, 기능 검색…" aria-label="전체 개념 검색"></header><div class="content" id="app"></div></main></div><dialog id="dialog"><div class="dialogtop"><strong>ATLAS · 개념 카드</strong><button class="close" id="close" aria-label="닫기">×</button></div><div class="dialogbody" id="dialogbody"></div></dialog><input type="file" id="import" accept="application/json,.json" hidden><script id="atlas-data" type="application/json">
+
+:root{--bg:#f5f7f9;--nav:#112839;--teal:#076e66;--sub:#52687b;--ink:#142e40;--mint:#ddf5ef;--line:#dae4e9}
+body{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.2px}
+.side{overflow:auto}.top{padding:13px 4%}.content{max-width:1240px;padding:28px 4% 40px}
+.brand .mark{border-radius:13px 13px 3px;background:#8ce2c9}
+.notebook{max-width:1060px;margin:auto}
+.kicker{font-size:11px;letter-spacing:1.7px;font-weight:800;color:var(--teal);margin-bottom:4px}
+.switches{display:flex;gap:30px;border-bottom:1px solid var(--line);margin:12px 0 18px}
+.switches button{display:flex;gap:8px;align-items:center;color:var(--sub);font-weight:650;background:none;border:0;border-bottom:3px solid transparent;padding:12px 1px}
+.switches button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.switches svg{width:18px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,29%);align-items:start;gap:20px}
+.deckbar,.headrow,.qtop,.stepbar,.bphead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.deckbar{margin-bottom:15px;color:var(--sub);font-size:13px;font-weight:600}
+.deckbar select{font-size:15px;border:0;background:transparent;color:var(--ink);font-weight:750;max-width:100%}
+.notebook select{cursor:pointer}
+.sheet,.complete{padding:22px 26px;box-shadow:0 5px 12px #0b223504}
+.headrow{margin-bottom:15px}
+.qref{font-size:12px;color:var(--teal);background:#e7f5f2;font-weight:750;border:none;border-radius:6px;padding:5px 9px;margin-left:4px}
+.blueprint{border-radius:13px;background:radial-gradient(#b1e7ee15 1px,transparent 1px) 0 0/14px 14px,linear-gradient(110deg,#122d43,#13454e);color:white;padding:16px 22px 17px;position:relative}
+.bphead{justify-content:flex-start;font-size:12px;color:#c6dfeb}
+.bphead strong{font-size:11px;color:#91efd0;letter-spacing:1.8px;border-right:1px solid #ffffff40;padding-right:10px}
+.circuit{display:flex;align-items:center;justify-content:center;margin:18px auto 12px;max-width:500px}
+.circuit div{display:flex;align-items:center;justify-content:center;gap:7px;flex:1.1;background:#ffffff0d;border:1px solid #9bcede55;border-radius:10px;font-size:13px;min-height:66px;flex-direction:column;line-height:1.3;padding:8px 2px;text-align:center}
+.circuit div:last-child{background:#67efc71c;border-color:#8be4c779}
+.circuit svg{color:#9cf1db;width:24px;height:24px}
+.circuit i{height:1px;background:#8ad1c7;flex:.33;position:relative}
+.circuit i:after{content:"";position:absolute;right:1px;top:-3px;width:6px;height:6px;border-top:1px solid #8ad1c7;border-right:1px solid #8ad1c7;transform:rotate(45deg)}
+.blueprint p{color:#e0eef4;font-size:13px;line-height:1.6;margin:0}
+.ask{margin:22px 0 20px}.ask h2{font-size:clamp(19px,1.65vw,24px);line-height:1.55;letter-spacing:-.65px;margin-top:5px}
+.actions{display:flex;gap:10px}.actions .btn{flex:1;min-height:49px;font-size:16px}
+.stepbar{font-size:12px;color:var(--sub);margin-top:10px}
+.stepbar .btn{border:0;color:var(--sub);padding:6px 0}
+.queue{padding:20px 17px}.qtop{margin-bottom:10px}.qtop span,.queuelist small{font-size:12px;color:var(--sub)}
+.queuelist{display:grid;gap:5px;margin:17px -6px 8px}
+.queuelist button{display:flex;align-items:center;gap:10px;padding:12px 9px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font-size:14px;text-align:left}
+.queuelist button span{font-weight:700;color:var(--sub);font-size:12px;width:21px;text-align:center}
+.queuelist button small{margin-left:auto;white-space:nowrap}
+.queuelist button.now,.queuelist button:hover,.strip summary:hover{background:#ebf7f4;color:var(--teal)}
+.queuelist button.now{border-color:#b2dfd6}
+.repeat{width:100%;font-size:14px;margin-top:10px}.repeat.off{color:var(--sub);cursor:default;font-weight:500}
+.memo{padding:14px 17px;border-radius:10px;background:#e5f6f0;color:#095f55}
+.memo strong,.watch b{font-size:12px;letter-spacing:.4px}.memo h3{font-size:19px;margin-top:3px}
+.reason,.watch{line-height:1.7;font-size:15px;margin:14px 0!important}.watch{font-size:14px}.watch b{background:#fff0db;color:#895612;padding:3px 7px;border-radius:6px;margin-right:5px}
+.deeper{margin:12px 0 18px;color:var(--sub);font-size:13px}.deeper .groupbar{margin:12px 0}
+summary{cursor:pointer}.footnote,.summarycount{font-size:13px;color:var(--sub);margin:16px 0}
+.strip{padding:0;overflow:hidden}
+.strip details+details,.record+.record{border-top:1px solid var(--line)}
+.strip details>summary{display:flex;align-items:center;gap:14px;padding:15px 20px}
+.strip details>summary:after{content:'＋';margin-left:auto;color:var(--teal)}
+.strip details[open]>summary:after{content:'−'}
+.strip details>summary b{min-width:160px;color:var(--teal)}
+.strip .inside{padding:0 20px 15px;max-width:780px}
+.inside h3{margin:14px 0}.inside .memo h3{margin:0}
+.groupname{margin:24px 0 9px}.record{display:grid;align-items:center;grid-template-columns:65px 130px 1fr auto;gap:8px;padding:14px 18px}
+.recdesc{border:none;background:none;text-align:left;color:var(--ink);font-weight:600}.recdesc:hover{text-decoration:underline}
+.complete{padding:60px 22px;text-align:center}.complete>.tools{justify-content:center}.complete>svg{color:var(--teal);height:48px;width:48px;margin-bottom:15px}
+.notebook .tools input{min-width:0;flex:1 1 190px}.notebook .tools select{max-width:100%}
+@media(max-width:1050px){.desk{grid-template-columns:1fr}.queue{padding:14px}.queuelist{margin:9px 0 0;grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}.queuelist button{padding:7px 3px;gap:3px;font-size:13px}.queuelist small{display:none}.repeat{padding:6px}}
+@media(max-width:760px){.top{padding:8px 14px}.content{padding:18px 14px 36px}.switches{gap:16px;margin:7px 0 12px}.switches button{font-size:14px;gap:5px;padding:10px 0}.switches svg{width:16px}.sheet{padding:14px}.blueprint{padding:13px}.circuit{margin:12px auto}.circuit div{font-size:11px;min-height:60px}.circuit i{flex:.2}.ask{margin:14px 0}.actions .btn{font-size:14px;padding:8px}.deckbar{flex-wrap:wrap;font-size:11px;margin-bottom:10px}.deckbar select{font-size:13px;padding:4px 0;max-width:100%}.headrow{margin-bottom:10px}.inside .blueprint{margin-top:6px}.strip details>summary{display:block;padding:13px 16px;position:relative}.strip details>summary b{display:block;font-size:13px;margin-bottom:3px}.strip details>summary:after{position:absolute;top:10px;right:10px}.record{grid-template-columns:60px 1fr auto;padding:12px}.recdesc{grid-column:1/-1;grid-row:2;padding:0}.strip .inside{padding:0 12px 12px}.nav button{padding:6px 8px}.side{gap:6px}.stepbar{font-size:11px}.desk{gap:12px}.memo h3{font-size:17px}.notebook .tools{gap:6px}.notebook .tools input{flex-basis:145px}.notebook .tools .btn{font-size:13px}}
+@media(max-width:420px){.switches svg{display:none}.deckbar span{display:none}.switches{justify-content:space-between;gap:3px}}
+
+.sprint{display:block;background:none;border:0;font-size:14px;font-weight:700;color:var(--teal);width:100%;padding:12px 4px 0}
+.sprint:hover{text-decoration:underline}
+</style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark">A</div><div><strong>SAA Atlas</strong><small>ARCHITECT STUDY LAB</small></div></div><nav class="nav" id="nav"></nav><div class="sidefoot">학습 공간 · v2.0<br>추가 기록은 이 브라우저에 저장<br><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" target="_blank" rel="noopener">AWS 공식 시험 안내서 ↗</a></div></aside><main class="main"><header class="top"><div><div class="crumb" id="crumb">학습 대시보드</div><small>AWS · SAA-C03</small></div><input id="search" type="search" placeholder="서비스, 약어, 기능 검색…" aria-label="전체 개념 검색"></header><div class="content" id="app"></div></main></div><dialog id="dialog"><div class="dialogtop"><strong>ATLAS · 개념 카드</strong><button class="close" id="close" aria-label="닫기">×</button></div><div class="dialogbody" id="dialogbody"></div></dialog><input type="file" id="import" accept="application/json,.json" hidden><script id="atlas-data" type="application/json">
 {
   "concepts": [
     {
@@ -1594,7 +1658,8 @@
       "ids": [
         "Purchase",
         "ASG",
-        "SQS"
+        "SQS",
+        "SP"
       ],
       "kind": "논쟁",
       "desc": "구매 옵션과 확장 정책은 별개다. RI로 기본 사용량 할인, Spot으로 중단 허용 작업의 비용 절감, SQS backlog 기반 ASG로 실제 부하에 맞춰 확장한다. 중단 허용 여부와 확장 구성에 따라 판단해야 하며 공식 시험 정답은 미확인.",
@@ -1609,12 +1674,42 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "52",
+      "ids": [
+        "IAM",
+        "Secrets",
+        "Lambda",
+        "KMS"
+      ],
+      "kind": "정리",
+      "desc": "EC2 instance profile로 secret 조회, DB 로그인 권한과 분리.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "53",
+      "ids": [
+        "Lambda",
+        "Glue",
+        "EMR",
+        "Athena",
+        "Search",
+        "S3"
+      ],
+      "kind": "정리",
+      "desc": "작고 짧은 이벤트 작업에는 Lambda. 대규모 ETL과 구분.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "54",
       "ids": [
         "CF",
         "CFsec",
         "ACM",
-        "S3Tools"
+        "S3Tools",
+        "ELB",
+        "S3"
       ],
       "kind": "논쟁",
       "desc": "CloudFront 사용자 지정 도메인 인증서는 us-east-1. OAC로 S3 PUT 요청을 인증하려면 허용 HTTP 메서드와 버킷 정책도 설정한다. S3 Transfer Acceleration은 별도 가속 엔드포인트를 쓰는 기능이므로 CloudFront 업로드와 구분. 공식 시험 정답 미확인.",
@@ -1633,7 +1728,9 @@
       "q": "55",
       "ids": [
         "Secrets",
-        "SSM"
+        "SSM",
+        "KMS",
+        "RDS"
       ],
       "kind": "반복",
       "desc": "Parameter Store는 SecureString 저장 기능이 있지만 비밀 자체의 내장 자동 교체를 제공하지 않는다. Secrets Manager는 DB 자격 증명 교체 기능을 제공한다. 최소 운영 부담이면 직접 Lambda 구현보다 지원되는 내장 기능을 먼저 검토.",
@@ -1646,10 +1743,26 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "56",
+      "ids": [
+        "CF",
+        "WAF",
+        "S3",
+        "SG",
+        "ELB",
+        "API"
+      ],
+      "kind": "정리",
+      "desc": "정적 S3와 온프레미스 API origin, WAF 연결.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "57",
       "ids": [
         "ASG",
-        "Purchase"
+        "Purchase",
+        "SQS"
       ],
       "kind": "반복",
       "desc": "트래픽 급증이 3시간 지속된다는 사실은 시작 시간이 일정하다는 뜻이 아니다. 예측할 수 없는 수요는 Target Tracking 등 지표 기반 확장. Spot은 구매 옵션이고 Scheduled Scaling은 시작 시점이 예측될 때 적합.",
@@ -1662,11 +1775,84 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "58",
+      "ids": [
+        "EFS",
+        "EBS",
+        "FSx",
+        "Fargate"
+      ],
+      "kind": "보충",
+      "desc": "EFS는 NAS처럼 같은 파일 시스템을 공유, 별도 복제 아님.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "59",
+      "ids": [
+        "API",
+        "WAF",
+        "Invoke",
+        "Lambda",
+        "SQS",
+        "SG",
+        "ELB",
+        "CF"
+      ],
+      "kind": "정리",
+      "desc": "REST API WAF 직접 연결. HTTP API도 HTTPS 지원.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "60",
+      "ids": [
+        "Config",
+        "Trail",
+        "Event",
+        "Lambda",
+        "CFn",
+        "Watch"
+      ],
+      "kind": "정리",
+      "desc": "규정 탐지→이벤트→조치. API 감사와 구분.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "61",
+      "ids": [
+        "Secrets",
+        "Lambda",
+        "IAM",
+        "KMS"
+      ],
+      "kind": "정리",
+      "desc": "버전은 고정, 외부 secret을 동적 조회.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "62",
+      "ids": [
+        "Proxy",
+        "RDS",
+        "Lambda"
+      ],
+      "kind": "강점",
+      "desc": "앱 내부 HikariCP와 관리형 Proxy 연결 풀링 위치 구분.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "63",
       "ids": [
         "MultiAZ",
         "DR",
-        "RDS"
+        "RDS",
+        "Replica",
+        "HA",
+        "Backup"
       ],
       "kind": "반복",
       "desc": "독립 DB 두 개와 DNS만으로 데이터 복제 및 장애 전환이 이루어지지 않는다. 기존 RDS의 Multi-AZ 구성으로 관리형 동기 복제와 자동 장애 전환을 적용한다. 실제 RTO/RPO는 엔진·상황에 따라 다름.",
@@ -1682,7 +1868,8 @@
       "q": "64",
       "ids": [
         "S3Tools",
-        "Lambda"
+        "Lambda",
+        "S3"
       ],
       "kind": "오답",
       "desc": "S3 Storage Lens는 저장소 사용량 및 활동 분석 기능. 객체 생성 이벤트에 따른 이미지 처리에는 S3 Event Notifications와 Lambda. 분석 도구와 실행 트리거를 구분.",
@@ -1695,11 +1882,39 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "65",
+      "ids": [
+        "FIFO",
+        "SQS"
+      ],
+      "kind": "보충",
+      "desc": "FIFO 그룹 순서·중복 억제와 업무 멱등성 구분.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "66",
+      "ids": [
+        "CFn",
+        "Config",
+        "Org",
+        "Trail",
+        "Event",
+        "Lambda",
+        "Watch"
+      ],
+      "kind": "정리",
+      "desc": "인프라 선언·구성 기록·조직 관리 구분.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "67",
       "ids": [
         "Identity",
         "AD",
-        "Cognito"
+        "Cognito",
+        "IAM"
       ],
       "kind": "오답",
       "desc": "기존 직원 AD와 AWS 콘솔 접근은 workforce federation 문제다. AWS Managed Microsoft AD와 신뢰 관계 및 IAM 역할, 또는 적합한 IAM Identity Center 구성을 검토한다. Cognito는 앱 사용자 인증이 주 목적.",
@@ -1712,11 +1927,29 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "68",
+      "ids": [
+        "Athena",
+        "Search",
+        "S3",
+        "Glue",
+        "EMR",
+        "Lambda"
+      ],
+      "kind": "정리",
+      "desc": "가끔 S3 SQL 질의는 Athena.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "69",
       "ids": [
         "Secrets",
         "Event",
-        "Lambda"
+        "Lambda",
+        "SSM",
+        "KMS",
+        "RDS"
       ],
       "kind": "반복",
       "desc": "RDS 마스터 암호 교체는 지원되는 Secrets Manager 관리형 통합을 우선한다. EventBridge와 Lambda로 직접 구현할 수도 있지만 운영 부담이 더 크다. 93번에서 동일 개념을 다시 적용.",
@@ -1727,6 +1960,21 @@
       "assessment": "C",
       "refs": [],
       "source": "51~100번 대화 및 채점 화면"
+    },
+    {
+      "q": "70",
+      "ids": [
+        "Guard",
+        "Event",
+        "Lambda",
+        "Detective",
+        "Inspector",
+        "Macie"
+      ],
+      "kind": "정리",
+      "desc": "위협 탐지 후 이벤트로 격리, 조사는 별도.",
+      "correct": true,
+      "custom": false
     },
     {
       "q": "71",
@@ -1753,7 +2001,8 @@
         "TGW",
         "DX",
         "VPN",
-        "RAM"
+        "RAM",
+        "Peering"
       ],
       "kind": "오답",
       "desc": "VGW는 개별 VPC 연결, TGW는 여러 VPC 연결 허브. Direct Connect의 transit VIF와 DX Gateway/TGW 연결, RAM 공유, 온프레미스 인터넷 출구를 위한 라우팅 구성을 구분. IGW 직접 출구는 중앙 집중형 인터넷 요구와 충돌.",
@@ -1787,7 +2036,9 @@
       "ids": [
         "MultiAZ",
         "DR",
-        "Replica"
+        "Replica",
+        "HA",
+        "Backup"
       ],
       "kind": "반복",
       "desc": "웹 계층 로드 밸런서는 DB 데이터 복제를 해결하지 못한다. RDS Multi-AZ는 관리형 동기 복제 및 자동 장애 전환을 제공한다. RTO는 복구 시간, RPO는 허용 데이터 손실 시간이며 특정 시간 한도를 무조건 보장하는 것은 아님.",
@@ -1800,10 +2051,25 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "75",
+      "ids": [
+        "Tower",
+        "Hub",
+        "Org",
+        "Config",
+        "Inspector"
+      ],
+      "kind": "정리",
+      "desc": "Control Tower 랜딩 존/Account Factory와 보안 중앙화.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "76",
       "ids": [
         "CFsec",
-        "KMS"
+        "KMS",
+        "CF"
       ],
       "kind": "오답",
       "desc": "Signed URL은 객체 접근 제한, Field-Level Encryption은 특정 요청 필드의 암호화. CloudFront에서 공개키로 지정 필드를 암호화하고 허가된 애플리케이션만 개인키로 복호화하도록 구성.",
@@ -1834,6 +2100,18 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "78",
+      "ids": [
+        "EBS",
+        "RDS",
+        "Watch"
+      ],
+      "kind": "정리",
+      "desc": "I/O 병목이면 IOPS, 처리량, 지연 구분.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "79",
       "ids": [
         "S3Enc",
@@ -1852,10 +2130,25 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "80",
+      "ids": [
+        "Fargate",
+        "EFS",
+        "EBS",
+        "FSx"
+      ],
+      "kind": "보충",
+      "desc": "완전 관리형 실행 + 파일 영구 저장. Docker=Fargate 아님.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "81",
       "ids": [
         "BlueGreen",
-        "Replica"
+        "Replica",
+        "ELB",
+        "EKS"
       ],
       "kind": "논쟁",
       "desc": "Aurora Blue/Green은 운영 환경을 유지하면서 복제된 Green 환경에서 테스트하고 전환한다. 운영 트래픽의 전환 방향은 Blue→Green. 선지의 반대 방향 문구는 번역 또는 문항 오류 가능성이 있으며 공식 시험 정답 미확인.",
@@ -1870,12 +2163,69 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "82",
+      "ids": [
+        "WAF",
+        "SG",
+        "ELB",
+        "CF",
+        "API"
+      ],
+      "kind": "정리",
+      "desc": "SG 명시적 deny 없음. ALB에 WAF IP set.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "83",
+      "ids": [
+        "Concurrency",
+        "Lambda",
+        "AWSScaling"
+      ],
+      "kind": "보충",
+      "desc": "Provisioned concurrency + 자동 확장. Lambda도 비용 발생.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "84",
+      "ids": [
+        "Config",
+        "Hub",
+        "Inspector",
+        "Tower",
+        "Org"
+      ],
+      "kind": "보충",
+      "desc": "Conformance Pack은 Config, 중앙 보안은 Security Hub.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "85",
+      "ids": [
+        "DX",
+        "Endpoint",
+        "Firehose",
+        "VPN",
+        "Kinesis",
+        "SQS",
+        "HA"
+      ],
+      "kind": "보충",
+      "desc": "최대 성능: 1Gbps DX + 인터페이스 endpoint. Firehose는 적재.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "86",
       "ids": [
         "Step",
         "Streams",
         "DDB",
-        "SQS"
+        "SQS",
+        "FIFO"
       ],
       "kind": "오답",
       "desc": "'주문된 프로세스'가 순서 있는 워크플로라는 해석이라면 Step Functions가 적합하다. SQS는 작업 분리와 버퍼링, FIFO는 메시지 그룹 내 순서, Step Functions는 단계·분기·재시도 제어. 문항 번역이 모호하므로 공식 정답 단정 불가.",
@@ -1893,7 +2243,8 @@
         "Global",
         "AuroraGlobal",
         "DR",
-        "Cache"
+        "Cache",
+        "DDB"
       ],
       "kind": "오답",
       "desc": "Active-Active 다중 리전 직접 쓰기는 DynamoDB Global Tables. Aurora Global DB 및 ElastiCache Global Datastore는 기본 쓰기 리전 중심. MREC의 복제 지연은 항상 1초 미만 보장되지 않으며, 엄격한 RPO에는 지원되는 MRSC 구성을 검토.",
@@ -1969,7 +2320,8 @@
         "A2C",
         "EKS",
         "RDS",
-        "DDB"
+        "DDB",
+        "ECS"
       ],
       "kind": "반복",
       "desc": "운영 부담 최소화와 인프라 가격 최소화는 다르다. Java/Tomcat 모놀리식 앱의 컨테이너화와 관리형 EKS, 동일 SQL Server 엔진의 관리형 RDS를 선택하는 것이 기존 구조 보존에 적합하다. DynamoDB로 전환하면 데이터 모델 및 코드 재설계 필요.",
@@ -1980,6 +2332,32 @@
       "assessment": "A",
       "refs": [],
       "source": "51~100번 대화 및 채점 화면"
+    },
+    {
+      "q": "92",
+      "ids": [
+        "Glacier",
+        "DataSync",
+        "S3"
+      ],
+      "kind": "보충",
+      "desc": "작은 객체 최소 과금, 묶기 + 즉시 조회 아카이브 + Deep Archive.",
+      "correct": true,
+      "custom": false
+    },
+    {
+      "q": "93",
+      "ids": [
+        "Secrets",
+        "IAM",
+        "SSM",
+        "KMS",
+        "RDS"
+      ],
+      "kind": "교정",
+      "desc": "55/69 이후 자동 rotation 문제 정답.",
+      "correct": true,
+      "custom": false
     },
     {
       "q": "94",
@@ -2034,7 +2412,8 @@
       "ids": [
         "API",
         "Invoke",
-        "Lambda"
+        "Lambda",
+        "SQS"
       ],
       "kind": "오답",
       "desc": "API Key와 요청 검증에는 REST API. Lambda Event 호출은 비동기 접수, RequestResponse는 동기 결과 대기. 영상 인코딩처럼 즉시 결과가 필요하지 않은 작업은 비동기 호출. API 키는 사용자 인증 자체를 대체하지 않는다.",
@@ -2047,12 +2426,27 @@
       "source": "51~100번 대화 및 채점 화면"
     },
     {
+      "q": "98",
+      "ids": [
+        "DX",
+        "HA",
+        "Endpoint",
+        "VPN",
+        "Firehose"
+      ],
+      "kind": "정리",
+      "desc": "주/보조 DC 각각 2회선, DX 위치와 장비 분리.",
+      "correct": true,
+      "custom": false
+    },
+    {
       "q": "99",
       "ids": [
         "Kinesis",
         "SNS",
         "FIFO",
-        "Firehose"
+        "Firehose",
+        "SQS"
       ],
       "kind": "오답",
       "desc": "SQS 보관은 최대 14일. Kinesis Data Streams는 최대 365일 및 독립 소비자용 Enhanced Fan-out 지원. 순서 보장은 샤드·파티션 키 기준이므로 전체 스트림의 절대 순서는 별도 설계. SNS FIFO 아카이브는 별도 구성 필요.",
@@ -2063,6 +2457,18 @@
       "assessment": "A",
       "refs": [],
       "source": "51~100번 대화 및 채점 화면"
+    },
+    {
+      "q": "100",
+      "ids": [
+        "Proxy",
+        "RDS",
+        "Lambda"
+      ],
+      "kind": "강점",
+      "desc": "서버리스 DB 연결 폭증→Proxy. 62번과 반복 정답.",
+      "correct": true,
+      "custom": false
     },
     {
       "q": "101",
@@ -2126,7 +2532,8 @@
         "S3",
         "CF",
         "CFsec",
-        "WAF"
+        "WAF",
+        "S3AP"
       ],
       "kind": "보충",
       "correct": true,
@@ -2147,7 +2554,9 @@
         "S3AP",
         "Gateway",
         "EFS",
-        "FSx"
+        "FSx",
+        "CFsec",
+        "WAF"
       ],
       "kind": "오답",
       "correct": false,
@@ -2204,6 +2613,42 @@
     }
   ],
   "projects": [
+    {
+      "title": "SMOKE · 공지와 자료실",
+      "sub": "실제 배포와 장애 대응",
+      "stages": [
+        [
+          "웹 요청",
+          "브라우저 → ALB → EKS 운영 Pod → RDS MariaDB;운영 Pod → Redis",
+          "Route 53에서 주소를 찾고 ALB가 운영 버전으로 요청을 보냈다. 캐시에서 값을 찾지 못하면 DB를 조회한다.",
+          "R53 ELB EKS RDS Cache"
+        ],
+        [
+          "파일",
+          "브라우저 → CloudFront → 비공개 S3;Blue · Green Pod → EFS",
+          "첨부 다운로드는 객체 경로, 공유 디렉터리는 파일 시스템 경로를 사용했다.",
+          "CF CFsec S3 EFS EBS"
+        ],
+        [
+          "전환과 복귀",
+          "GitHub → Jenkins → ECR;Ansible → 후보 배포 → 글쓰기·조회 검증 → ALB 전환",
+          "후보를 검증한 뒤 운영 트래픽을 넘기고 문제가 생기면 이전 앱으로 복귀했다. 두 버전이 같은 DB를 쓰므로 앱 복귀와 DB 복원은 구분한다.",
+          "ECR EKS ELB BlueGreen Backup"
+        ],
+        [
+          "부하 시험",
+          "가상 사용자 → ALB → 앱 → HikariCP → RDS",
+          "Redis 연결이 부족할 때의 처리 흐름과 앱의 DB 연결 풀을 개선했다. 아래 계산기에서 Pod를 늘려 보자. 예를 들어 4개 Pod에 풀 크기가 4라면 이론상 최대 16개다.",
+          "RDS Cache Proxy Watch"
+        ],
+        [
+          "응용 문제",
+          "앱 → RDS Proxy → 운영 DB;보고서 → 읽기 복제본",
+          "가상 설계다. 연결을 재사용하는 계층과 읽기 연산을 분산하는 계층을 구분한다. AZ 장애까지 대비하려면 Multi-AZ를 검토한다.",
+          "Proxy Replica MultiAZ"
+        ]
+      ]
+    },
     {
       "title": "전자상거래 · 확장 설계",
       "sub": "가용성 · DB 성능 · 보안",
@@ -3098,20 +3543,748 @@
       ],
       "exp": "Spot은 제외하고 On-Demand·RI·용량 예약의 역할을 비교."
     }
+  ],
+  "units": [
+    {
+      "name": "먼저 구분할 다섯 가지",
+      "cards": [
+        [
+          "95",
+          "보고서 부하",
+          "db",
+          "재무팀이 월간 보고서를 뽑을 때만 게시판이 느려진다. 읽기 쿼리를 어디로 보낼까?",
+          "보고서 읽기는 Read Replica로 분리한다.",
+          "복제본 주소로 보고서 쿼리를 보내면 운영 DB와 CPU를 덜 다툰다. 복제 지연 때문에 방금 쓴 글은 안 보일 수 있다.",
+          "연결이 많을 때 쓰는 Proxy는 무거운 SQL을 대신 실행해 주지 않는다.",
+          "Replica Proxy MultiAZ"
+        ],
+        [
+          "62 100",
+          "연결 폭증",
+          "db",
+          "게시글 조회 함수가 한꺼번에 수천 개 실행된다. 쿼리는 가볍지만 DB 연결이 바닥난다면?",
+          "연결 폭증은 RDS Proxy로 풀링한다.",
+          "SMOKE의 HikariCP는 앱 안에서 연결을 재사용했다. RDS Proxy는 여러 앱이나 함수와 DB 사이에 공유 연결 풀을 둔다.",
+          "Pod가 늘면 앱의 풀도 늘어난다. 세션이 고정되면 Proxy의 재사용 효과도 줄어든다.",
+          "Proxy RDS Lambda"
+        ],
+        [
+          "63 74",
+          "가용 영역 장애",
+          "db",
+          "MariaDB가 있는 가용 영역 전체가 멈췄다. 다른 영역의 대기 DB로 자동 전환하려면?",
+          "AZ 장애에는 RDS Multi-AZ를 고른다.",
+          "DB 인스턴스 방식은 다른 AZ에 동기식 대기본을 둔다. 전환 후 앱은 같은 DB 주소로 다시 연결한다.",
+          "이 방식의 대기본은 조회할 수 없다. 읽기 가능한 Multi-AZ DB 클러스터와 구분한다.",
+          "MultiAZ Replica HA DR"
+        ],
+        [
+          "55 69 93",
+          "비밀번호 교체",
+          "db",
+          "배포 때마다 DB 비밀번호를 바꾸던 일을 자동화하고 싶다. 저장한 값과 실제 DB 암호가 함께 바뀌려면?",
+          "암호 자동 교체는 Secrets Manager의 rotation이다.",
+          "지원되는 RDS 마스터 암호는 RDS에 관리를 맡긴다. 앱 계정도 별도로 교체를 설정하고 새 값을 읽게 한다.",
+          "Parameter Store의 SecureString은 값을 암호화한다. KMS 키를 교체해도 DB 비밀번호는 그대로다.",
+          "Secrets SSM KMS RDS"
+        ],
+        [
+          "85 99",
+          "로그 적재와 재생",
+          "ops",
+          "접속 로그를 S3에 계속 쌓기만 하면 된다. 소비자가 과거 로그를 다시 읽어야 한다면 선택이 어떻게 바뀔까?",
+          "S3 적재는 Firehose, 되감기는 Kinesis Data Streams.",
+          "Firehose는 모아 목적지로 전달한다. Streams는 보관 기간 안에서 소비자마다 읽는 위치를 관리한다. 둘을 연결할 수도 있다.",
+          "‘실시간’보다 전달 후 다시 읽을 필요가 있는지 본다. Firehose의 버퍼링에는 지연이 생길 수 있다.",
+          "Firehose Kinesis SQS"
+        ]
+      ]
+    },
+    {
+      "name": "파일과 전송",
+      "cards": [
+        [
+          "54",
+          "인증서 리전",
+          "file",
+          "서울 리전 ALB와 CloudFront에 같은 도메인을 연결한다. 각각 어느 리전에서 ACM 인증서를 준비할까?",
+          "CloudFront 뷰어는 us-east-1, ALB는 ALB 리전.",
+          "자료실을 여는 브라우저와 CloudFront 사이에는 버지니아 북부 인증서를 쓴다. 서울 ALB 리스너에는 서울 인증서를 연결한다.",
+          "인증서 위치는 HTTPS를 받는 서비스에 맞춘다. S3 버킷 위치로 정하지 않는다.",
+          "ACM CF ELB"
+        ],
+        [
+          "54",
+          "먼 거리 업로드",
+          "file",
+          "해외 지사가 대용량 첨부를 S3에 직접 올린다. 장거리 전송을 가속하려면?",
+          "S3 직접 업로드 가속은 Transfer Acceleration.",
+          "버킷에서 기능을 켜고 가속 엔드포인트로 전송한다. 실제 경로에서 속도와 비용을 비교한다.",
+          "CloudFront를 통한 PUT은 별도 구성이다. 허용 메서드와 OAC, 버킷 권한이 모두 필요하다.",
+          "S3Tools CF CFsec S3"
+        ],
+        [
+          "58 80",
+          "공유 파일",
+          "disk",
+          "여러 Linux 컨테이너가 같은 경로에 파일을 쓰고 재시작 뒤에도 함께 읽어야 한다면?",
+          "공유 NFS는 EFS, 블록 디스크는 EBS.",
+          "SMOKE처럼 여러 Pod가 같은 파일 트리를 마운트하면 EFS가 맞는다. ECS Fargate에서도 EFS를 연결할 수 있다.",
+          "컨테이너 실행 방식과 영구 저장소는 별개다. Windows SMB가 필수면 FSx for Windows를 살핀다.",
+          "EFS EBS Fargate FSx"
+        ],
+        [
+          "64",
+          "썸네일 생성",
+          "file",
+          "자료실에 사진이 올라올 때만 작은 미리보기를 만들려면 무엇이 함수를 깨울까?",
+          "S3 객체 생성 이벤트로 Lambda를 호출한다.",
+          "원본 경로에 업로드되면 이벤트가 함수로 간다. 결과는 다른 경로에 써서 자기 자신을 다시 부르지 않게 한다.",
+          "Storage Lens는 사용량과 활동을 분석한다. 파일별 처리 신호가 아니다.",
+          "S3Tools Lambda S3"
+        ],
+        [
+          "79",
+          "암호화 비용",
+          "file",
+          "자료실의 KMS 키와 권한은 유지해야 한다. 객체가 많아 늘어난 KMS 호출 비용을 줄이려면?",
+          "SSE-KMS 유지 조건이면 S3 Bucket Key를 쓴다.",
+          "버킷 수준 키로 객체용 키를 만들면 S3가 KMS에 직접 요청하는 횟수가 줄어든다.",
+          "SSE-S3로 바꾸면 키 관리 방식이 달라진다. 기존 객체는 설정만 켜도 소급 적용되지 않는다.",
+          "S3Enc KMS"
+        ]
+      ]
+    },
+    {
+      "name": "배포와 확장",
+      "cards": [
+        [
+          "51",
+          "인스턴스 구매",
+          "app",
+          "웹 서버는 24시간 일정하게 필요하고 첨부 변환은 중단돼도 재시작할 수 있다. 비용을 어떻게 나눌까?",
+          "꾸준한 사용량은 약정, 중단 허용 작업은 Spot.",
+          "웹의 기준 사용량은 RI나 Savings Plans로 할인받고, 재시도 가능한 변환 작업만 Spot에 맡긴다.",
+          "가끔 돈다는 이유만으로 Spot을 고르지 않는다. 중단 불가·단기라면 On-Demand를 먼저 본다.",
+          "Purchase SP ASG SQS"
+        ],
+        [
+          "57 51",
+          "확장 시점",
+          "app",
+          "접속 폭주가 매번 세 시간씩 이어진다. 시작 시간은 제각각이다. 예약 확장으로 대응할 수 있을까?",
+          "시작을 모르면 지표 기반, 시간을 알면 예약 확장.",
+          "웹은 대상당 요청 수, 워커는 인스턴스당 대기 작업 수를 기준으로 규모를 조절할 수 있다.",
+          "세 시간은 지속 시간이다. 매일 몇 시부터 증설할지는 알 수 없다.",
+          "ASG Purchase SQS"
+        ],
+        [
+          "96",
+          "약정 범위",
+          "app",
+          "향후 인스턴스 패밀리와 리전이 모두 바뀔 수 있다. 어떤 Savings Plans가 유연할까?",
+          "이동이 잦으면 Compute, 같은 리전·패밀리면 EC2 Instance.",
+          "Compute는 리전과 패밀리를 옮겨도 적용 가능하고 Fargate와 Lambda 사용량도 포괄한다.",
+          "트래픽 증가만으로 패밀리 변경을 단정하지 않는다. 약정은 시간당 지출액 기준이다.",
+          "SP Purchase"
+        ],
+        [
+          "81",
+          "배포 방향",
+          "deploy",
+          "현재 Blue가 요청을 받는다. 새 버전을 Green에서 검증했다. 운영 트래픽은 어느 쪽으로 바뀔까?",
+          "운영 Blue에서 검증한 Green으로 전환한다.",
+          "SMOKE는 ALB가 가리키는 앱을 바꿨다. RDS Blue/Green이라면 DB 변경을 복제 환경에서 시험한 뒤 전환한다.",
+          "앱을 원복해도 DB에 쓴 데이터가 과거로 돌아가지는 않는다. DB 전환에는 짧은 중단도 가능하다.",
+          "BlueGreen Replica ELB EKS"
+        ],
+        [
+          "91",
+          "이전 범위",
+          "deploy",
+          "Java 게시판과 관계형 쿼리를 최대한 유지하며 서버 관리만 줄이고 싶다. 무엇을 그대로 둘까?",
+          "코드 변경 최소화라면 기존 앱과 DB 엔진부터 보존한다.",
+          "SMOKE에서 Java 앱을 컨테이너로 배포하고 MariaDB를 RDS로 옮긴 이유를 떠올린다. 재설계할 부분이 줄어든다.",
+          "DynamoDB는 쿼리와 키 설계가 달라진다. Kubernetes가 필수가 아니라면 ECS 등 운영 부담도 비교한다.",
+          "Mono EKS RDS DDB A2C ECS"
+        ]
+      ]
+    },
+    {
+      "name": "메시지와 함수",
+      "cards": [
+        [
+          "65 86",
+          "순서 보장",
+          "deploy",
+          "같은 게시글의 수정과 삭제는 순서대로 처리하되 서로 다른 글은 동시에 처리하려면?",
+          "SQS FIFO에서 글 ID를 메시지 그룹으로 둔다.",
+          "같은 그룹의 메시지는 순서대로 전달하고 다른 글은 별도 그룹에서 병렬 처리한다.",
+          "중복 전송 억제만 믿으면 재처리 때 부작용이 생길 수 있다. 같은 작업을 두 번 해도 안전하게 만든다.",
+          "FIFO SQS"
+        ],
+        [
+          "86",
+          "단계와 분기",
+          "deploy",
+          "빌드, 기능 검증, 전환을 차례로 실행하고 실패하면 복귀해야 한다. AWS에서 이 절차를 설계한다면?",
+          "단계·분기·재시도는 Step Functions가 제어한다.",
+          "SMOKE의 Jenkins 절차를 상태도로 옮긴다고 상상한다. 검증 결과에 따라 다음 작업이나 복구 단계를 선택한다.",
+          "SQS는 작업을 기다리게 하고 FIFO는 순서를 지킨다. DynamoDB Streams는 항목 변경을 알린다.",
+          "Step FIFO SQS Streams DDB"
+        ],
+        [
+          "97 59",
+          "API와 비동기",
+          "app",
+          "API 키와 요청 검증이 필요하다. 영상 변환 요청은 접수만 알리고 실제 처리는 나중에 하려면?",
+          "REST API와 Lambda 비동기 호출인 Event를 조합한다.",
+          "REST API의 비프록시 통합에서 호출 방식을 Event로 설정하면 함수 완료를 기다리지 않고 접수 결과를 돌려준다.",
+          "RequestResponse는 실행 결과를 기다린다. API 키는 사용량 구분용으로 사용자 인증을 대신할 수 없다.",
+          "API Invoke Lambda SQS"
+        ],
+        [
+          "83",
+          "첫 응답 지연",
+          "app",
+          "매일 아침 첫 요청만 느리다. 함수 실행 환경을 미리 준비해 지연을 줄이려면?",
+          "미리 초기화는 Provisioned Concurrency.",
+          "특정 버전이나 별칭에 준비할 수량을 지정한다. 사용 패턴을 알면 Application Auto Scaling으로 맞춘다.",
+          "Reserved Concurrency는 동시 실행 몫과 상한을 정한다. 미리 워밍업하는 기능과 다르다.",
+          "Concurrency Lambda AWSScaling"
+        ],
+        [
+          "99",
+          "보관 한도",
+          "ops",
+          "세 분석팀이 같은 로그를 각자 읽고 3개월 전 데이터부터 다시 처리하려면?",
+          "SQS는 최대 14일, Kinesis Data Streams는 최대 365일.",
+          "Streams 보관 기간을 필요한 만큼 늘린다. 소비자별 전용 읽기 처리량이 필요하면 Enhanced Fan-Out을 검토한다.",
+          "기본 보관 기간과 최대치는 다르다. 여러 샤드 전체의 순서가 자동으로 보장되지는 않는다.",
+          "Kinesis SNS FIFO SQS Firehose"
+        ]
+      ]
+    },
+    {
+      "name": "권한과 보호",
+      "cards": [
+        [
+          "52 61",
+          "비밀 조회 권한",
+          "db",
+          "서버 이미지나 Lambda 버전에 암호를 박아 두지 않고 최신 DB 암호를 읽게 하려면?",
+          "실행 역할로 Secrets Manager에서 값을 읽는다.",
+          "EC2는 인스턴스 프로파일로, Lambda는 실행 역할로 필요한 비밀만 조회한다. 회전 후에는 캐시도 갱신한다.",
+          "비밀을 읽는 IAM 권한과 DB 내부의 테이블 접근 권한은 따로 관리한다.",
+          "IAM Secrets Lambda KMS"
+        ],
+        [
+          "67",
+          "직원 로그인",
+          "app",
+          "회사 AD로 직원은 AWS 계정에 접속하고 외부 회원은 게시판에 로그인한다. 누구를 어디에 연결할까?",
+          "직원 AWS 접근은 IAM Identity Center, 앱 회원은 Cognito.",
+          "기존 디렉터리를 연결하고 직원 그룹에 계정별 권한 세트를 할당한다. 게시판 회원은 앱 사용자 풀에서 관리할 수 있다.",
+          "문제에 AD가 보이면 먼저 로그인 목적지가 AWS 콘솔인지 자체 앱인지 확인한다.",
+          "Identity AD Cognito IAM"
+        ],
+        [
+          "76",
+          "민감한 한 필드",
+          "file",
+          "첨부 다운로드를 제한하는 기능과 입력한 카드 번호를 특정 백엔드만 읽게 하는 기능은 어떻게 다를까?",
+          "다운로드는 서명 URL, 요청 필드는 필드 수준 암호화.",
+          "CloudFront에서 지정한 필드를 공개키로 암호화한다. 중간 서버를 거쳐도 개인키를 가진 처리기만 원문을 읽는다.",
+          "HTTPS가 끝난 뒤에도 특정 값이 숨겨져 있어야 한다는 조건을 찾는다.",
+          "CFsec KMS CF"
+        ],
+        [
+          "77",
+          "공개 예방",
+          "ops",
+          "여러 계정에서 EBS 스냅샷이 공개되기 전에 막아야 한다. 사후 알림만 켜면 될까?",
+          "예방은 EBS 스냅샷 퍼블릭 액세스 차단이다.",
+          "조직 단위로는 지원되는 선언적 정책으로 설정을 강제할 수 있다. 기존 공개 공유까지 막을지 범위를 선택한다.",
+          "CloudTrail은 누가 했는지, Config는 어떤 상태인지 알려 준다. 기록만으로 공개를 막지는 못한다.",
+          "EBS Org Config Trail"
+        ],
+        [
+          "88",
+          "리전 제한",
+          "ops",
+          "조직의 여러 계정에서 허용한 리전 밖의 API 요청을 제한하려면 어떤 조건이 필요할까?",
+          "조직 권한 상한은 SCP, 요청 리전은 aws:RequestedRegion.",
+          "대상 계정에 적용할 SCP에서 작업 범위와 리전 조건을 함께 정하고 전역 서비스 예외를 검토한다.",
+          "EC2 생성만 막으면 다른 데이터 작업은 남는다. 요청 리전만으로 데이터 이동까지 모두 통제할 수 없다.",
+          "Org IAM Config"
+        ]
+      ]
+    },
+    {
+      "name": "네트워크와 HTTPS",
+      "cards": [
+        [
+          "71",
+          "두 구간 암호화",
+          "app",
+          "ALB에 HTTPS 인증서를 달았다. ALB와 뒤쪽 앱 사이도 암호화하려면?",
+          "앞은 HTTPS 리스너, 뒤는 HTTPS 대상 그룹이다.",
+          "앱도 TLS를 받도록 인증서를 설치한다. ALB는 대상 인증서를 검증하지 않아 자체 서명도 기술적으로 가능하다.",
+          "앞단 ACM 인증서만으로 뒷구간이 암호화되지는 않는다. 인증서를 내보내 설치했다면 갱신 후 재배포도 고려한다.",
+          "ACM ELB"
+        ],
+        [
+          "73",
+          "고객별 주소",
+          "app",
+          "team1.example.com처럼 고객별 주소가 계속 늘지만 같은 Regional API를 쓴다. 매번 새 API가 필요할까?",
+          "와일드카드 도메인과 인증서, DNS 별칭을 연결한다.",
+          "Regional API와 같은 리전에서 *.example.com 인증서를 준비하고 사용자 지정 도메인을 API에 매핑한다.",
+          "별표 한 개로 a.b.example.com까지 보호할 수는 없다. 요청한 고객의 접근 권한도 따로 검사한다.",
+          "R53 API ACM"
+        ],
+        [
+          "56 59 82",
+          "웹 차단 규칙",
+          "app",
+          "ALB 앞에서 특정 IP만 차단하고 API 경로별 웹 공격도 검사하려면?",
+          "웹 요청 차단은 AWS WAF의 Web ACL과 IP set.",
+          "CloudFront에 정적 S3와 API를 경로별로 연결하고 배포에 WAF를 붙일 수 있다. ALB나 API Gateway REST API에도 직접 연결 가능하다.",
+          "보안 그룹은 허용 규칙만 쓴다. API Gateway HTTP API도 HTTPS를 지원하지만 WAF 직접 연결 조건은 다르다.",
+          "WAF SG ELB CF API"
+        ],
+        [
+          "72",
+          "여러 VPC 연결",
+          "net",
+          "본사 전용선 하나에 여러 계정의 VPC를 허브 형태로 모은다면?",
+          "여러 VPC의 허브는 Transit Gateway, 리소스 공유는 RAM.",
+          "전용선에서 transit VIF와 Direct Connect Gateway를 거쳐 TGW로 연결한다. 인터넷 출구를 본사로 정했다면 양방향 경로도 맞춘다.",
+          "개별 VPC의 VGW와 중앙 TGW는 역할이 다르다. RAM 공유만으로 경로가 생기지는 않는다.",
+          "TGW RAM DX VPN Peering"
+        ],
+        [
+          "85 98",
+          "전용선과 장애",
+          "net",
+          "본사와 AWS를 잇는 전용선이 있다. 장비나 접속 지점 하나가 통째로 멈춰도 버티려면?",
+          "DX 이중화는 회선과 장비, 접속 위치까지 분리한다.",
+          "서로 다른 Direct Connect 위치에 별도 장비로 연결한다. 사설 경로에서 지원 서비스 API에 접속하려면 인터페이스 엔드포인트와 DNS도 살핀다.",
+          "한 장비에 연결한 두 회선은 장비 장애를 함께 겪는다. Firehose는 회선 대역폭을 늘리지 않는다.",
+          "DX HA Endpoint VPN Firehose"
+        ]
+      ]
+    },
+    {
+      "name": "운영과 감사",
+      "cards": [
+        [
+          "90",
+          "DNS 응답 기록",
+          "app",
+          "게시판 주소가 없다는 NXDOMAIN 응답이 언제 발생했는지 보려면?",
+          "공개 도메인 질의와 응답 코드는 Route 53 쿼리 로그.",
+          "공개 호스팅 영역에 쿼리 로깅을 설정해 CloudWatch Logs로 보낸다. 도메인과 응답 코드를 함께 추적한다.",
+          "캐시에서 끝난 조회까지 전부 보이지는 않는다. 레코드를 누가 수정했는지는 CloudTrail에서 찾는다.",
+          "DNSLog Trail Watch R53"
+        ],
+        [
+          "60 66",
+          "변경과 상태",
+          "ops",
+          "어제 누가 보안 그룹을 바꿨는지, 지금 규정을 위반하는지, 어떻게 고칠지 나누면?",
+          "행위는 CloudTrail, 상태는 Config, 후속 조치는 자동화.",
+          "Config 규칙 위반을 EventBridge로 받아 Lambda나 Systems Manager로 조치할 수 있다. 리소스 선언은 CloudFormation이다.",
+          "SMOKE의 503 건수처럼 운영 지표를 묻는다면 CloudWatch가 출발점이다.",
+          "Trail Config Event Lambda CFn Watch"
+        ],
+        [
+          "70",
+          "위협 탐지",
+          "ops",
+          "평소와 다른 계정 활동을 찾고 관련 IP와 리소스의 관계를 조사하려면?",
+          "탐지는 GuardDuty, 연관 관계 조사는 Detective.",
+          "GuardDuty 탐지 결과를 EventBridge로 보내 알리거나 대응 절차를 시작한다. 조사는 Detective의 활동 기록을 활용한다.",
+          "Inspector는 소프트웨어 취약점, Macie는 S3의 민감 데이터가 주된 대상이다.",
+          "Guard Detective Event Inspector Macie Lambda"
+        ],
+        [
+          "75 84",
+          "계정과 규정",
+          "ops",
+          "신규 지사 계정을 표준 환경으로 만들고, 같은 규칙을 배포하고, 발견 사항을 모으려면?",
+          "계정은 Control Tower, 규칙 묶음은 Config, 보안 결과는 Security Hub.",
+          "Control Tower의 Account Factory로 계정을 만들고 Config 적합성 팩으로 여러 규칙을 함께 적용한다.",
+          "Organizations는 계정과 조직 정책을 관리한다. 계정을 만든다고 모든 규정이 자동으로 충족되지는 않는다.",
+          "Tower Org Config Hub Inspector"
+        ],
+        [
+          "78",
+          "디스크 병목",
+          "db",
+          "DB가 느리다. 작은 랜덤 읽기와 큰 백업 파일 전송은 어떤 지표로 나눌까?",
+          "초당 횟수는 IOPS, 초당 용량은 처리량, 한 번의 대기는 지연 시간.",
+          "작은 쿼리가 많으면 초당 작업 수를, 대형 파일은 초당 바이트를 본다. 지연과 대기열도 함께 확인한다.",
+          "SMOKE에서 연결 풀을 살폈듯 먼저 병목을 확인한다. DB가 느리다는 말만으로 디스크부터 키우지 않는다.",
+          "EBS RDS Watch"
+        ]
+      ]
+    },
+    {
+      "name": "데이터와 복구",
+      "cards": [
+        [
+          "53 68",
+          "데이터 분석",
+          "ops",
+          "S3 접속 로그를 월말에 한 번 SQL로 집계한다. 클러스터를 운영해야 할까?",
+          "S3에 가끔 SQL은 Athena, 대규모 변환은 Glue ETL.",
+          "Athena는 파일을 직접 읽어 집계한다. 날짜별 파티션을 나누면 읽는 범위를 줄일 수 있다.",
+          "짧은 이벤트 처리는 Lambda, 지속적인 전문 검색은 OpenSearch, Spark 환경 제어가 중요하면 EMR을 비교한다.",
+          "Athena Glue EMR Lambda Search S3"
+        ],
+        [
+          "92",
+          "작은 파일 보관",
+          "file",
+          "용량이 아주 작은 첨부 수백만 개를 오래 보관한다. 즉시 열어야 하는 파일과 하루 뒤 받아도 되는 파일이 섞였다면?",
+          "즉시 조회는 Glacier Instant Retrieval, 느린 복원은 Deep Archive.",
+          "Instant Retrieval은 객체당 최소 128KB로 과금한다. 작은 로그는 함께 읽는 단위로 묶되 개별 파일 복구 비용을 비교한다.",
+          "DataSync는 옮기는 도구다. 보관 등급과 수명 주기, 최소 보관 기간은 별도로 정한다.",
+          "Glacier S3 DataSync"
+        ],
+        [
+          "74 63",
+          "복구 목표",
+          "db",
+          "장애 후 30분 안에 복구하고 최근 5분의 데이터까지만 잃을 수 있다. RTO와 RPO는 각각 얼마일까?",
+          "복구까지 RTO 30분, 잃어도 되는 구간 RPO 5분.",
+          "장애 시점의 오른쪽은 재개까지 걸리는 시간, 왼쪽은 복원할 수 있는 마지막 시점까지의 간격이다.",
+          "다중 AZ는 리전 전체 장애의 대책이 아니다. 복제는 실수로 지운 데이터도 반영할 수 있다.",
+          "DR HA Backup MultiAZ"
+        ],
+        [
+          "87",
+          "다중 리전 쓰기",
+          "db",
+          "한국과 미국의 앱이 각자 현지 리전에 직접 써야 한다. 키 기반 데이터라면?",
+          "여러 리전의 로컬 쓰기는 DynamoDB Global Tables.",
+          "앱이 각 리전의 복제본에 쓸 수 있다. 일관성 모드와 지원 리전을 확인하고 충돌과 지연 조건을 검토한다.",
+          "Aurora Global Database의 쓰기 전달은 주 리전으로 보낸다. 여러 로컬 쓰기 리전과 구별한다.",
+          "Global DDB AuroraGlobal Cache DR"
+        ],
+        [
+          "89",
+          "DB 이전과 호환",
+          "db",
+          "SQL Server를 쓰는 게시판을 맡았다. 쿼리 수정을 줄이며 다른 엔진으로 옮기려면?",
+          "T-SQL 호환은 Babelfish, 데이터 이동은 DMS.",
+          "Aurora PostgreSQL에서 Babelfish가 호환되는 구문과 통신 방식을 제공한다. 먼저 실제 쿼리 호환성을 시험한다.",
+          "기존 엔진을 그대로 둬야 한다면 RDS for SQL Server를 본다. SMOKE에서 쓴 엔진은 MariaDB다.",
+          "Babel DMS RDS"
+        ]
+      ]
+    },
+    {
+      "name": "이전 학습 · 구조 구분",
+      "cards": [
+        [
+          "-",
+          "요청 분배",
+          "app",
+          "공지와 자료실을 URL 경로로 구분한다. 반대로 TCP 연결과 고정 IP가 핵심이면?",
+          "경로·호스트는 ALB, TCP·UDP와 고정 IP는 NLB.",
+          "SMOKE의 ALB는 HTTP 요청을 이해한다. NLB는 연결 단위로 전달하고 AZ별 고정 IP를 제공할 수 있다.",
+          "DNS가 주소를 안내하는 단계와 실제 연결을 나누는 단계를 분리한다.",
+          "ELB R53"
+        ],
+        [
+          "-",
+          "사설 접근",
+          "file",
+          "프라이빗 서브넷에서 인터넷을 거치지 않고 같은 리전의 S3로 백업하려면?",
+          "VPC 안의 S3·DynamoDB는 게이트웨이 엔드포인트부터 본다.",
+          "라우팅 테이블에서 해당 서비스로 가는 경로를 만든다. PrivateLink 인터페이스 엔드포인트는 서브넷에 사설 IP를 둔다.",
+          "온프레미스에서 전용선으로 S3에 직접 사설 접근한다면 인터페이스 방식을 검토한다.",
+          "Endpoint NAT VPC S3"
+        ],
+        [
+          "-",
+          "캐시 위치",
+          "db",
+          "공지 조회가 반복된다. 첨부 파일 전송, 앱 결과, DynamoDB 읽기를 각각 어디서 캐시할까?",
+          "엣지는 CloudFront, 앱 결과는 Redis, DynamoDB 읽기는 DAX.",
+          "SMOKE에서 첨부는 CloudFront 경로를 탔고 앱은 Redis를 사용했다. 캐시 미스가 나면 원본 부하가 다시 늘어난다.",
+          "캐시에는 만료와 무효화가 필요하다. 연결 풀은 조회 결과를 저장하지 않는다.",
+          "Cache CF DDB Proxy"
+        ],
+        [
+          "-",
+          "알림과 대기열",
+          "ops",
+          "공지 하나를 메일 발송팀과 통계팀이 둘 다 받고, 한쪽이 느려도 독립적으로 재시도하려면?",
+          "SNS로 나눠 보내고 팀마다 SQS를 하나씩 둔다.",
+          "토픽에 두 큐를 구독시키면 각 팀이 자기 큐의 메시지를 처리한다.",
+          "큐 하나를 두 팀이 경쟁해서 읽으면 한 팀만 처리할 수 있다.",
+          "SNS SQS Event"
+        ],
+        [
+          "-",
+          "백업과 삭제",
+          "db",
+          "정상적으로 작동 중인 DB에서 공지 테이블을 실수로 지웠다. 대기 DB로 전환하면 복구될까?",
+          "실수로 지웠다면 삭제 직전으로 시점 복구한다.",
+          "자동 백업 보존 기간 안에서 삭제 직전 시점으로 별도 DB를 복원하고 필요한 데이터를 검증해 옮긴다.",
+          "대기본이나 읽기 복제본도 삭제를 반영할 수 있다. 리전 재해까지 대비한다면 다른 리전 복사도 검토한다.",
+          "Backup RDS Replica MultiAZ"
+        ]
+      ]
+    },
+    {
+      "name": "이전 학습 · 설계 선택",
+      "cards": [
+        [
+          "-",
+          "임시 권한",
+          "deploy",
+          "배포 작업이 다른 계정의 이미지 저장소에 일시적으로 접근하려면?",
+          "역할을 맡는 AssumeRole로 STS 임시 자격 증명을 받는다.",
+          "배포 주체가 대상 역할을 맡을 수 있도록 신뢰 관계와 호출 권한을 구성하고, 역할에 필요한 작업만 허용한다.",
+          "장기 액세스 키를 빌드 파일에 넣지 않는다. SCP는 권한을 추가하지 않는다.",
+          "IAM Org ECR"
+        ],
+        [
+          "-",
+          "접근 패턴",
+          "file",
+          "첨부마다 조회 빈도가 들쭉날쭉하고 어느 시점부터 줄어들지 모른다면?",
+          "빈도가 불규칙하면 S3 Intelligent-Tiering을 검토한다.",
+          "객체별 접근에 따라 계층을 자동으로 이동한다. 정해진 기한이 있으면 수명 주기 규칙과 비교한다.",
+          "작은 객체는 자동 계층 이동 대상에서 빠질 수 있다. 모니터링 비용과 복원 시간도 비교한다.",
+          "S3 Glacier"
+        ],
+        [
+          "-",
+          "병렬 파일 처리",
+          "disk",
+          "S3에 있는 자료를 수백 대가 동시에 고속으로 처리한다. HPC 전용 병렬 파일 시스템이라면?",
+          "고성능 병렬 파일 처리는 FSx for Lustre.",
+          "분석용 파일 시스템과 S3 데이터 저장소를 연동한다. 작업 중에는 병렬 파일 접근을 활용한다.",
+          "웹 서버가 일반 Linux 디렉터리만 공유한다면 먼저 EFS를 본다.",
+          "FSx EFS S3"
+        ],
+        [
+          "-",
+          "연결 경로",
+          "net",
+          "본사 VPC와 지사 A, 본사 VPC와 지사 B를 각각 피어링했다. A에서 본사를 거쳐 B로 갈 수 있을까?",
+          "VPC 피어링은 경유 불가, 중앙 연결은 TGW.",
+          "각 피어링은 연결한 두 VPC에만 적용된다. 여러 지점이 서로 통신한다면 허브 라우팅 테이블을 설계한다.",
+          "중간 VPC에 경로만 추가해도 피어링의 비전이성은 바뀌지 않는다.",
+          "Peering TGW VPC"
+        ],
+        [
+          "-",
+          "비용 판단",
+          "deploy",
+          "배포 중단은 허용되지 않고 예산은 빠듯하다. 보기에 저렴한 단일 서버와 이중화 구성이 섞여 있다면?",
+          "필수 조건을 먼저 통과시킨 뒤 남은 후보의 비용을 비교한다.",
+          "SMOKE에서는 기존 앱이 계속 요청을 받는 동안 후보를 검증했다. 전환 실패 시 복귀 경로도 남겨 두었다.",
+          "운영 부담 최소와 월 사용료 최소는 다른 요구다. 문제의 마지막 최적화 조건을 다시 읽는다.",
+          "WA HA Purchase BlueGreen"
+        ]
+      ]
+    },
+    {
+      "name": "이어서 · 101번 이후",
+      "cards": [
+        [
+          "101",
+          "보존 기간",
+          "file",
+          "관리자도 7년 동안 첨부 버전을 지울 수 없어야 한다면?",
+          "S3 Object Lock의 Compliance 모드로 보존한다.",
+          "보호할 객체 버전에 보존 기간을 지정한다. 기간이 끝났다는 것은 삭제 제한이 풀린다는 의미다.",
+          "만료 즉시 삭제해야 한다면 수명 주기도 검토한다. Governance는 특별 권한으로 우회할 수 있다.",
+          "S3 IAM"
+        ],
+        [
+          "102",
+          "요청 방향",
+          "app",
+          "ALB에서 웹 서버로 HTTPS 요청이 들어온다. 어느 보안 그룹의 인바운드를 열까?",
+          "받는 웹 서버의 SG에 출발지 ALB SG와 443을 허용한다.",
+          "앱에서 DB로 연결할 때도 받는 DB의 보안 그룹에 앱 보안 그룹을 소스로 지정한다.",
+          "SG는 상태를 추적해 응답을 허용한다. NACL은 양방향을 따로 확인한다.",
+          "SG ELB VPC"
+        ],
+        [
+          "103",
+          "지리적 라우팅",
+          "app",
+          "국가별로 사이트를 지정하는 경우와 가까운 리소스에 보내는 경우는 어떻게 구분할까?",
+          "국가 규칙은 Geolocation, 거리와 편향은 Geoproximity.",
+          "지연 시간이 가장 낮은 AWS 리전을 고르는 요구라면 Latency 라우팅을 검토한다.",
+          "지리적으로 가장 가까운 곳이 네트워크 지연도 가장 낮다는 보장은 없다.",
+          "R53 ELB"
+        ],
+        [
+          "104 105",
+          "자료실 정책",
+          "file",
+          "CloudFront를 통해서만 내려받게 하는 요구와 앱별 S3 권한을 나누는 요구는 어떻게 다를까?",
+          "비공개 오리진은 OAC, 앱별 정책 분리는 S3 Access Point.",
+          "일반 S3 오리진에 OAC를 붙이고 버킷 정책에서 배포를 제한한다. 앱마다 별도 진입점이 필요하면 액세스 포인트를 둔다.",
+          "S3 웹사이트 엔드포인트에는 OAC를 적용할 수 없다. 웹 공격 검사는 WAF가 담당한다.",
+          "CFsec S3AP WAF S3"
+        ],
+        [
+          "106",
+          "Pod와 노드",
+          "app",
+          "요청이 늘어 Pod를 더 만들었는데 노드에 빈 공간이 없다. 무엇이 각각 늘어야 할까?",
+          "Pod 수는 HPA, 노드 용량은 Cluster Autoscaler나 Karpenter.",
+          "HPA가 복제본 수를 늘려도 배치할 자리가 없을 수 있다. 이때 노드 확장 도구가 필요한 용량을 준비한다.",
+          "VPA는 Pod의 자원 요청량을 조정한다. Pod 개수와 구분한다.",
+          "EKS EKScale ASG"
+        ],
+        [
+          "107",
+          "리전 간 파일",
+          "file",
+          "가까운 리전의 버킷으로 보내면서 실제 파일도 양쪽에 있어야 한다면?",
+          "S3 MRAP는 요청 경로, CRR은 객체 복제다.",
+          "여러 리전에 쓰면 양방향 복제도 검토한다. 단일 글로벌 주소로 활성 버킷에 접근한다.",
+          "요청이 가까운 곳으로 간다고 최신 파일이 이미 복제됐다는 뜻은 아니다.",
+          "S3MRAP S3 GA"
+        ]
+      ]
+    }
   ]
 }
 </script><script>
-'use strict';const D=JSON.parse(document.getElementById('atlas-data').textContent), C=Object.fromEntries(D.concepts.map(c=>[c.id,c]));const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const key='saa-atlas-1';let storageOK=true;let S={mastered:[],bookmarks:[],attempts:[],notes:[]};try{let r=JSON.parse(localStorage.getItem(key)||'null');if(r)S={...S,...r}}catch(e){storageOK=false}function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){storageOK=false}}const nav=[['home','⌂','학습 대시보드'],['services','▦','전체 개념 지도'],['compare','≋','서비스 비교'],['projects','◇','프로젝트 실습'],['notes','▤','개인 오답 노트'],['flash','◈','암기 카드'],['quiz','✓','이해도 퀴즈'],['sources','↗','출처·기록 관리']];let page='home',category='전체',filter='all',query='',noteFilter='all',project=0,stage=0,flashIndex=0,flashShow=false,flashMode='core',quizMode='all',quizOrder=[],qi=0,picked=null,quizScore=0,quizDone=false;const cats=[...new Set(D.concepts.map(c=>c.cat))];const weakIds=[];const total=D.concepts.length;const allNotes=()=>{let map=new Map(D.notes.map(n=>[String(n.q),n]));for(const n of S.notes){let q=String(n.q),base=map.get(q);map.set(q,base?{...n,...base,custom:true,localDesc:n.desc!==base.desc?n.desc:''}:n)}return [...map.values()].sort((a,b)=>String(a.q).localeCompare(String(b.q),'ko',{numeric:true}))};const mastered=id=>S.mastered.includes(id);const b=(label,action,cls='')=>`<button class="btn ${cls}" data-act="${action}">${esc(label)}</button>`;const link=id=>C[id]?`<button class="linkbtn" data-concept="${id}">${esc(C[id].name)}</button>`:'';const tags=ids=>ids.map(id=>C[id]?`<button class="chip ${mastered(id)?'on':''}" data-concept="${id}">${esc(C[id].name)}</button>`:'').join('');const progress=(a,z)=>`<div class="progress"><i style="width:${z?Math.min(100,a/z*100):0}%"></i></div>`;const heading=(ey,t,d)=>`<div class="eyebrow">${ey}</div><h1>${t}</h1><p class="lead">${d}</p>`;function flow(s){return '<div class="flow">'+s.split(';').map(path=>'<div class="path">'+path.trim().split(/\s*(→|←|↔)\s*/).map((x,i)=>i%2?`<span class="arrow">${x}</span>`:`<div class="node">${esc(x)}</div>`).join('')+'</div>').join('')+'</div>'}function countStats(){return S.attempts.reduce((a,x)=>(a.total++,a.right+=Number(x.correct),a),{total:0,right:0})}function renderNav(){weakIds.splice(0,weakIds.length,...new Set(allNotes().filter(n=>!n.correct||['보충','논쟁'].includes(n.kind)).flatMap(n=>n.ids)));$('#nav').innerHTML=nav.map(([id,ic,n])=>`<button class="${page===id?'active':''}" data-page="${id}"><span>${ic}</span>${n}</button>`).join('');$('#crumb').textContent=nav.find(x=>x[0]===page)[2]}
-function home(){let stats=countStats();const core=D.concepts.filter(c=>c.core);return `<section class="hero"><div><div class="eyebrow">YOUR CLOUD ARCHITECTURE ATLAS</div><h1>외우는 AWS에서<br>설계하는 AWS로.</h1><p>전체 구조를 먼저 보고, 개념을 비교하고, 프로젝트에서 적용한 뒤 퀴즈로 검증하자. 문제를 더 풀기 전에 지식의 빈틈을 채우는 학습실.</p>${b('핵심 개념부터 시작 →','core','primary')} ${b('프로젝트로 이해하기','go:projects')}</div><div class="heroart">${[['접근·보안','DNS · CDN · WAF'],['요청·컴퓨팅','ALB · ECS · Lambda'],['비동기·데이터','SQS · RDS · DynamoDB'],['운영·복원력','Config · Backup · DR']].map(([a,z])=>`<div class="layer"><b>${a}</b>${z}</div>`).join('')}</div></section><div class="section grid four">${[['복습 기록',allNotes().length+'개','기본 오답·논쟁 + 브라우저 기록'],['개념 지도',total+'개','공식 범위 목록 + 주요 기능'],['내가 이해한 개념',S.mastered.length+'개','직접 이해 완료 표시'],['새 퀴즈',stats.total?Math.round(stats.right/stats.total*100)+'%':'—',stats.total+'회 응답 · 자체 제작']].map(([a,v,d])=>`<div class="card"><div class="small muted">${a}</div><div class="stat">${v}</div><div class="small muted">${d}</div></div>`).join('')}</div><section class="section"><div class="sectionhead"><h2>오늘의 우선 학습</h2>${b('전체 오답 보기','go:notes','tiny')}</div><div class="grid">${[['DB 장애와 부하 분리','MultiAZ Replica Proxy DR','63 · 74 · 95 · 100'],['메시지와 비동기','SQS FIFO Step Kinesis Invoke','86 · 97 · 99'],['권한과 규정 준수','IAM Org Secrets Config','55 · 69 · 77 · 88'],['연결 구조','DX TGW Endpoint VPN','72 · 85 · 98'],['스토리지 최적화','S3Enc Glacier EBS EFS','54 · 79 · 92'],['컴퓨팅 비용·확장','ASG SP Concurrency A2C','57 · 83 · 91 · 96']].map(([t,ids,n])=>`<article class="card"><div class="eyebrow">CORE REVIEW</div><h3>${t}</h3><div class="groupbar" style="margin-top:12px">${tags(ids.split(' '))}</div></article>`).join('')}</div></section><section class="section"><div class="sectionhead"><h2>전체 학습 진도</h2>${b('개념 지도','go:services','tiny')}</div><div class="grid two">${cats.map(cat=>{let cs=D.concepts.filter(c=>c.cat===cat),n=cs.filter(c=>mastered(c.id)).length;return `<div class="card"><div class="listrow" style="padding:0;border:0"><button class="linkbtn" data-cat="${esc(cat)}">${esc(cat)}</button><span class="small muted">${n}/${cs.length}</span></div>${progress(n,cs.length)}</div>`}).join('')}</div></section><section class="section card"><h2>시험의 네 가지 설계 목표</h2><p class="muted small">공식 시험 비중 · 개인 정답률과 다름</p>${[['보안',30],['복원력',26],['고성능',24],['비용 최적화',20]].map(([x,y])=>`<div class="listrow"><b>${x}</b><span>${y}%</span></div>`).join('')}<div class="callout">목적 → 필수 요구사항 → 기술적 가능성 → 대안 비교 → 비용/운영 최적화. 키워드는 후보를 찾는 도구이지 정답 그 자체가 아니다.</div></section>`}
+'use strict';const D=JSON.parse(document.getElementById('atlas-data').textContent), C=Object.fromEntries(D.concepts.map(c=>[c.id,c]));const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const key='saa-atlas-1';let storageOK=true;let S={mastered:[],bookmarks:[],attempts:[],notes:[]};try{let r=JSON.parse(localStorage.getItem(key)||'null');if(r)S={...S,...r}}catch(e){storageOK=false}function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch(e){storageOK=false}}const nav=[['notes','▤','나의 오답노트'],['home','⌂','학습 대시보드'],['services','▦','전체 개념 지도'],['compare','≋','서비스 비교'],['projects','◇','프로젝트 실습'],['flash','◈','암기 카드'],['quiz','✓','이해도 퀴즈'],['sources','↗','출처·기록 관리']];let page='notes',category='전체',filter='all',query='',noteFilter='all',project=0,stage=0,flashIndex=0,flashShow=false,flashMode='core',quizMode='all',quizOrder=[],qi=0,picked=null,quizScore=0,quizDone=false;const cats=[...new Set(D.concepts.map(c=>c.cat))];const weakIds=[];const total=D.concepts.length;const allNotes=()=>{let map=new Map(D.notes.map(n=>[String(n.q),n]));for(const n of S.notes){let q=String(n.q),base=map.get(q);map.set(q,base?{...n,...base,custom:true,localDesc:n.desc!==base.desc?n.desc:''}:n)}return [...map.values()].sort((a,b)=>String(a.q).localeCompare(String(b.q),'ko',{numeric:true}))};const mastered=id=>S.mastered.includes(id);const b=(label,action,cls='')=>`<button class="btn ${cls}" data-act="${action}">${esc(label)}</button>`;const link=id=>C[id]?`<button class="linkbtn" data-concept="${id}">${esc(C[id].name)}</button>`:'';const tags=ids=>ids.map(id=>C[id]?`<button class="chip ${mastered(id)?'on':''}" data-concept="${id}">${esc(C[id].name)}</button>`:'').join('');const progress=(a,z)=>`<div class="progress"><i style="width:${z?Math.min(100,a/z*100):0}%"></i></div>`;const heading=(ey,t,d)=>`<div class="eyebrow">${ey}</div><h1>${t}</h1><p class="lead">${d}</p>`;function flow(s){return '<div class="flow">'+s.split(';').map(path=>'<div class="path">'+path.trim().split(/\s*(→|←|↔)\s*/).map((x,i)=>i%2?`<span class="arrow">${x}</span>`:`<div class="node">${esc(x)}</div>`).join('')+'</div>').join('')+'</div>'}function countStats(){return S.attempts.reduce((a,x)=>(a.total++,a.right+=Number(x.correct),a),{total:0,right:0})}function renderNav(){weakIds.splice(0,weakIds.length,...new Set(allNotes().filter(n=>!n.correct||['보충','논쟁'].includes(n.kind)).flatMap(n=>n.ids)));$('#nav').innerHTML=nav.map(([id,ic,n])=>`<button class="${page===id?'active':''}" data-page="${id}"><span>${ic}</span>${n}</button>`).join('');$('#crumb').textContent=nav.find(x=>x[0]===page)[2]}
+function home(){let stats=countStats();const core=D.concepts.filter(c=>c.core);return `<section class="hero"><div><div class="eyebrow">YOUR CLOUD ARCHITECTURE ATLAS</div><h1>외우는 AWS에서<br>설계하는 AWS로.</h1><p>전체 구조를 먼저 보고, 개념을 비교하고, 프로젝트에서 적용한 뒤 퀴즈로 검증하자. 문제를 더 풀기 전에 지식의 빈틈을 채우는 학습실.</p>${b('핵심 개념부터 시작 →','core','primary')} ${b('프로젝트로 이해하기','go:projects')}</div><div class="heroart">${[['접근·보안','DNS · CDN · WAF'],['요청·컴퓨팅','ALB · ECS · Lambda'],['비동기·데이터','SQS · RDS · DynamoDB'],['운영·복원력','Config · Backup · DR']].map(([a,z])=>`<div class="layer"><b>${a}</b>${z}</div>`).join('')}</div></section><div class="section grid four">${[['복습 기록',allNotes().length+'개','문항 기록과 개인 메모'],['개념 지도',total+'개','공식 범위 목록 + 주요 기능'],['내가 이해한 개념',S.mastered.length+'개','직접 이해 완료 표시'],['새 퀴즈',stats.total?Math.round(stats.right/stats.total*100)+'%':'—',stats.total+'회 응답 · 자체 제작']].map(([a,v,d])=>`<div class="card"><div class="small muted">${a}</div><div class="stat">${v}</div><div class="small muted">${d}</div></div>`).join('')}</div><section class="section"><div class="sectionhead"><h2>오늘의 우선 학습</h2>${b('전체 오답 보기','go:notes','tiny')}</div><div class="grid">${[['DB 장애와 부하 분리','MultiAZ Replica Proxy DR','63 · 74 · 95 · 100'],['메시지와 비동기','SQS FIFO Step Kinesis Invoke','86 · 97 · 99'],['권한과 규정 준수','IAM Org Secrets Config','55 · 69 · 77 · 88'],['연결 구조','DX TGW Endpoint VPN','72 · 85 · 98'],['스토리지 최적화','S3Enc Glacier EBS EFS','54 · 79 · 92'],['컴퓨팅 비용·확장','ASG SP Concurrency A2C','57 · 83 · 91 · 96']].map(([t,ids,n])=>`<article class="card"><div class="eyebrow">CORE REVIEW</div><h3>${t}</h3><div class="groupbar" style="margin-top:12px">${tags(ids.split(' '))}</div></article>`).join('')}</div></section><section class="section"><div class="sectionhead"><h2>전체 학습 진도</h2>${b('개념 지도','go:services','tiny')}</div><div class="grid two">${cats.map(cat=>{let cs=D.concepts.filter(c=>c.cat===cat),n=cs.filter(c=>mastered(c.id)).length;return `<div class="card"><div class="listrow" style="padding:0;border:0"><button class="linkbtn" data-cat="${esc(cat)}">${esc(cat)}</button><span class="small muted">${n}/${cs.length}</span></div>${progress(n,cs.length)}</div>`}).join('')}</div></section><section class="section card"><h2>시험의 네 가지 설계 목표</h2><p class="muted small">공식 시험 비중 · 개인 정답률과 다름</p>${[['보안',30],['복원력',26],['고성능',24],['비용 최적화',20]].map(([x,y])=>`<div class="listrow"><b>${x}</b><span>${y}%</span></div>`).join('')}<div class="callout">목적 → 필수 요구사항 → 기술적 가능성 → 대안 비교 → 비용/운영 최적화. 키워드는 후보를 찾는 도구이지 정답 그 자체가 아니다.</div></section>`}
 function services(){let list=D.concepts.filter(c=>(category==='전체'||c.cat===category)&&(filter==='all'||filter==='core'&&c.core||filter==='weak'&&weakIds.includes(c.id)||filter==='saved'&&S.bookmarks.includes(c.id)||filter==='unlearned'&&!mastered(c.id))&&(!query||[c.name,c.ko,c.why,c.how,c.trap,c.id].join(' ').toLowerCase().includes(query.toLowerCase())));return heading('01 / KNOWLEDGE MAP','전체 개념 지도','서비스 이름, 존재 목적, 동작 원리, 시험 함정과 공식 문서를 함께 공부해.')+`<div class="tools"><input id="localSearch" placeholder="개념 검색" value="${esc(query)}"><select id="serviceFilter" aria-label="개념 필터">${[['all','전체'],['core','핵심'],['weak','내 취약 개념'],['saved','저장한 개념'],['unlearned','미학습']].map(([v,l])=>`<option value="${v}" ${filter===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="groupbar">${['전체',...cats].map(x=>`<button class="chip ${category===x?'on':''}" data-cat="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="small muted" style="margin:14px 0">${list.length}개 개념 · 카드를 열어 학습 완료 또는 저장 가능</p><div class="grid">${list.map(c=>`<article class="card service" tabindex="0" role="button" data-concept="${c.id}"><div style="display:flex;justify-content:space-between;gap:8px"><div class="iconbox">${esc(c.id.slice(0,2).toUpperCase())}</div><div>${c.core?'<span class="tag">핵심</span>':''}${mastered(c.id)?'<span class="tag ok">이해 완료</span>':''}</div></div><h3>${esc(c.name)}</h3><p class="muted">${esc(c.ko)}</p><p>${esc(c.why)}</p><div class="foot"><span class="small muted">${esc(c.cat)}</span><span style="color:var(--teal)">열기 ↗</span></div></article>`).join('')||'<div class="empty">검색 결과 없음</div>'}</div>`}
 function compare(){return heading('02 / COMPARE','헷갈리는 서비스 비교','정답 이름보다 결정적인 차이부터 기억하자.')+D.comparisons.map((g,i)=>`<section class="section card"><div class="eyebrow">COMPARE ${String(i+1).padStart(2,'0')}</div><h2>${esc(g.title)}</h2><p class="muted">${esc(g.desc)}</p><div class="tablewrap"><table><thead><tr><th style="width:24%">서비스</th><th style="width:29%">해결하는 문제</th><th>선택 조건·주의</th></tr></thead><tbody>${g.ids.map(id=>`<tr><td>${link(id)}<br><span class="muted small">${esc(C[id].ko)}</span></td><td>${esc(C[id].why)}</td><td>${esc(C[id].trap)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')}
 function projects(){let p=D.projects[project],s=p.stages[stage];return heading('03 / ARCHITECTURE LAB','프로젝트 시뮬레이션','상황을 선택하면 설계가 어떻게 바뀌는지 확인해. 실제 AWS 자원은 생성하지 않는 개념 실습이야.')+`<div class="section projectpick">${D.projects.map((x,i)=>`<button data-project="${i}" class="${project===i?'sel':''}"><div class="eyebrow">PROJECT 0${i+1}</div><b>${esc(x.title)}</b><div class="small muted">${esc(x.sub)}</div></button>`).join('')}</div><section class="section card"><h2>${esc(p.title)}</h2><div class="tools">${p.stages.map((x,i)=>b(x[0],'stage:'+i,i===stage?'sel':'')).join('')}</div><div class="eyebrow">SCENARIO ${stage+1}</div><h3>${esc(s[0])}</h3>${flow(s[1])}<div class="callout">${esc(s[2])}</div><div class="groupbar">${tags(s[3].split(' '))}</div><p class="small muted">개념적 데이터/제어 흐름. 실제 네트워크 경계, IAM, 용량, 실패 처리는 상세 설계 필요.</p></section><section class="section grid two"><div class="card"><h3>DB 연결 풀 간단 계산</h3><p class="muted small">연결 풀 계산: Pod 수 × 최대 풀 크기. 전체 연결 한도에서 운영 여유와 다른 앱 연결을 빼야 한다.</p><label>Pod 개수 <input type="range" id="pods" min="1" max="20" value="6"></label><br><label>Pod당 최대 연결 <input type="range" id="pool" min="1" max="20" value="4"></label><div id="poolres" class="callout"></div><p class="small muted">예시 DB 한도 30. Proxy가 모든 세션을 다중화한다는 의미는 아님.</p></div><div class="card"><h3>S3 작은 파일 과금 용량</h3><p class="small muted">IA/Glacier Instant 최소 128KiB 기준. 실제 비용은 저장 기간·요청·검색 비용 포함 필요.</p><label>파일 개수 (만 개) <input type="range" id="files" min="1" max="500" value="100"></label><br><label>파일 크기 (KiB) <input type="range" id="size" min="1" max="256" value="10"></label><div id="s3res" class="callout"></div></div></section>`}
-function notes(){let list=allNotes().filter(n=>noteFilter==='all'||noteFilter==='wrong'&&!n.correct||noteFilter==='dispute'&&n.kind==='논쟁'||noteFilter==='review'&&['반복','보충','오답','미확인'].includes(n.kind)||noteFilter==='custom'&&n.custom);return heading('04 / MY LEARNING','오답·정답 논쟁','채점 결과와 기술적 이해를 분리해 기록한다. 정답 논쟁은 공식 시험 정답으로 확정하지 않는다.')+`<section class="section card"><div class="sectionhead"><div><h2>복습 기록 · ${allNotes().length}개</h2><span class="small muted">녹색: 정답 · 붉은색: 오답 · 주황 밑줄: 논쟁</span></div>${b('+ 학습 기록 추가','addnote','primary')}</div><div class="numgrid">${allNotes().map(n=>`<button class="${n.correct?'':'wrong'} ${n.kind==='논쟁'?'disputed':''}" data-note="${esc(n.q)}">${esc(n.q)}</button>`).join('')}</div><div class="callout warn">기본 복습 자료: 51~100번 중 사이트 오답 26개 + 정답 표시된 논쟁 1개. 94번은 풀이 미확인. 기본 자료는 공개이며 추가 개인 기록은 브라우저에만 저장된다. 이 목록은 전체 정답률이 아니다. 공식 시험 정답은 미확인.</div></section><div class="tools">${[['all','전체'],['wrong','사이트 오답 (논쟁 포함)'],['dispute','정답 논쟁'],['review','개념 보충·오답'],['custom','직접 추가']].map(([v,l])=>b(l,'nf:'+v,noteFilter===v?'sel':'')).join('')}</div><div class="card tablewrap"><table><thead><tr><th>문항</th><th>상태</th><th>판단 교정</th><th>개념</th></tr></thead><tbody>${list.map(n=>`<tr><td><button class="linkbtn" data-note="${esc(n.q)}">Q${esc(n.q)}</button></td><td><span class="tag ${n.correct?'ok':'bad'}">${n.correct?'정답':'오답'}</span><span class="tag ${n.kind==='논쟁'?'warn':''}">${esc(n.kind)}</span></td><td>${esc(n.desc)}</td><td>${n.ids.map(link).join(' · ')}</td></tr>`).join('')||'<tr><td colspan="4">기록 없음</td></tr>'}</tbody></table></div>`}
+
+const routes={
+ db:['데이터베이스','EKS Pod','HikariCP','RDS MariaDB','EKS의 Java 앱은 HikariCP로 MariaDB 연결을 재사용했다.'],
+ app:['웹 요청','브라우저','ALB','EKS Pod','Route 53에서 주소를 찾은 뒤 ALB가 운영 중인 Pod로 요청을 보냈다.'],
+ file:['자료실 다운로드','브라우저','CloudFront','비공개 S3','첨부 파일은 CloudFront를 거쳐 비공개 S3에서 내려받았다.'],
+ disk:['공유 저장소','Blue · Green','NFS','EFS','교체되는 Pod 바깥에 공유 파일을 두어 두 환경이 같은 파일에 접근했다.'],
+ deploy:['배포','Jenkins','후보 검증','ALB 전환','새 버전에서 글쓰기와 조회를 시험하고, 문제가 생기면 기존 버전으로 복귀했다.'],
+ ops:['운영 관찰','부하 시험','지표 확인','원인 분석','부하 시험에서 503 오류를 발견한 뒤 Redis와 DB 연결 상태를 살폈다.'],
+ net:['통신 경로','지사','VPN','본사','본사와 지사 사이의 통신 경로와 장애 대비를 설계했다.']
+};
+const glyphs={
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>',
+box:'<path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>',
+net:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+path:'<path d="M4 12h6q2 0 2-3V6q0-2 3-2h4m-7 8v6q0 2 3 2h4M16 1l3 3-3 3m0 10 3 3-3 3"/><circle cx="4" cy="12" r="2"/>',
+screen:'<rect x="2" y="4" width="20" height="15" rx="2"/><path d="M2 9h20M6 6.5h.1M9 6.5h.1"/>',
+chart:'<path d="M3 4v16h18M7 15l3-5 4 2 6-8"/>',
+book:'<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>',
+stack:'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/>',
+next:'<path d="M4 12h16m-6-6 6 6-6 6"/>'
+};
+function icon(id){return `<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${glyphs[id]}</svg>`}
+const units=D.units, cards=units.flatMap((u,g)=>u.cards.map(([q,title,path,prompt,line,why,trap,ids],i)=>({key:g+'-'+i,g,title,path,prompt,line,why,trap,ids:ids.split(' '),qs:q==='-'?[]:q.split(' ')})));
+const byKey=k=>cards.find(c=>c.key===k);
+const grade=c=>S.recall?.[c.key],marked=(c,s)=>grade(c)===s;
+const validateRecall=r=>Object.fromEntries(cards.filter(c=>['ok','again'].includes(r?.[c.key])).map(c=>[c.key,r[c.key]]));
+let tab='study',unit=byKey(S.atCard)?.g??0,current=byKey(S.atCard)||cards[0],revealed=false,
+ batch=[],finished=false,term='',pick='all',masked=false;
+function groupCards(g){return cards.filter(c=>c.g===g)}
+function totalOK(arr){return arr.filter(c=>marked(c,'ok')).length}
+function btn(label,cmd,cls=''){return `<button type="button" class="btn ${cls}" ${cls.includes(' off')?'disabled':''} data-rev="${cmd}">${label}</button>`}
+function qlinks(c){return c.qs.map(q=>`<button class="qref" data-note="${q}">Q${q}</button>`).join('')||'<span class="small muted">이전 학습</span>'}
+function drawing(c){
+ let [title,...r]=routes[c.path],icons={db:['box','stack','db'],app:['screen','path','box'],file:['screen','net','db'],disk:['box','path','db'],ops:['screen','chart','list'],net:['box','net','box'],deploy:['box','list','path']}[c.path];
+ return `<div class="blueprint"><div class="bphead"><strong>SMOKE</strong><span>실제 프로젝트 · ${title}</span></div>
+ <div class="circuit">${r.slice(0,3).map((node,i)=>`<div>${icon(icons[i])}<b>${node}</b></div>`).join('<i></i>')}</div>
+ <p>${r[3]}</p></div>`
+}
+function answer(c){return `<div class="memo"><strong>암기 한 줄</strong><h3>${c.line}</h3></div>
+ <p class="reason">${c.why}</p><div class="watch"><b>함정</b> ${c.trap}</div>
+ <details class="deeper"><summary>관련 개념 · 공식 문서</summary><div class="groupbar">${tags(c.ids)}</div>
+ <a class="small" href="${C[c.ids[0]].url}" target="_blank" rel="noopener">${esc(C[c.ids[0]].name)} 공식 자료 ↗</a></details>`}
+function chooseGroup(){return `<select aria-label="복습 묶음 선택" id="chooseGroup">${units.map((u,g)=>`<option value="${g}" ${unit===g?'selected':''}>${String(g+1).padStart(2,'0')}　${u.name} (${totalOK(groupCards(g))}/${u.cards.length})</option>`).join('')}${unit===-1?'<option selected value="-1">다시 볼 카드</option>':''}</select>`}
+function study(){
+ let pile=unit===-1?batch:groupCards(unit),idx=pile.indexOf(current),c=current,done=totalOK(pile),left=cards.filter(x=>marked(x,'again')).length;
+ let list=`<aside class="queue card"><div class="qtop"><b>${unit===-1?'다시 보기':'이번 묶음'}</b><span>${done} / ${pile.length} 암기</span></div>${progress(done,pile.length)}
+ <div class="queuelist">${pile.map((x,i)=>`<button data-rev="card:${x.key}" class="${!finished&&c===x?'now':''}"><span>${marked(x,'ok')?'✓':marked(x,'again')?'↻':String(i+1).padStart(2,'0')}</span><b>${x.title}</b><small>${marked(x,'ok')?'암기':marked(x,'again')?'다시':(x.qs[0]?'Q'+x.qs[0]:'기초')}</small></button>`).join('')}</div>
+ ${btn('↻　다시 볼 카드 '+left+'장','retry','repeat'+(left?'':' off'))}<button class="sprint" data-rev="sprint">시험 직전 10장 보기 →</button></aside>`;
+ let content=finished?`<section class="card complete">${icon('stack')}<h2>이번 묶음 복습 끝</h2><p>외웠어요 ${done}장 · 다시 볼게요 ${pile.filter(x=>marked(x,'again')).length}장 · 미표시 ${pile.filter(x=>!grade(x)).length}장</p><div class="tools">${pile.some(x=>marked(x,'again'))?btn('헷갈린 것만 복습','redo','primary'):''}${btn('처음부터','start') }${btn(unit>=0&&unit<units.length-1?'다음 묶음 →':'전체 암기장 보기','nextgroup','primary')}</div></section>`:
+ `<article class="sheet card">
+ <div class="headrow"><span class="eyebrow">CARD　${idx+1} / ${pile.length}</span><div>${qlinks(c)}</div></div>
+ ${drawing(c)}
+ <div class="ask"><div class="eyebrow">조건을 바꿔 보면</div><h2>${c.prompt}</h2></div>
+ ${revealed?answer(c):''}
+ <div class="actions">${revealed?btn('↻　다시 볼게요','again')+btn('✓　외웠어요','ok','primary'):btn('정답과 이유 보기 '+icon('next'),'show','primary')}</div>
+ <div class="stepbar">${idx?btn('← 이전','prev','tiny'):'<span></span>'}<span>${revealed?'표시하면 다음 카드로 넘어가요':'먼저 답을 떠올려 보세요'}</span>${idx<pile.length-1?btn('다음 →','skip','tiny'):btn('결과 →','skip','tiny')}</div></article>`;
+ return `<div class="deckbar">${chooseGroup()}<span>전체 ${totalOK(cards)} / ${cards.length}장 암기</span></div><div class="desk">${content}${list}</div>`
+}
+function matches(x){return x.toLowerCase().replace(/\s/g,'').includes(term.toLowerCase().replace(/\s/g,''))}
+const sprint=['0-0','0-1','0-2','0-3','0-4','1-0','1-4','2-0','3-1','3-4'];
+function lines(){
+ let a=cards.filter(c=>(pick==='all'||pick==='sprint'&&sprint.includes(c.key)||pick==='again'&&marked(c,'again')||pick==='ok'&&marked(c,'ok')||pick==='fresh'&&!grade(c)||pick==='debate'&&c.qs.some(q=>D.notes.some(n=>n.q===q&&n.kind==='논쟁'))||String(c.g)===pick)&&matches([c.title,c.prompt,c.line,c.why,c.trap,...c.ids.map(i=>C[i].name+' '+C[i].ko),...c.qs.map(q=>'Q'+q)].join(' ')));
+ return `<div class="tools"><input class="look" type="search" aria-label="암기장 검색" placeholder="번호, 서비스, 상황 검색" value="${esc(term)}"><select id="pick" aria-label="암기장 범위">${[['all','모든 카드'],['sprint','시험 직전 10장'],['fresh','미표시'],['again','다시 보기'],['ok','암기 완료'],['debate','정답 논쟁'],...units.map((u,g)=>[String(g),u.name])].map(([v,n])=>`<option value="${v}" ${v===pick?'selected':''}>${n}</option>`).join('')}</select>${btn(masked?'답 펼치기':'답 가리기','mask')}</div>
+ <div class="summarycount">${a.length}장 · 카드를 열어 프로젝트 상황과 이유를 확인하세요.</div>
+ ${units.map((u,g)=>{let rows=a.filter(c=>c.g===g);return rows.length?`<h3 class="groupname">${u.name}</h3><div class="card strip">${rows.map(c=>`<details><summary><b>${marked(c,'ok')?'✓ ':marked(c,'again')?'↻ ':''}${c.title}</b><span>${masked?c.prompt:c.line}</span></summary><div class="inside">${drawing(c)}<h3>${c.prompt}</h3>${answer(c)}<div class="tools">${qlinks(c)}${btn('카드로 연습 →','open:'+c.key,'tiny primary')}</div></div></details>`).join('')}</div>`:''}).join('')||'<p class="empty">조건에 맞는 카드가 없어요.</p>'}`
+}
+function records(){
+ let rows=allNotes().filter(n=>(noteFilter==='all'||noteFilter==='wrong'&&!n.correct||noteFilter==='dispute'&&n.kind==='논쟁'||noteFilter==='review'&&['보충','반복','교정'].includes(n.kind)||noteFilter==='custom'&&n.custom||noteFilter==='later'&&Number(n.q)>100)&&matches(['Q'+n.q,n.kind,n.desc,n.localDesc,...n.ids.map(i=>C[i].name+' '+C[i].ko),...cards.filter(c=>c.qs.includes(n.q)).map(c=>c.title)].join(' ')));
+ return `<div class="tools"><input class="look" type="search" aria-label="기록 검색" placeholder="문항 번호 또는 개념 검색" value="${esc(term)}">${b('＋ 기록 추가','addnote','primary')}</div>
+ <div class="tools">${[['all','전체'],['wrong','채점 오답'],['dispute','정답 논쟁'],['review','보충·반복·교정'],['later','101번 이후'],['custom','내 기록']].map(([v,n])=>b(n,'nf:'+v,'tiny '+(noteFilter===v?'sel':''))).join('')}</div>
+ <p class="summarycount">기본 기록은 51~107번입니다. 1~50번은 같은 세트의 번호별 근거가 없어 이전 학습 개념을 별도로 묶었습니다. 94번은 채점 결과만 확인됐습니다. 논쟁은 연습 사이트의 채점과 기술적 판단이 갈린 항목입니다.</p>
+ <div class="card strip">${rows.map(n=>{let cs=cards.filter(c=>c.qs.includes(n.q));return `<div class="record"><button class="linkbtn" data-note="${esc(n.q)}">Q${esc(n.q)}</button><div><span class="tag ${n.correct?'ok':'bad'}">${n.correct?'정답':'오답'}</span>${n.kind==='오답'?'':`<span class="tag ${n.kind==='논쟁'?'warn':''}">${esc(n.kind)}</span>`}</div><button class="recdesc" data-note="${esc(n.q)}">${esc(cs.map(c=>c.title).join(' · ')||n.desc)}</button>${cs.length?btn('복습 →','open:'+cs[0].key,'tiny'):''}</div>`}).join('')||'<div class="empty">조건에 맞는 기록이 없어요.</div>'}</div>`
+}
+function notes(){return `<section class="notebook"><div class="kicker">SAA-C03　 /　 SMOKE</div><h1>나의 오답노트</h1>
+ <div class="switches">${[['study','stack','카드 복습'],['lines','book','한 줄 암기장'],['records','list','문항 기록']].map(([id,ic,name])=>`<button data-rev="tab:${id}" aria-pressed="${tab===id}">${icon(ic)}${name}</button>`).join('')}</div>
+ ${!storageOK?'<p class="callout warn">브라우저 저장이 제한됩니다. 출처·기록 관리에서 백업하세요.</p>':''}
+ ${tab==='study'?study():tab==='lines'?lines():records()}
+ <div class="footnote">암기 표시는 이 브라우저에 저장됩니다. 프로젝트를 바탕으로 만든 연습 상황입니다. <a href="https://github.com/CHANYOUNGKANG/Final_4gl_team_smoke" target="_blank" rel="noopener">SMOKE 원본 ↗</a></div></section>`}
+function remember(){S.atCard=current.key;save()}
+function openCard(c){current=c;finished=false;revealed=false;remember()}
+function begin(g){unit=g;let list=g===-1?batch:groupCards(g);openCard(list[0])}
+function setURL(){let h=page==='notes'?tab:page;if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}
+function route(){let h=location.hash.slice(1);if(['study','lines','records'].includes(h)){tab=h;page='notes'}else page=nav.some(x=>x[0]===h)?h:'notes';if(page==='quiz'&&!quizOrder.length)startQuiz('all');render()}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+document.addEventListener('change',e=>{
+ if(e.target.id==='chooseGroup'){if(e.target.value!=='-1')begin(+e.target.value);render()}
+ if(e.target.id==='pick'){pick=e.target.value;render()}
+});
+document.addEventListener('input',e=>{if(e.target.matches('.look')){term=e.target.value;let p=e.target.selectionStart;render();let t=$('.look');t.focus({preventScroll:true});t.setSelectionRange(p,p)}});
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-rev]');if(!el)return;
+ let [act,v]=el.dataset.rev.split(':'),pile=unit===-1?batch:groupCards(unit),i=pile.indexOf(current);
+ if(act==='tab'){tab=v;term='';noteFilter=pick='all';masked=false}
+ if(act==='sprint'){tab='lines';term='';masked=false;pick='sprint'}
+ if(act==='card')openCard(byKey(v));
+ if(act==='open'){$('#dialog').close();page='notes';tab='study';unit=byKey(v).g;openCard(byKey(v))}
+ if(act==='show')revealed=true;
+ if(act==='mask')masked=!masked;
+ if(act==='prev'&&i>0)openCard(pile[i-1]);
+ if(['ok','again','skip'].includes(act)){
+   if(act!=='skip'){S.recall={...S.recall,[current.key]:act};save()}
+   if(i+1<pile.length)openCard(pile[i+1]);else {finished=true;revealed=false}
+ }
+ if(act==='retry'||act==='redo'){let subset=(act==='retry'?cards:pile).filter(c=>marked(c,'again'));if(act==='retry'&&unit===-1)subset.sort((x,y)=>Number(pile.includes(x))-Number(pile.includes(y)));if(!subset.length)return;batch=subset.slice(0,5);begin(-1)}
+ if(act==='start')begin(unit);
+ if(act==='nextgroup'){if(unit>=0&&unit<units.length-1)begin(unit+1);else{tab='lines';term='';pick='all'}}
+ setURL();render();
+ if(act==='show'){$('.memo').scrollIntoView({block:'nearest'});if($('.actions').getBoundingClientRect().bottom>innerHeight)$('.actions').scrollIntoView({block:'end'})}
+ else if(act!=='mask'&&act!=='tab')window.scrollTo(0,0)
+});
+
 function flashList(){return D.concepts.filter(c=>flashMode==='all'||flashMode==='core'&&c.core||flashMode==='weak'&&weakIds.includes(c.id)||flashMode==='saved'&&S.bookmarks.includes(c.id)||flashMode==='unlearned'&&!mastered(c.id))}function flash(){let list=flashList();flashIndex=Math.min(flashIndex,Math.max(0,list.length-1));let c=list[flashIndex];return heading('05 / ACTIVE RECALL','암기 카드','상황만 보고 서비스와 이유를 떠올린 뒤 정답을 열어 봐.')+`<div class="tools">${[['core','핵심'],['weak','내 취약점'],['all','전체'],['saved','저장'],['unlearned','미학습']].map(([v,l])=>b(l,'fm:'+v,flashMode===v?'sel':'')).join('')}</div>${c?`<section class="card quizcard"><div class="small muted">${flashIndex+1} / ${list.length} · ${esc(c.cat)}</div>${progress(flashIndex+1,list.length)}<div class="flash"><div><div class="eyebrow">${flashShow?'ANSWER':'QUESTION'}</div><h2>${esc(flashShow?c.name:c.why)}</h2>${flashShow?`<p>${esc(c.how)}</p><p class="muted">주의: ${esc(c.trap)}</p>`:'<p class="muted">무슨 서비스가 필요한지, 왜 필요한지 말해 봐.</p>'}</div>${b(flashShow?'질문 다시 보기':'정답 공개','flip','primary')}</div><div class="tools">${b('← 이전','fp')}${b('다음 →','fn')}${b('자세히','detail:'+c.id)}${b(mastered(c.id)?'이해 완료 취소':'이해 완료','master:'+c.id,mastered(c.id)?'sel':'')}</div></section>`:'<div class="card empty">해당 카드가 없음. 다른 필터를 선택해 줘.</div>'}`}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function startQuiz(mode){quizMode=mode;let list=D.quiz.filter(q=>mode==='all'||mode==='weak'&&weakIds.includes(q.ans)||mode==='mistakes'&&S.attempts.some(a=>a.id===q.ans&&!a.correct));quizOrder=shuffle(list).slice(0,mode==='all'?50:10).map(q=>({...q,opts:shuffle(q.opts)}));qi=0;picked=null;quizScore=0;quizDone=false}function quiz(){let q=quizOrder[qi];return heading('06 / KNOWLEDGE CHECK','이해도 퀴즈','기존 덤프와 별개로 만든 개념 확인 문제 50개. 합격률 예측용이 아니라 학습용이야.')+`<div class="tools">${b('전체 50문제','quiz:all',quizMode==='all'?'sel':'')}${b('취약 개념 10문제','quiz:weak',quizMode==='weak'?'sel':'')}${b('퀴즈 오답 재도전','quiz:mistakes',quizMode==='mistakes'?'sel':'')}</div>`+(quizDone?`<div class="card quizcard"><div class="eyebrow">SESSION RESULT</div><h2>이번 퀴즈 ${quizScore} / ${quizOrder.length}</h2><p>정답률 ${Math.round(quizScore/quizOrder.length*100)}% · 정답 근거를 설명할 수 있는지 다시 확인해.</p>${b('새 퀴즈','quiz:'+quizMode,'primary')}</div>`:q?`<div class="card quizcard"><div class="small muted">문제 ${qi+1} / ${quizOrder.length} · 현재 정답 ${quizScore}</div>${progress(qi,quizOrder.length)}<h2 style="margin:18px 0">${esc(q.q)}</h2>${q.opts.map(id=>`<button class="option ${picked?(id===q.ans?'right':picked===id?'wrong':''):''}" data-answer="${id}" ${picked?'disabled':''}>${esc(C[id].name)}</button>`).join('')}${picked?`<div class="callout ${picked===q.ans?'':'warn'}"><b>${picked===q.ans?'정답':'오답'}</b> · ${esc(q.exp)}<br>${link(q.ans)}</div>${b(qi===quizOrder.length-1?'결과 보기':'다음 문제 →','qnext','primary')}`:'<p class="small muted">선택 전 이유를 먼저 말해 보자.</p>'}</div>`:'<div class="card empty">해당 모드에 문제가 없어. 전체 또는 취약 퀴즈를 시작해 줘.</div>')}
-function sources(){let stats=countStats();return heading('07 / SOURCES & DATA','출처 및 학습 기록','개념의 근거와 학습 데이터 보관 방법.')+`<div class="section grid two"><section class="card"><h2>공식 기준</h2><p>공식 시험 범위 목록과 주요 변경 사항을 확인하여 만든 독립 학습 자료. 목록 자체는 비포괄적이며 바뀔 수 있어.</p><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html">SAA-C03 시험 안내서 ↗</a></div><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html">공식 범위 서비스 ↗</a></div><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-technologies-concepts.html">기술·개념 목록 ↗</a></div><p class="small muted">전체 개념은 공식 범위 대조 및 일반 기술 설명. 모든 세부 문장·링크를 전수 검증한 것은 아니며 각 카드의 공식 링크에서 최신 제약을 재확인해야 함. 2026-12-12 기준.</p></section><section class="card"><h2>기록 내보내기·가져오기</h2><p>이해 완료 ${S.mastered.length}개 · 저장 ${S.bookmarks.length}개 · 퀴즈 응답 ${stats.total}회 · 추가 노트 ${S.notes.length}개</p><div class="tools">${b('JSON 백업 다운로드','export','primary')}${b('JSON 복원','import')}</div><p class="small muted">브라우저 localStorage 기반. 다른 기기나 새 파일에서 자동 동기화되지 않음. 파일을 업데이트하기 전에 JSON 백업 권장. 기본 복습 자료는 공개 페이지에 포함되며, 직접 추가한 기록·퀴즈·진도는 브라우저에 저장됨. 공식 링크 클릭 시 외부 페이지를 엶.</p>${!storageOK?'<div class="callout warn">이 브라우저의 로컬 저장이 제한되어 있어. JSON 백업을 사용해.</div>':''}</section></div><section class="section card"><h2>최신 기능과 구형 문제 구분</h2><div class="tablewrap"><table><thead><tr><th>항목</th><th>현행 기준</th><th>주의</th></tr></thead><tbody><tr><td>${link('Lambda')}</td><td>일반 Event Function 최대 30분</td><td>과거 15분. Managed Instances 등 예외 별도.</td></tr><tr><td>${link('Global')}</td><td>MRSC RPO 0, 3개 리전 구성</td><td>MREC 복제 지연은 1초 미만 보장 아님.</td></tr><tr><td>${link('Kinesis')}</td><td>최대 365일 보관</td><td>샤드·파티션 키 순서. 레코드 크기와 처리량 최신 제한 확인.</td></tr><tr><td>${link('ACM')}</td><td>내보내기 가능한 공개 인증서 옵션</td><td>EC2에 갱신 인증서 재배포는 별도.</td></tr><tr><td>${link('SNS')}</td><td>설정에 따라 최대 1MiB 메시지</td><td>예전 256KB 기준 문제와 차이. FIFO archive 별도.</td></tr><tr><td>${link('NAT')}</td><td>Regional 및 Zonal NAT 옵션</td><td>리전 지원·동작·비용 확인.</td></tr></tbody></table></div></section>`}
-const views={home,services,compare,projects,notes,flash,quiz,sources};function render(){renderNav();$('#app').innerHTML=views[page]()+`<div class="footer">SAA Atlas · 개인 학습용 · 공식 AWS 시험 문제 또는 합격 보장 자료가 아님.</div>`;if(page==='projects'){calc();$('#app').querySelectorAll('input[type=range]').forEach(x=>x.addEventListener('input',calc))}if(page==='services'){let l=$('#localSearch');l.addEventListener('input',()=>{let pos=l.selectionStart;query=l.value;render();let n=$('#localSearch');n.focus();n.setSelectionRange(pos,pos)});$('#serviceFilter').addEventListener('change',e=>{filter=e.target.value;render()})}}function go(p){page=p;if(page==='quiz'&&!quizOrder.length)startQuiz('all');render();window.scrollTo(0,0)}function calc(){let p=+$('#pods').value,k=+$('#pool').value,n=p*k;$('#poolres').innerHTML=`<b>${p} Pod × ${k} = ${n}개</b><br>${progress(n,30)}<span class="small">${n>30?'예시 한도 30 초과':n===30?'예시 한도 도달 · 여유 없음':'예시 한도 이내 · 여유 '+(30-n)+'개'}</span>`;let f=+$('#files').value*10000,z=+$('#size').value;$('#s3res').innerHTML=`<b>${f.toLocaleString()}개 × ${z}KiB</b><br>실제 ${(f*z/1048576).toFixed(2)} GiB / 개별 과금 ${(f*Math.max(z,128)/1048576).toFixed(2)} GiB<br><span class="small">${(Math.max(z,128)/z).toFixed(1)}배 · 그룹화 후 오버헤드 제외</span>`}
-function show(html){$('#dialogbody').innerHTML=html;if(!$('#dialog').open)$('#dialog').showModal();$('#dialogbody').scrollTop=0}function detail(id){let c=C[id];if(!c)return;let ns=allNotes().filter(n=>n.ids.includes(id));show(`<div class="eyebrow">${esc(c.cat)} · ${c.core?'핵심 개념':'확장 개념'}</div><h2>${esc(c.name)}</h2><p class="muted">${esc(c.ko)}</p><div class="detailgrid"><div class="card"><h3>왜 쓰나</h3><p>${esc(c.why)}</p></div><div class="card"><h3>어떻게 동작하나</h3><p>${esc(c.how)}</p></div><div class="card wide"><h3>시험 함정 · 언제 안 쓰나</h3><p>${esc(c.trap)}</p></div></div><h3 class="section">관련 개념 비교</h3><div class="groupbar" style="margin-top:8px">${tags([...new Set(D.comparisons.filter(g=>g.ids.includes(id)).flatMap(g=>g.ids))].filter(x=>x!==id).slice(0,9))||'<span class="small muted">같은 분야에서 다른 서비스를 비교해 봐.</span>'}</div><h3 class="section">개인 학습 기록</h3>${ns.length?ns.map(n=>`<div class="listrow"><b>Q${esc(n.q)}</b><span class="small">${esc(n.desc)}</span></div>`).join(''):'<p class="muted small">현재 연결된 개인 문항 없음.</p>'}<div class="tools">${b(mastered(id)?'✓ 이해 완료 취소':'이해 완료 표시','master:'+id,mastered(id)?'sel':'primary')}${b(S.bookmarks.includes(id)?'★ 저장 취소':'☆ 저장','bookmark:'+id)}<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">공식 문서 ↗</a></div>`);$('#dialog').dataset.id=id}function note(q){let n=allNotes().find(n=>String(n.q)===String(q));if(!n)return;$('#dialog').dataset.id='';show(`<div class="eyebrow">PERSONAL NOTE</div><h2>Q${esc(n.q)} · ${esc(n.kind)}</h2><p class="muted">${n.correct?'사이트 정답':'사이트 오답'}</p>${n.selected?`<div class="listrow"><b>대화상 선택</b><span>${esc(n.selected)}</span></div><div class="listrow"><b>사이트 정답 / 상태</b><span>${esc(n.siteAnswer)}</span></div><div class="listrow"><b>기술적 판단</b><span>${esc(n.assessment)}</span></div>`:""}<div class="callout">${esc(n.desc)}</div>${n.localDesc?`<p class="small muted">이전 개인 메모: ${esc(n.localDesc)}</p>`:""}${n.refs?.length?`<h3>공식 참고 문서</h3>${n.refs.map((u,i)=>`<div class="listrow"><a href="${esc(u)}" target="_blank" rel="noopener">AWS 공식 문서 ${i+1} ↗</a></div>`).join("")}<p class="small muted">공식 시험 정답표가 아닌 기술 참고 링크.</p>`:""}<h3>연결 개념</h3><div class="groupbar">${tags(n.ids)}</div>`)}function addnote(){$('#dialog').dataset.id='';show(`<h2>새 풀이·개념 기록</h2><p class="muted small">다음 문제를 풀 때 직접 추가할 수 있어. 기존 개념 ID 또는 서비스 이름을 연결할 수 있음.</p><form id="noteform" class="formgrid section"><label>문항 번호 또는 이름<input class="field" name="q" required maxlength="50" placeholder="101"></label><label>사이트 채점<select class="field" name="correct"><option value="false">오답</option><option value="true">정답</option></select></label><label>학습 분류<select class="field" name="kind">${['오답','보충','반복','논쟁','교정','정리','미확인'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>관련 개념(여러 개 선택 가능)<select class="field" name="ids" multiple size="7">${D.concepts.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.ko)}</option>`).join('')}</select></label><label>판단 근거·모르는 기능·교정<textarea name="desc" class="field" rows="4" required maxlength="5000"></textarea></label><button class="btn primary" type="submit">저장</button></form>`);$('#noteform').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);let q=f.get('q').trim();if(!q||allNotes().some(n=>String(n.q)===q)){alert('이미 있는 문항 번호이거나 비어 있어. 다른 이름을 사용해 줘.');return}S.notes.push({q,correct:f.get('correct')==='true',kind:f.get('kind'),ids:f.getAll('ids'),desc:f.get('desc').trim(),custom:true});save();$('#dialog').close();go('notes')})}
+function sources(){let stats=countStats();return heading('07 / SOURCES & DATA','출처 및 학습 기록','개념의 근거와 학습 데이터 보관 방법.')+`<div class="section grid two"><section class="card"><h2>공식 기준</h2><p>공식 시험 범위 목록과 주요 변경 사항을 확인하여 만든 독립 학습 자료. 목록 자체는 비포괄적이며 바뀔 수 있어.</p><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html">SAA-C03 시험 안내서 ↗</a></div><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html">공식 범위 서비스 ↗</a></div><div class="listrow"><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-technologies-concepts.html">기술·개념 목록 ↗</a></div><p class="small muted">전체 개념은 공식 범위 대조 및 일반 기술 설명. 모든 세부 문장·링크를 전수 검증한 것은 아니며 각 카드의 공식 링크에서 최신 제약을 재확인해야 함. 2026-12-12 기준.</p></section><section class="card"><h2>기록 내보내기·가져오기</h2><p>이해 완료 ${S.mastered.length}개 · 저장 ${S.bookmarks.length}개 · 퀴즈 응답 ${stats.total}회 · 암기 카드 ${totalOK(cards)}장 · 추가 노트 ${S.notes.length}개</p><div class="tools">${b('JSON 백업 다운로드','export','primary')}${b('JSON 복원','import')}</div><p class="small muted">브라우저 localStorage 기반. 다른 기기나 새 파일에서 자동 동기화되지 않음. 파일을 업데이트하기 전에 JSON 백업 권장. 기본 복습 자료는 공개 페이지에 포함되며, 직접 추가한 기록·퀴즈·진도는 브라우저에 저장됨. 공식 링크 클릭 시 외부 페이지를 엶.</p>${!storageOK?'<div class="callout warn">이 브라우저의 로컬 저장이 제한되어 있어. JSON 백업을 사용해.</div>':''}</section></div><section class="section card"><h2>최신 기능과 구형 문제 구분</h2><div class="tablewrap"><table><thead><tr><th>항목</th><th>현행 기준</th><th>주의</th></tr></thead><tbody><tr><td>${link('Lambda')}</td><td>일반 Event Function 최대 30분</td><td>과거 15분. Managed Instances 등 예외 별도.</td></tr><tr><td>${link('Global')}</td><td>MRSC RPO 0, 3개 리전 구성</td><td>MREC 복제 지연은 1초 미만 보장 아님.</td></tr><tr><td>${link('Kinesis')}</td><td>최대 365일 보관</td><td>샤드·파티션 키 순서. 레코드 크기와 처리량 최신 제한 확인.</td></tr><tr><td>${link('ACM')}</td><td>내보내기 가능한 공개 인증서 옵션</td><td>EC2에 갱신 인증서 재배포는 별도.</td></tr><tr><td>${link('SNS')}</td><td>설정에 따라 최대 1MiB 메시지</td><td>예전 256KB 기준 문제와 차이. FIFO archive 별도.</td></tr><tr><td>${link('NAT')}</td><td>Regional 및 Zonal NAT 옵션</td><td>리전 지원·동작·비용 확인.</td></tr></tbody></table></div></section>`}
+const views={home,services,compare,projects,notes,flash,quiz,sources};function render(){renderNav();$('#app').innerHTML=views[page]()+`<div class="footer">SAA Atlas · 개인 학습용 · 공식 AWS 시험 문제 또는 합격 보장 자료가 아님.</div>`;if(page==='projects'){calc();$('#app').querySelectorAll('input[type=range]').forEach(x=>x.addEventListener('input',calc))}if(page==='services'){let l=$('#localSearch');l.addEventListener('input',()=>{let pos=l.selectionStart;query=l.value;render();let n=$('#localSearch');n.focus();n.setSelectionRange(pos,pos)});$('#serviceFilter').addEventListener('change',e=>{filter=e.target.value;render()})}}function go(p){page=p;setURL();if(page==='quiz'&&!quizOrder.length)startQuiz('all');render();window.scrollTo(0,0)}function calc(){let p=+$('#pods').value,k=+$('#pool').value,n=p*k;$('#poolres').innerHTML=`<b>${p} Pod × ${k} = ${n}개</b><br>${progress(n,30)}<span class="small">${n>30?'예시 한도 30 초과':n===30?'예시 한도 도달 · 여유 없음':'예시 한도 이내 · 여유 '+(30-n)+'개'}</span>`;let f=+$('#files').value*10000,z=+$('#size').value;$('#s3res').innerHTML=`<b>${f.toLocaleString()}개 × ${z}KiB</b><br>실제 ${(f*z/1048576).toFixed(2)} GiB / 개별 과금 ${(f*Math.max(z,128)/1048576).toFixed(2)} GiB<br><span class="small">${(Math.max(z,128)/z).toFixed(1)}배 · 그룹화 후 오버헤드 제외</span>`}
+function show(html){$('#dialogbody').innerHTML=html;if(!$('#dialog').open)$('#dialog').showModal();$('#dialogbody').scrollTop=0;$('#dialog').scrollTop=0}function detail(id){let c=C[id];if(!c)return;let ns=allNotes().filter(n=>n.ids.includes(id));show(`<div class="eyebrow">${esc(c.cat)} · ${c.core?'핵심 개념':'확장 개념'}</div><h2>${esc(c.name)}</h2><p class="muted">${esc(c.ko)}</p><div class="detailgrid"><div class="card"><h3>왜 쓰나</h3><p>${esc(c.why)}</p></div><div class="card"><h3>어떻게 동작하나</h3><p>${esc(c.how)}</p></div><div class="card wide"><h3>시험 함정 · 언제 안 쓰나</h3><p>${esc(c.trap)}</p></div></div><h3 class="section">관련 개념 비교</h3><div class="groupbar" style="margin-top:8px">${tags([...new Set(D.comparisons.filter(g=>g.ids.includes(id)).flatMap(g=>g.ids))].filter(x=>x!==id).slice(0,9))||'<span class="small muted">같은 분야에서 다른 서비스를 비교해 봐.</span>'}</div><h3 class="section">개인 학습 기록</h3>${ns.length?ns.map(n=>`<div class="listrow"><b>Q${esc(n.q)}</b><span class="small">${esc(n.desc)}</span></div>`).join(''):'<p class="muted small">현재 연결된 개인 문항 없음.</p>'}<div class="tools">${b(mastered(id)?'✓ 이해 완료 취소':'이해 완료 표시','master:'+id,mastered(id)?'sel':'primary')}${b(S.bookmarks.includes(id)?'★ 저장 취소':'☆ 저장','bookmark:'+id)}<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">공식 문서 ↗</a></div>`);$('#dialog').dataset.id=id}function note(q){let n=allNotes().find(n=>String(n.q)===String(q));if(!n)return;$('#dialog').dataset.id='';show(`<div class="eyebrow">PERSONAL NOTE</div><h2>Q${esc(n.q)} · ${esc(n.kind)}</h2><p class="muted">${n.correct?'사이트 정답':'사이트 오답'}</p>${n.selected?`<div class="listrow"><b>대화상 선택</b><span>${esc(n.selected)}</span></div><div class="listrow"><b>사이트 정답 / 상태</b><span>${esc(n.siteAnswer)}</span></div><div class="listrow"><b>기술적 판단</b><span>${esc(n.assessment)}</span></div>`:""}<div class="callout">${esc(n.desc)}</div>${n.localDesc?`<p class="small muted">이전 개인 메모: ${esc(n.localDesc)}</p>`:""}${n.refs?.length&&D.notes.some(x=>x.q===q)&&Array.isArray(n.refs)?`<h3>공식 참고 문서</h3>${n.refs.filter(u=>/^https:\/\/([a-z0-9-]+\.)*aws\.amazon\.com\//i.test(u)).map((u,i)=>`<div class="listrow"><a href="${esc(u)}" target="_blank" rel="noopener">AWS 공식 문서 ${i+1} ↗</a></div>`).join("")}<p class="small muted">공식 시험 정답표가 아닌 기술 참고 링크.</p>`:""}<div class="tools">${cards.filter(c=>c.qs.includes(String(q))).map(c=>btn(c.title+' 연습 →','open:'+c.key,'tiny primary')).join('')}</div><h3>연결 개념</h3><div class="groupbar">${tags(n.ids)}</div>`)}function addnote(){$('#dialog').dataset.id='';show(`<h2>새 풀이·개념 기록</h2><p class="muted small">다음 문제를 풀 때 직접 추가할 수 있어. 기존 개념 ID 또는 서비스 이름을 연결할 수 있음.</p><form id="noteform" class="formgrid section"><label>문항 번호 또는 이름<input class="field" name="q" required maxlength="50" placeholder="108"></label><label>사이트 채점<select class="field" name="correct"><option value="false">오답</option><option value="true">정답</option></select></label><label>학습 분류<select class="field" name="kind">${['오답','보충','반복','논쟁','교정','정리','미확인'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>관련 개념(여러 개 선택 가능)<select class="field" name="ids" multiple size="7">${D.concepts.map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.ko)}</option>`).join('')}</select></label><label>판단 근거·모르는 기능·교정<textarea name="desc" class="field" rows="4" required maxlength="5000"></textarea></label><button class="btn primary" type="submit">저장</button></form>`);$('#noteform').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);let q=f.get('q').trim();if(!q||allNotes().some(n=>String(n.q)===q)){alert('이미 있는 문항 번호이거나 비어 있어. 다른 이름을 사용해 줘.');return}S.notes.push({q,correct:f.get('correct')==='true',kind:f.get('kind'),ids:f.getAll('ids'),desc:f.get('desc').trim(),custom:true});save();$('#dialog').close();term='';noteFilter='all';tab='records';go('notes')})}
 function toggle(arr,id){return arr.includes(id)?arr.filter(x=>x!==id):[...arr,id]}
-document.addEventListener('click',e=>{let el=e.target.closest('[data-page],[data-concept],[data-act],[data-cat],[data-note],[data-project],[data-answer]');if(!el)return;let d=el.dataset;if(d.page){go(d.page);return}if(d.concept){detail(d.concept);return}if(d.cat){category=d.cat;query='';$('#search').value='';filter='all';go('services');return}if(d.note){note(d.note);return}if(d.project!==undefined){project=+d.project;stage=0;render();return}if(d.answer&&!picked){let q=quizOrder[qi];picked=d.answer;let right=picked===q.ans;quizScore+=Number(right);S.attempts.push({id:q.ans,question:q.q,correct:right,at:new Date().toISOString()});save();render();return}let [a,v]=(d.act||'').split(':');switch(a){case'go':go(v);break;case'core':category='전체';filter='core';query='';go('services');break;case'stage':stage=+v;render();break;case'nf':noteFilter=v;render();break;case'fm':flashMode=v;flashIndex=0;flashShow=false;render();break;case'flip':flashShow=!flashShow;render();break;case'fp':flashIndex=Math.max(0,flashIndex-1);flashShow=false;render();break;case'fn':flashIndex=(flashIndex+1)%Math.max(1,flashList().length);flashShow=false;render();break;case'detail':detail(v);break;case'master':S.mastered=toggle(S.mastered,v);save();render();if($('#dialog').open&&$('#dialog').dataset.id===v)detail(v);break;case'bookmark':S.bookmarks=toggle(S.bookmarks,v);save();render();detail(v);break;case'quiz':startQuiz(v);render();break;case'qnext':if(qi===quizOrder.length-1)quizDone=true;else qi++;picked=null;render();break;case'addnote':addnote();break;case'export':{let url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...S},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='saa-atlas-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case'import':$('#import').click();break}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.service[data-concept]')){e.preventDefault();detail(e.target.dataset.concept)}});$('#close').onclick=()=>$('#dialog').close();$('#search').addEventListener('input',e=>{query=e.target.value;category='전체';filter='all';page='services';render()});$('#import').addEventListener('change',async e=>{try{let r=JSON.parse(await e.target.files[0].text());if(r.version!==1||!['mastered','bookmarks','attempts','notes'].every(k=>Array.isArray(r[k])))throw Error();let validNote=n=>n&&typeof n.q==='string'&&typeof n.desc==='string'&&typeof n.kind==='string'&&typeof n.correct==='boolean'&&Array.isArray(n.ids)&&n.ids.every(id=>C[id]);let imported={mastered:[...new Set(r.mastered.filter(id=>C[id]))],bookmarks:[...new Set(r.bookmarks.filter(id=>C[id]))],attempts:r.attempts.filter(a=>a&&C[a.id]&&typeof a.correct==='boolean'&&typeof a.question==='string'),notes:r.notes.filter(validNote).map(n=>({...n,custom:true}))};if(confirm('현재 학습 기록을 가져온 백업으로 교체할까?')){S=imported;save();render()}}catch(err){alert('올바른 SAA Atlas 백업 JSON 파일이 아니야.')}e.target.value=''});render();
+document.addEventListener('click',e=>{let el=e.target.closest('[data-page],[data-concept],[data-act],[data-cat],[data-note],[data-project],[data-answer]');if(!el)return;let d=el.dataset;if(d.page){go(d.page);return}if(d.concept){detail(d.concept);return}if(d.cat){category=d.cat;query='';$('#search').value='';filter='all';go('services');return}if(d.note){note(d.note);return}if(d.project!==undefined){project=+d.project;stage=0;render();return}if(d.answer&&!picked){let q=quizOrder[qi];picked=d.answer;let right=picked===q.ans;quizScore+=Number(right);S.attempts.push({id:q.ans,question:q.q,correct:right,at:new Date().toISOString()});save();render();return}let [a,v]=(d.act||'').split(':');switch(a){case'go':go(v);break;case'core':category='전체';filter='core';query='';go('services');break;case'stage':stage=+v;render();break;case'nf':noteFilter=v;render();break;case'fm':flashMode=v;flashIndex=0;flashShow=false;render();break;case'flip':flashShow=!flashShow;render();break;case'fp':flashIndex=Math.max(0,flashIndex-1);flashShow=false;render();break;case'fn':flashIndex=(flashIndex+1)%Math.max(1,flashList().length);flashShow=false;render();break;case'detail':detail(v);break;case'master':S.mastered=toggle(S.mastered,v);save();render();if($('#dialog').open&&$('#dialog').dataset.id===v)detail(v);break;case'bookmark':S.bookmarks=toggle(S.bookmarks,v);save();render();detail(v);break;case'quiz':startQuiz(v);render();break;case'qnext':if(qi===quizOrder.length-1)quizDone=true;else qi++;picked=null;render();break;case'addnote':addnote();break;case'export':{let url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...S},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='saa-atlas-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case'import':$('#import').click();break}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.service[data-concept]')){e.preventDefault();detail(e.target.dataset.concept)}});$('#close').onclick=()=>$('#dialog').close();$('#search').addEventListener('input',e=>{query=e.target.value;category='전체';filter='all';page='services';setURL();render()});$('#import').addEventListener('change',async e=>{try{let r=JSON.parse(await e.target.files[0].text());if(r.version!==1||!['mastered','bookmarks','attempts','notes'].every(k=>Array.isArray(r[k])))throw Error();let validNote=n=>n&&typeof n.q==='string'&&typeof n.desc==='string'&&typeof n.kind==='string'&&typeof n.correct==='boolean'&&Array.isArray(n.ids)&&n.ids.every(id=>C[id]);let imported={recall:validateRecall(r.recall),atCard:byKey(r.atCard)?.key,mastered:[...new Set(r.mastered.filter(id=>C[id]))],bookmarks:[...new Set(r.bookmarks.filter(id=>C[id]))],attempts:r.attempts.filter(a=>a&&C[a.id]&&typeof a.correct==='boolean'&&typeof a.question==='string'),notes:r.notes.filter(validNote).map(n=>({...n,custom:true}))};if(confirm('현재 학습 기록을 가져온 백업으로 교체할까?')){S=imported;unit=byKey(S.atCard)?.g??0;current=byKey(S.atCard)||cards[0];finished=revealed=false;save();render()}}catch(err){alert('올바른 SAA Atlas 백업 JSON 파일이 아니야.')}e.target.value=''});route();
 </script></body></html>
